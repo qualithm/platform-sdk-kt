@@ -133,8 +133,7 @@ public open class SessionsApi(basePath: kotlin.String = defaultBasePath, client:
      * List the caller&#39;s live sessions
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
      * @param thisDevice &#x60;true&#x60; to list only the session making the request (optional)
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListSessionsResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -145,8 +144,8 @@ public open class SessionsApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun listSessions(thisDevice: kotlin.String? = null, page: kotlin.Long? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListSessionsResponse {
-        val localVarResponse = listSessionsWithHttpInfo(thisDevice = thisDevice, page = page, limit = limit, cursor = cursor)
+    public fun listSessions(thisDevice: kotlin.String? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListSessionsResponse {
+        val localVarResponse = listSessionsWithHttpInfo(thisDevice = thisDevice, limit = limit, cursor = cursor)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListSessionsResponse
@@ -168,8 +167,7 @@ public open class SessionsApi(basePath: kotlin.String = defaultBasePath, client:
      * List the caller&#39;s live sessions
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
      * @param thisDevice &#x60;true&#x60; to list only the session making the request (optional)
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListSessionsResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -177,8 +175,8 @@ public open class SessionsApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    public fun listSessionsWithHttpInfo(thisDevice: kotlin.String?, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListSessionsResponse?> {
-        val localVariableConfig = listSessionsRequestConfig(thisDevice = thisDevice, page = page, limit = limit, cursor = cursor)
+    public fun listSessionsWithHttpInfo(thisDevice: kotlin.String?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListSessionsResponse?> {
+        val localVariableConfig = listSessionsRequestConfig(thisDevice = thisDevice, limit = limit, cursor = cursor)
 
         return request<Unit, ListSessionsResponse>(
             localVariableConfig
@@ -189,20 +187,16 @@ public open class SessionsApi(basePath: kotlin.String = defaultBasePath, client:
      * To obtain the request config of the operation listSessions
      *
      * @param thisDevice &#x60;true&#x60; to list only the session making the request (optional)
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
-    public fun listSessionsRequestConfig(thisDevice: kotlin.String?, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
+    public fun listSessionsRequestConfig(thisDevice: kotlin.String?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
                 if (thisDevice != null) {
                     put("this_device", listOf(thisDevice.toString()))
-                }
-                if (page != null) {
-                    put("page", listOf(page.toString()))
                 }
                 if (limit != null) {
                     put("limit", listOf(limit.toString()))
