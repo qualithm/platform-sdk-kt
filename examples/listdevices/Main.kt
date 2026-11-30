@@ -1,5 +1,5 @@
 // Lists the devices in the token's team.
-//     QUALITHM_API_TOKEN=qmt_... ./gradlew runExample -Pexample=listdevices
+//     QUALITHM_API_TOKEN=qm_tok_... ./gradlew runExample -Pexample=listdevices
 package listdevices
 
 import com.qualithm.platform.PlatformClient
