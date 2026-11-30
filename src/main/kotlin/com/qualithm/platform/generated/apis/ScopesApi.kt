@@ -301,8 +301,7 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
      * @param teamId The team the request acts on
      * @param scopeId A scope ID: &#x60;scp_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;spc_…&#x60;
      * @param tag Only devices carrying this tag, matched case-insensitively (optional)
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListScopeDevicesResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -313,8 +312,8 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun listScopeDevices(teamId: kotlin.String, scopeId: kotlin.String, tag: kotlin.String? = null, page: kotlin.Long? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListScopeDevicesResponse {
-        val localVarResponse = listScopeDevicesWithHttpInfo(teamId = teamId, scopeId = scopeId, tag = tag, page = page, limit = limit, cursor = cursor)
+    public fun listScopeDevices(teamId: kotlin.String, scopeId: kotlin.String, tag: kotlin.String? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListScopeDevicesResponse {
+        val localVarResponse = listScopeDevicesWithHttpInfo(teamId = teamId, scopeId = scopeId, tag = tag, limit = limit, cursor = cursor)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListScopeDevicesResponse
@@ -338,8 +337,7 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
      * @param teamId The team the request acts on
      * @param scopeId A scope ID: &#x60;scp_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;spc_…&#x60;
      * @param tag Only devices carrying this tag, matched case-insensitively (optional)
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListScopeDevicesResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -347,8 +345,8 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    public fun listScopeDevicesWithHttpInfo(teamId: kotlin.String, scopeId: kotlin.String, tag: kotlin.String?, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListScopeDevicesResponse?> {
-        val localVariableConfig = listScopeDevicesRequestConfig(teamId = teamId, scopeId = scopeId, tag = tag, page = page, limit = limit, cursor = cursor)
+    public fun listScopeDevicesWithHttpInfo(teamId: kotlin.String, scopeId: kotlin.String, tag: kotlin.String?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListScopeDevicesResponse?> {
+        val localVariableConfig = listScopeDevicesRequestConfig(teamId = teamId, scopeId = scopeId, tag = tag, limit = limit, cursor = cursor)
 
         return request<Unit, ListScopeDevicesResponse>(
             localVariableConfig
@@ -361,20 +359,16 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
      * @param teamId The team the request acts on
      * @param scopeId A scope ID: &#x60;scp_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;spc_…&#x60;
      * @param tag Only devices carrying this tag, matched case-insensitively (optional)
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
-    public fun listScopeDevicesRequestConfig(teamId: kotlin.String, scopeId: kotlin.String, tag: kotlin.String?, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
+    public fun listScopeDevicesRequestConfig(teamId: kotlin.String, scopeId: kotlin.String, tag: kotlin.String?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
                 if (tag != null) {
                     put("tag", listOf(tag.toString()))
-                }
-                if (page != null) {
-                    put("page", listOf(page.toString()))
                 }
                 if (limit != null) {
                     put("limit", listOf(limit.toString()))
@@ -422,8 +416,7 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
      * @param teamId The team the request acts on
      * @param zone Only the scopes in this zone (optional)
      * @param parentId Only the scopes directly under this one (optional)
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListScopesResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -434,8 +427,8 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun listScopes(teamId: kotlin.String, zone: ZoneListScopes? = null, parentId: kotlin.String? = null, page: kotlin.Long? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListScopesResponse {
-        val localVarResponse = listScopesWithHttpInfo(teamId = teamId, zone = zone, parentId = parentId, page = page, limit = limit, cursor = cursor)
+    public fun listScopes(teamId: kotlin.String, zone: ZoneListScopes? = null, parentId: kotlin.String? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListScopesResponse {
+        val localVarResponse = listScopesWithHttpInfo(teamId = teamId, zone = zone, parentId = parentId, limit = limit, cursor = cursor)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListScopesResponse
@@ -459,8 +452,7 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
      * @param teamId The team the request acts on
      * @param zone Only the scopes in this zone (optional)
      * @param parentId Only the scopes directly under this one (optional)
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListScopesResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -468,8 +460,8 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    public fun listScopesWithHttpInfo(teamId: kotlin.String, zone: ZoneListScopes?, parentId: kotlin.String?, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListScopesResponse?> {
-        val localVariableConfig = listScopesRequestConfig(teamId = teamId, zone = zone, parentId = parentId, page = page, limit = limit, cursor = cursor)
+    public fun listScopesWithHttpInfo(teamId: kotlin.String, zone: ZoneListScopes?, parentId: kotlin.String?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListScopesResponse?> {
+        val localVariableConfig = listScopesRequestConfig(teamId = teamId, zone = zone, parentId = parentId, limit = limit, cursor = cursor)
 
         return request<Unit, ListScopesResponse>(
             localVariableConfig
@@ -482,12 +474,11 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
      * @param teamId The team the request acts on
      * @param zone Only the scopes in this zone (optional)
      * @param parentId Only the scopes directly under this one (optional)
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
-    public fun listScopesRequestConfig(teamId: kotlin.String, zone: ZoneListScopes?, parentId: kotlin.String?, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
+    public fun listScopesRequestConfig(teamId: kotlin.String, zone: ZoneListScopes?, parentId: kotlin.String?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -496,9 +487,6 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
                 }
                 if (parentId != null) {
                     put("parentId", listOf(parentId.toString()))
-                }
-                if (page != null) {
-                    put("page", listOf(page.toString()))
                 }
                 if (limit != null) {
                     put("limit", listOf(limit.toString()))

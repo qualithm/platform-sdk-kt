@@ -59,8 +59,7 @@ public open class AuditApi(basePath: kotlin.String = defaultBasePath, client: Ca
      * List the team&#39;s activity, newest first
      * Newest first, by &#x60;occurredAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListAuditEventsResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -71,8 +70,8 @@ public open class AuditApi(basePath: kotlin.String = defaultBasePath, client: Ca
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun listAuditEvents(teamId: kotlin.String, page: kotlin.Long? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListAuditEventsResponse {
-        val localVarResponse = listAuditEventsWithHttpInfo(teamId = teamId, page = page, limit = limit, cursor = cursor)
+    public fun listAuditEvents(teamId: kotlin.String, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListAuditEventsResponse {
+        val localVarResponse = listAuditEventsWithHttpInfo(teamId = teamId, limit = limit, cursor = cursor)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListAuditEventsResponse
@@ -94,8 +93,7 @@ public open class AuditApi(basePath: kotlin.String = defaultBasePath, client: Ca
      * List the team&#39;s activity, newest first
      * Newest first, by &#x60;occurredAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListAuditEventsResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -103,8 +101,8 @@ public open class AuditApi(basePath: kotlin.String = defaultBasePath, client: Ca
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    public fun listAuditEventsWithHttpInfo(teamId: kotlin.String, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListAuditEventsResponse?> {
-        val localVariableConfig = listAuditEventsRequestConfig(teamId = teamId, page = page, limit = limit, cursor = cursor)
+    public fun listAuditEventsWithHttpInfo(teamId: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListAuditEventsResponse?> {
+        val localVariableConfig = listAuditEventsRequestConfig(teamId = teamId, limit = limit, cursor = cursor)
 
         return request<Unit, ListAuditEventsResponse>(
             localVariableConfig
@@ -115,18 +113,14 @@ public open class AuditApi(basePath: kotlin.String = defaultBasePath, client: Ca
      * To obtain the request config of the operation listAuditEvents
      *
      * @param teamId The team the request acts on
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
-    public fun listAuditEventsRequestConfig(teamId: kotlin.String, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
+    public fun listAuditEventsRequestConfig(teamId: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
-                if (page != null) {
-                    put("page", listOf(page.toString()))
-                }
                 if (limit != null) {
                     put("limit", listOf(limit.toString()))
                 }
