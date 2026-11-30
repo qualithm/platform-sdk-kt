@@ -299,8 +299,7 @@ public open class DashboardsApi(basePath: kotlin.String = defaultBasePath, clien
      * List the team&#39;s dashboards
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListDashboardsResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -311,8 +310,8 @@ public open class DashboardsApi(basePath: kotlin.String = defaultBasePath, clien
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun listDashboards(teamId: kotlin.String, page: kotlin.Long? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListDashboardsResponse {
-        val localVarResponse = listDashboardsWithHttpInfo(teamId = teamId, page = page, limit = limit, cursor = cursor)
+    public fun listDashboards(teamId: kotlin.String, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListDashboardsResponse {
+        val localVarResponse = listDashboardsWithHttpInfo(teamId = teamId, limit = limit, cursor = cursor)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListDashboardsResponse
@@ -334,8 +333,7 @@ public open class DashboardsApi(basePath: kotlin.String = defaultBasePath, clien
      * List the team&#39;s dashboards
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListDashboardsResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -343,8 +341,8 @@ public open class DashboardsApi(basePath: kotlin.String = defaultBasePath, clien
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    public fun listDashboardsWithHttpInfo(teamId: kotlin.String, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListDashboardsResponse?> {
-        val localVariableConfig = listDashboardsRequestConfig(teamId = teamId, page = page, limit = limit, cursor = cursor)
+    public fun listDashboardsWithHttpInfo(teamId: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListDashboardsResponse?> {
+        val localVariableConfig = listDashboardsRequestConfig(teamId = teamId, limit = limit, cursor = cursor)
 
         return request<Unit, ListDashboardsResponse>(
             localVariableConfig
@@ -355,18 +353,14 @@ public open class DashboardsApi(basePath: kotlin.String = defaultBasePath, clien
      * To obtain the request config of the operation listDashboards
      *
      * @param teamId The team the request acts on
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
-    public fun listDashboardsRequestConfig(teamId: kotlin.String, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
+    public fun listDashboardsRequestConfig(teamId: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
-                if (page != null) {
-                    put("page", listOf(page.toString()))
-                }
                 if (limit != null) {
                     put("limit", listOf(limit.toString()))
                 }

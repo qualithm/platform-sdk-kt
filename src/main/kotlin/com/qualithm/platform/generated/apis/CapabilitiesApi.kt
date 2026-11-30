@@ -87,8 +87,7 @@ public open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, cli
      * @param type Only capabilities of this type (optional)
      * @param tag Only capabilities tagged this, or on a device tagged this (optional)
      * @param key Only capabilities with this key (optional)
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListCapabilitiesResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -99,8 +98,8 @@ public open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, cli
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun listCapabilities(teamId: kotlin.String, scopeId: kotlin.String? = null, type: TypeListCapabilities? = null, tag: kotlin.String? = null, key: kotlin.String? = null, page: kotlin.Long? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListCapabilitiesResponse {
-        val localVarResponse = listCapabilitiesWithHttpInfo(teamId = teamId, scopeId = scopeId, type = type, tag = tag, key = key, page = page, limit = limit, cursor = cursor)
+    public fun listCapabilities(teamId: kotlin.String, scopeId: kotlin.String? = null, type: TypeListCapabilities? = null, tag: kotlin.String? = null, key: kotlin.String? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListCapabilitiesResponse {
+        val localVarResponse = listCapabilitiesWithHttpInfo(teamId = teamId, scopeId = scopeId, type = type, tag = tag, key = key, limit = limit, cursor = cursor)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListCapabilitiesResponse
@@ -126,8 +125,7 @@ public open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, cli
      * @param type Only capabilities of this type (optional)
      * @param tag Only capabilities tagged this, or on a device tagged this (optional)
      * @param key Only capabilities with this key (optional)
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListCapabilitiesResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -135,8 +133,8 @@ public open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, cli
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    public fun listCapabilitiesWithHttpInfo(teamId: kotlin.String, scopeId: kotlin.String?, type: TypeListCapabilities?, tag: kotlin.String?, key: kotlin.String?, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListCapabilitiesResponse?> {
-        val localVariableConfig = listCapabilitiesRequestConfig(teamId = teamId, scopeId = scopeId, type = type, tag = tag, key = key, page = page, limit = limit, cursor = cursor)
+    public fun listCapabilitiesWithHttpInfo(teamId: kotlin.String, scopeId: kotlin.String?, type: TypeListCapabilities?, tag: kotlin.String?, key: kotlin.String?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListCapabilitiesResponse?> {
+        val localVariableConfig = listCapabilitiesRequestConfig(teamId = teamId, scopeId = scopeId, type = type, tag = tag, key = key, limit = limit, cursor = cursor)
 
         return request<Unit, ListCapabilitiesResponse>(
             localVariableConfig
@@ -151,12 +149,11 @@ public open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, cli
      * @param type Only capabilities of this type (optional)
      * @param tag Only capabilities tagged this, or on a device tagged this (optional)
      * @param key Only capabilities with this key (optional)
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
-    public fun listCapabilitiesRequestConfig(teamId: kotlin.String, scopeId: kotlin.String?, type: TypeListCapabilities?, tag: kotlin.String?, key: kotlin.String?, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
+    public fun listCapabilitiesRequestConfig(teamId: kotlin.String, scopeId: kotlin.String?, type: TypeListCapabilities?, tag: kotlin.String?, key: kotlin.String?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -171,9 +168,6 @@ public open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, cli
                 }
                 if (key != null) {
                     put("key", listOf(key.toString()))
-                }
-                if (page != null) {
-                    put("page", listOf(page.toString()))
                 }
                 if (limit != null) {
                     put("limit", listOf(limit.toString()))
@@ -201,8 +195,7 @@ public open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, cli
      * By &#x60;key&#x60;, then &#x60;id&#x60;, ascending.
      * @param teamId The team the request acts on
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListDeviceCapabilitiesResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -213,8 +206,8 @@ public open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, cli
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun listDeviceCapabilities(teamId: kotlin.String, deviceId: kotlin.String, page: kotlin.Long? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListDeviceCapabilitiesResponse {
-        val localVarResponse = listDeviceCapabilitiesWithHttpInfo(teamId = teamId, deviceId = deviceId, page = page, limit = limit, cursor = cursor)
+    public fun listDeviceCapabilities(teamId: kotlin.String, deviceId: kotlin.String, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListDeviceCapabilitiesResponse {
+        val localVarResponse = listDeviceCapabilitiesWithHttpInfo(teamId = teamId, deviceId = deviceId, limit = limit, cursor = cursor)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListDeviceCapabilitiesResponse
@@ -237,8 +230,7 @@ public open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, cli
      * By &#x60;key&#x60;, then &#x60;id&#x60;, ascending.
      * @param teamId The team the request acts on
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListDeviceCapabilitiesResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -246,8 +238,8 @@ public open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, cli
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    public fun listDeviceCapabilitiesWithHttpInfo(teamId: kotlin.String, deviceId: kotlin.String, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListDeviceCapabilitiesResponse?> {
-        val localVariableConfig = listDeviceCapabilitiesRequestConfig(teamId = teamId, deviceId = deviceId, page = page, limit = limit, cursor = cursor)
+    public fun listDeviceCapabilitiesWithHttpInfo(teamId: kotlin.String, deviceId: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListDeviceCapabilitiesResponse?> {
+        val localVariableConfig = listDeviceCapabilitiesRequestConfig(teamId = teamId, deviceId = deviceId, limit = limit, cursor = cursor)
 
         return request<Unit, ListDeviceCapabilitiesResponse>(
             localVariableConfig
@@ -259,18 +251,14 @@ public open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, cli
      *
      * @param teamId The team the request acts on
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
-    public fun listDeviceCapabilitiesRequestConfig(teamId: kotlin.String, deviceId: kotlin.String, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
+    public fun listDeviceCapabilitiesRequestConfig(teamId: kotlin.String, deviceId: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
-                if (page != null) {
-                    put("page", listOf(page.toString()))
-                }
                 if (limit != null) {
                     put("limit", listOf(limit.toString()))
                 }

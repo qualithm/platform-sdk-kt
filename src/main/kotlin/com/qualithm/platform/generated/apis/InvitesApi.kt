@@ -298,8 +298,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      * List the team&#39;s pending invites
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListTeamInvitesResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -310,8 +309,8 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun listTeamInvites(teamId: kotlin.String, page: kotlin.Long? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListTeamInvitesResponse {
-        val localVarResponse = listTeamInvitesWithHttpInfo(teamId = teamId, page = page, limit = limit, cursor = cursor)
+    public fun listTeamInvites(teamId: kotlin.String, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListTeamInvitesResponse {
+        val localVarResponse = listTeamInvitesWithHttpInfo(teamId = teamId, limit = limit, cursor = cursor)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListTeamInvitesResponse
@@ -333,8 +332,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      * List the team&#39;s pending invites
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListTeamInvitesResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -342,8 +340,8 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    public fun listTeamInvitesWithHttpInfo(teamId: kotlin.String, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListTeamInvitesResponse?> {
-        val localVariableConfig = listTeamInvitesRequestConfig(teamId = teamId, page = page, limit = limit, cursor = cursor)
+    public fun listTeamInvitesWithHttpInfo(teamId: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListTeamInvitesResponse?> {
+        val localVariableConfig = listTeamInvitesRequestConfig(teamId = teamId, limit = limit, cursor = cursor)
 
         return request<Unit, ListTeamInvitesResponse>(
             localVariableConfig
@@ -354,18 +352,14 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      * To obtain the request config of the operation listTeamInvites
      *
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
-    public fun listTeamInvitesRequestConfig(teamId: kotlin.String, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
+    public fun listTeamInvitesRequestConfig(teamId: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
-                if (page != null) {
-                    put("page", listOf(page.toString()))
-                }
                 if (limit != null) {
                     put("limit", listOf(limit.toString()))
                 }
