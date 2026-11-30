@@ -470,8 +470,7 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
      * Newest first, by &#x60;triggeredAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
      * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListAutomationRunsResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -482,8 +481,8 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun listAutomationRuns(teamId: kotlin.String, automationId: kotlin.String, page: kotlin.Long? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListAutomationRunsResponse {
-        val localVarResponse = listAutomationRunsWithHttpInfo(teamId = teamId, automationId = automationId, page = page, limit = limit, cursor = cursor)
+    public fun listAutomationRuns(teamId: kotlin.String, automationId: kotlin.String, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListAutomationRunsResponse {
+        val localVarResponse = listAutomationRunsWithHttpInfo(teamId = teamId, automationId = automationId, limit = limit, cursor = cursor)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListAutomationRunsResponse
@@ -506,8 +505,7 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
      * Newest first, by &#x60;triggeredAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
      * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListAutomationRunsResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -515,8 +513,8 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    public fun listAutomationRunsWithHttpInfo(teamId: kotlin.String, automationId: kotlin.String, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListAutomationRunsResponse?> {
-        val localVariableConfig = listAutomationRunsRequestConfig(teamId = teamId, automationId = automationId, page = page, limit = limit, cursor = cursor)
+    public fun listAutomationRunsWithHttpInfo(teamId: kotlin.String, automationId: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListAutomationRunsResponse?> {
+        val localVariableConfig = listAutomationRunsRequestConfig(teamId = teamId, automationId = automationId, limit = limit, cursor = cursor)
 
         return request<Unit, ListAutomationRunsResponse>(
             localVariableConfig
@@ -528,18 +526,14 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
      *
      * @param teamId The team the request acts on
      * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
-    public fun listAutomationRunsRequestConfig(teamId: kotlin.String, automationId: kotlin.String, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
+    public fun listAutomationRunsRequestConfig(teamId: kotlin.String, automationId: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
-                if (page != null) {
-                    put("page", listOf(page.toString()))
-                }
                 if (limit != null) {
                     put("limit", listOf(limit.toString()))
                 }
@@ -638,8 +632,7 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
      * List the team&#39;s automations
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListAutomationsResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -650,8 +643,8 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun listAutomations(teamId: kotlin.String, page: kotlin.Long? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListAutomationsResponse {
-        val localVarResponse = listAutomationsWithHttpInfo(teamId = teamId, page = page, limit = limit, cursor = cursor)
+    public fun listAutomations(teamId: kotlin.String, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListAutomationsResponse {
+        val localVarResponse = listAutomationsWithHttpInfo(teamId = teamId, limit = limit, cursor = cursor)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListAutomationsResponse
@@ -673,8 +666,7 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
      * List the team&#39;s automations
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListAutomationsResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -682,8 +674,8 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    public fun listAutomationsWithHttpInfo(teamId: kotlin.String, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListAutomationsResponse?> {
-        val localVariableConfig = listAutomationsRequestConfig(teamId = teamId, page = page, limit = limit, cursor = cursor)
+    public fun listAutomationsWithHttpInfo(teamId: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListAutomationsResponse?> {
+        val localVariableConfig = listAutomationsRequestConfig(teamId = teamId, limit = limit, cursor = cursor)
 
         return request<Unit, ListAutomationsResponse>(
             localVariableConfig
@@ -694,18 +686,14 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
      * To obtain the request config of the operation listAutomations
      *
      * @param teamId The team the request acts on
-     * @param page Page number, from 1. Default 1. Ignored with &#x60;cursor&#x60;. (optional)
-     * @param limit Items per page, 1 to 100. Default 20, or 50 with &#x60;cursor&#x60;. (optional)
+     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
-    public fun listAutomationsRequestConfig(teamId: kotlin.String, page: kotlin.Long?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
+    public fun listAutomationsRequestConfig(teamId: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
-                if (page != null) {
-                    put("page", listOf(page.toString()))
-                }
                 if (limit != null) {
                     put("limit", listOf(limit.toString()))
                 }
