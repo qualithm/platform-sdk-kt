@@ -43,7 +43,7 @@ class PlatformClientTest {
 
     private fun client(
         stub: Stub,
-        token: String? = "qmt_test",
+        token: String? = "qm_tok_test",
         baseUrl: String? = null,
         environment: Map<String, String> = emptyMap(),
     ) =
@@ -69,7 +69,7 @@ class PlatformClientTest {
             "https://api.qualithm.com/v1/teams/$teamId/devices?limit=10&cursor=c1",
             request.url.toString(),
         )
-        assertEquals("Bearer qmt_test", request.header("Authorization"))
+        assertEquals("Bearer qm_tok_test", request.header("Authorization"))
     }
 
     @Test
@@ -81,7 +81,7 @@ class PlatformClientTest {
                 token = null,
                 environment =
                     mapOf(
-                        "QUALITHM_API_TOKEN" to "qmt_env",
+                        "QUALITHM_API_TOKEN" to "qm_tok_env",
                         "QUALITHM_API_URL" to "https://api.dev.qualithm.com/",
                     ),
             )
@@ -90,7 +90,7 @@ class PlatformClientTest {
 
         val request = stub.requests.single()
         assertEquals("https://api.dev.qualithm.com/healthz", request.url.toString())
-        assertEquals("Bearer qmt_env", request.header("Authorization"))
+        assertEquals("Bearer qm_tok_env", request.header("Authorization"))
         assertEquals("https://api.dev.qualithm.com", platform.baseUrl)
     }
 
@@ -100,11 +100,11 @@ class PlatformClientTest {
         val platform =
             client(
                 stub,
-                token = "qmt_arg",
+                token = "qm_tok_arg",
                 baseUrl = "http://localhost:3000",
                 environment =
                     mapOf(
-                        "QUALITHM_API_TOKEN" to "qmt_env",
+                        "QUALITHM_API_TOKEN" to "qm_tok_env",
                         "QUALITHM_API_URL" to "https://example.com",
                     ),
             )
@@ -113,7 +113,7 @@ class PlatformClientTest {
 
         val request = stub.requests.single()
         assertEquals("http://localhost:3000/healthz", request.url.toString())
-        assertEquals("Bearer qmt_arg", request.header("Authorization"))
+        assertEquals("Bearer qm_tok_arg", request.header("Authorization"))
     }
 
     @Test
