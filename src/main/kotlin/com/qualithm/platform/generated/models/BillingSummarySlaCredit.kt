@@ -32,7 +32,7 @@ import com.squareup.moshi.JsonClass
  * The team's latest SLA credit, from the last two closed months
  *
  * @param month The month the SLA was missed, as YYYY-MM
- * @param amount The credit off the next renewal
+ * @param amount The credit off the next renewal, with any earlier SLA credit it was combined with
  * @param state `applied` once the credit is on the subscription; `awaiting_approval` while staff review it
  */
 
@@ -43,7 +43,7 @@ public data class BillingSummarySlaCredit (
     @Json(name = "month")
     val month: kotlin.String,
 
-    /* The credit off the next renewal */
+    /* The credit off the next renewal, with any earlier SLA credit it was combined with */
     @Json(name = "amount")
     val amount: Money,
 
