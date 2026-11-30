@@ -21,7 +21,7 @@ import okhttp3.OkHttpClient
  *
  * Generated calls block the calling thread, so on Android make them off the main thread.
  *
- * @param token An API token (`qmt_…`). Defaults to `QUALITHM_API_TOKEN`.
+ * @param token An API token (`qm_tok_…`). Defaults to `QUALITHM_API_TOKEN`.
  * @param baseUrl The API's base URL. Defaults to `QUALITHM_API_URL`, else [DEFAULT_BASE_URL].
  * @param environment Where the defaults are read from.
  * @param httpClient The OkHttp client to send requests with; this client adds the token to a copy
