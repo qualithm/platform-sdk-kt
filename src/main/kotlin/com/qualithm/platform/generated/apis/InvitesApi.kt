@@ -298,7 +298,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      * List the team&#39;s pending invites
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListTeamInvitesResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -332,7 +332,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      * List the team&#39;s pending invites
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListTeamInvitesResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -352,7 +352,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      * To obtain the request config of the operation listTeamInvites
      *
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
@@ -385,7 +385,6 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      * Read the invite an invite link names
      * Says whether the caller can accept it: only the account whose email it names can. Answers &#x60;404&#x60; with &#x60;invite_expired&#x60; once the link has expired.
      * @param acceptInviteRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
      * @return LookupInviteResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -395,8 +394,8 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun lookupInvite(acceptInviteRequest: AcceptInviteRequest, idempotencyKey: kotlin.String? = null) : LookupInviteResponse {
-        val localVarResponse = lookupInviteWithHttpInfo(acceptInviteRequest = acceptInviteRequest, idempotencyKey = idempotencyKey)
+    public fun lookupInvite(acceptInviteRequest: AcceptInviteRequest) : LookupInviteResponse {
+        val localVarResponse = lookupInviteWithHttpInfo(acceptInviteRequest = acceptInviteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as LookupInviteResponse
@@ -418,15 +417,14 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      * Read the invite an invite link names
      * Says whether the caller can accept it: only the account whose email it names can. Answers &#x60;404&#x60; with &#x60;invite_expired&#x60; once the link has expired.
      * @param acceptInviteRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
      * @return ApiResponse<LookupInviteResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    public fun lookupInviteWithHttpInfo(acceptInviteRequest: AcceptInviteRequest, idempotencyKey: kotlin.String?) : ApiResponse<LookupInviteResponse?> {
-        val localVariableConfig = lookupInviteRequestConfig(acceptInviteRequest = acceptInviteRequest, idempotencyKey = idempotencyKey)
+    public fun lookupInviteWithHttpInfo(acceptInviteRequest: AcceptInviteRequest) : ApiResponse<LookupInviteResponse?> {
+        val localVariableConfig = lookupInviteRequestConfig(acceptInviteRequest = acceptInviteRequest)
 
         return request<AcceptInviteRequest, LookupInviteResponse>(
             localVariableConfig
@@ -437,16 +435,14 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      * To obtain the request config of the operation lookupInvite
      *
      * @param acceptInviteRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
      * @return RequestConfig
      */
-    public fun lookupInviteRequestConfig(acceptInviteRequest: AcceptInviteRequest, idempotencyKey: kotlin.String?) : RequestConfig<AcceptInviteRequest> {
+    public fun lookupInviteRequestConfig(acceptInviteRequest: AcceptInviteRequest) : RequestConfig<AcceptInviteRequest> {
         val localVariableBody = acceptInviteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
-        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
 
         return RequestConfig(
             method = RequestMethod.POST,

@@ -301,7 +301,7 @@ public open class DevicesApi(basePath: kotlin.String = defaultBasePath, client: 
      * @param teamId The team the request acts on
      * @param scopeId Only the devices directly in this scope, not the scopes under it (optional)
      * @param tag Only devices carrying this tag, matched case-insensitively (optional)
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListDevicesResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -337,7 +337,7 @@ public open class DevicesApi(basePath: kotlin.String = defaultBasePath, client: 
      * @param teamId The team the request acts on
      * @param scopeId Only the devices directly in this scope, not the scopes under it (optional)
      * @param tag Only devices carrying this tag, matched case-insensitively (optional)
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListDevicesResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -359,7 +359,7 @@ public open class DevicesApi(basePath: kotlin.String = defaultBasePath, client: 
      * @param teamId The team the request acts on
      * @param scopeId Only the devices directly in this scope, not the scopes under it (optional)
      * @param tag Only devices carrying this tag, matched case-insensitively (optional)
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
@@ -398,7 +398,7 @@ public open class DevicesApi(basePath: kotlin.String = defaultBasePath, client: 
      * List the live state of a team&#39;s devices
      * By &#x60;deviceId&#x60;, ascending. A deleted device has no row.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListTeamDeviceStatesResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -432,7 +432,7 @@ public open class DevicesApi(basePath: kotlin.String = defaultBasePath, client: 
      * List the live state of a team&#39;s devices
      * By &#x60;deviceId&#x60;, ascending. A deleted device has no row.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListTeamDeviceStatesResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -452,7 +452,7 @@ public open class DevicesApi(basePath: kotlin.String = defaultBasePath, client: 
      * To obtain the request config of the operation listTeamDeviceStates
      *
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */

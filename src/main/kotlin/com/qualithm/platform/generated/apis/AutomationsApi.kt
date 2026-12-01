@@ -470,7 +470,7 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
      * Newest first, by &#x60;triggeredAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
      * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListAutomationRunsResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -505,7 +505,7 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
      * Newest first, by &#x60;triggeredAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
      * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListAutomationRunsResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -526,7 +526,7 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
      *
      * @param teamId The team the request acts on
      * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
@@ -632,7 +632,7 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
      * List the team&#39;s automations
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListAutomationsResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -666,7 +666,7 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
      * List the team&#39;s automations
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListAutomationsResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -686,7 +686,7 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
      * To obtain the request config of the operation listAutomations
      *
      * @param teamId The team the request acts on
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
@@ -1020,7 +1020,7 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
             path = "/v1/automations/trigger",
             query = localVariableQuery,
             headers = localVariableHeaders,
-            requiresAuthentication = false,
+            requiresAuthentication = true,
             body = localVariableBody
         )
     }

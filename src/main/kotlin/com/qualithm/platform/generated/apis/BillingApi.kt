@@ -216,7 +216,7 @@ public open class BillingApi(basePath: kotlin.String = defaultBasePath, client: 
      * List the team&#39;s invoices
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListInvoicesResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -250,7 +250,7 @@ public open class BillingApi(basePath: kotlin.String = defaultBasePath, client: 
      * List the team&#39;s invoices
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListInvoicesResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -270,7 +270,7 @@ public open class BillingApi(basePath: kotlin.String = defaultBasePath, client: 
      * To obtain the request config of the operation listInvoices
      *
      * @param teamId The team the request acts on
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
@@ -304,7 +304,6 @@ public open class BillingApi(basePath: kotlin.String = defaultBasePath, client: 
      * 
      * @param teamId The team the request acts on
      * @param previewTierChangeRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
      * @return PreviewTierChangeResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -314,8 +313,8 @@ public open class BillingApi(basePath: kotlin.String = defaultBasePath, client: 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun previewTierChange(teamId: kotlin.String, previewTierChangeRequest: PreviewTierChangeRequest, idempotencyKey: kotlin.String? = null) : PreviewTierChangeResponse {
-        val localVarResponse = previewTierChangeWithHttpInfo(teamId = teamId, previewTierChangeRequest = previewTierChangeRequest, idempotencyKey = idempotencyKey)
+    public fun previewTierChange(teamId: kotlin.String, previewTierChangeRequest: PreviewTierChangeRequest) : PreviewTierChangeResponse {
+        val localVarResponse = previewTierChangeWithHttpInfo(teamId = teamId, previewTierChangeRequest = previewTierChangeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as PreviewTierChangeResponse
@@ -338,15 +337,14 @@ public open class BillingApi(basePath: kotlin.String = defaultBasePath, client: 
      * 
      * @param teamId The team the request acts on
      * @param previewTierChangeRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
      * @return ApiResponse<PreviewTierChangeResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    public fun previewTierChangeWithHttpInfo(teamId: kotlin.String, previewTierChangeRequest: PreviewTierChangeRequest, idempotencyKey: kotlin.String?) : ApiResponse<PreviewTierChangeResponse?> {
-        val localVariableConfig = previewTierChangeRequestConfig(teamId = teamId, previewTierChangeRequest = previewTierChangeRequest, idempotencyKey = idempotencyKey)
+    public fun previewTierChangeWithHttpInfo(teamId: kotlin.String, previewTierChangeRequest: PreviewTierChangeRequest) : ApiResponse<PreviewTierChangeResponse?> {
+        val localVariableConfig = previewTierChangeRequestConfig(teamId = teamId, previewTierChangeRequest = previewTierChangeRequest)
 
         return request<PreviewTierChangeRequest, PreviewTierChangeResponse>(
             localVariableConfig
@@ -358,16 +356,14 @@ public open class BillingApi(basePath: kotlin.String = defaultBasePath, client: 
      *
      * @param teamId The team the request acts on
      * @param previewTierChangeRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
      * @return RequestConfig
      */
-    public fun previewTierChangeRequestConfig(teamId: kotlin.String, previewTierChangeRequest: PreviewTierChangeRequest, idempotencyKey: kotlin.String?) : RequestConfig<PreviewTierChangeRequest> {
+    public fun previewTierChangeRequestConfig(teamId: kotlin.String, previewTierChangeRequest: PreviewTierChangeRequest) : RequestConfig<PreviewTierChangeRequest> {
         val localVariableBody = previewTierChangeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
-        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
 
         return RequestConfig(
             method = RequestMethod.POST,
