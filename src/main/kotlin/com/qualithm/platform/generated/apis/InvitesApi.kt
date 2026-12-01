@@ -141,7 +141,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * POST /v1/teams/{teamId}/invites
      * Invite email addresses to the team
-     * Each address gets an invite whose link expires after 7 days; only the account with that email can accept it. The team may send a limited number of invite emails per hour.
+     * Each address gets an invite whose link expires after 7 days; only the account with that email can accept it. The team, and the inviting account across all its teams, may each send a limited number of invite emails per hour.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param createTeamInviteRequest 
      * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
@@ -175,7 +175,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * POST /v1/teams/{teamId}/invites
      * Invite email addresses to the team
-     * Each address gets an invite whose link expires after 7 days; only the account with that email can accept it. The team may send a limited number of invite emails per hour.
+     * Each address gets an invite whose link expires after 7 days; only the account with that email can accept it. The team, and the inviting account across all its teams, may each send a limited number of invite emails per hour.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param createTeamInviteRequest 
      * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
