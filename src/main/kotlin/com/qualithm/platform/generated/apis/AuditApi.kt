@@ -59,7 +59,7 @@ public open class AuditApi(basePath: kotlin.String = defaultBasePath, client: Ca
      * List the team&#39;s activity, newest first
      * Newest first, by &#x60;occurredAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListAuditEventsResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -93,7 +93,7 @@ public open class AuditApi(basePath: kotlin.String = defaultBasePath, client: Ca
      * List the team&#39;s activity, newest first
      * Newest first, by &#x60;occurredAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListAuditEventsResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -113,7 +113,7 @@ public open class AuditApi(basePath: kotlin.String = defaultBasePath, client: Ca
      * To obtain the request config of the operation listAuditEvents
      *
      * @param teamId The team the request acts on
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */

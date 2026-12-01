@@ -133,7 +133,7 @@ public open class ApiTokensApi(basePath: kotlin.String = defaultBasePath, client
      * List API tokens in this team: everyone&#39;s for an owner, otherwise the caller&#39;s own
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListApiTokensResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -167,7 +167,7 @@ public open class ApiTokensApi(basePath: kotlin.String = defaultBasePath, client
      * List API tokens in this team: everyone&#39;s for an owner, otherwise the caller&#39;s own
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListApiTokensResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -187,7 +187,7 @@ public open class ApiTokensApi(basePath: kotlin.String = defaultBasePath, client
      * To obtain the request config of the operation listApiTokens
      *
      * @param teamId The team the request acts on
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */

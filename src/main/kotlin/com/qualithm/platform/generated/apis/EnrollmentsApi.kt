@@ -216,7 +216,7 @@ public open class EnrollmentsApi(basePath: kotlin.String = defaultBasePath, clie
      * List the team&#39;s claim codes
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListEnrollmentsResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -250,7 +250,7 @@ public open class EnrollmentsApi(basePath: kotlin.String = defaultBasePath, clie
      * List the team&#39;s claim codes
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
      * @param teamId The team the request acts on
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListEnrollmentsResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -270,7 +270,7 @@ public open class EnrollmentsApi(basePath: kotlin.String = defaultBasePath, clie
      * To obtain the request config of the operation listEnrollments
      *
      * @param teamId The team the request acts on
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */

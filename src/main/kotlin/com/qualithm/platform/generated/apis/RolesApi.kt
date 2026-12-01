@@ -58,7 +58,7 @@ public open class RolesApi(basePath: kotlin.String = defaultBasePath, client: Ca
      * GET /v1/account/memberships
      * List the teams the caller belongs to and their role in each
      * Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListRolesResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -91,7 +91,7 @@ public open class RolesApi(basePath: kotlin.String = defaultBasePath, client: Ca
      * GET /v1/account/memberships
      * List the teams the caller belongs to and their role in each
      * Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListRolesResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -110,7 +110,7 @@ public open class RolesApi(basePath: kotlin.String = defaultBasePath, client: Ca
     /**
      * To obtain the request config of the operation listRoles
      *
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */

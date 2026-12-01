@@ -87,7 +87,7 @@ public open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, cli
      * @param type Only capabilities of this type (optional)
      * @param tag Only capabilities tagged this, or on a device tagged this (optional)
      * @param key Only capabilities with this key (optional)
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListCapabilitiesResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -125,7 +125,7 @@ public open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, cli
      * @param type Only capabilities of this type (optional)
      * @param tag Only capabilities tagged this, or on a device tagged this (optional)
      * @param key Only capabilities with this key (optional)
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListCapabilitiesResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -149,7 +149,7 @@ public open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, cli
      * @param type Only capabilities of this type (optional)
      * @param tag Only capabilities tagged this, or on a device tagged this (optional)
      * @param key Only capabilities with this key (optional)
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
@@ -195,7 +195,7 @@ public open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, cli
      * By &#x60;key&#x60;, then &#x60;id&#x60;, ascending.
      * @param teamId The team the request acts on
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListDeviceCapabilitiesResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -230,7 +230,7 @@ public open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, cli
      * By &#x60;key&#x60;, then &#x60;id&#x60;, ascending.
      * @param teamId The team the request acts on
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListDeviceCapabilitiesResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -251,7 +251,7 @@ public open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, cli
      *
      * @param teamId The team the request acts on
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */

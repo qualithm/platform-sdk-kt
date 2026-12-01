@@ -40,7 +40,7 @@ public data class CreateEnrollmentRequest (
 
     /* The scope the device joins */
     @Json(name = "scopeId")
-    val scopeId: kotlin.String? = null,
+    val scopeId: kotlin.String,
 
     /* Up to 64 characters */
     @Json(name = "label")

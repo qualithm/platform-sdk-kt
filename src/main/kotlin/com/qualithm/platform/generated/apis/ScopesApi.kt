@@ -301,7 +301,7 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
      * @param teamId The team the request acts on
      * @param scopeId A scope ID: &#x60;scp_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;spc_…&#x60;
      * @param tag Only devices carrying this tag, matched case-insensitively (optional)
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListScopeDevicesResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -337,7 +337,7 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
      * @param teamId The team the request acts on
      * @param scopeId A scope ID: &#x60;scp_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;spc_…&#x60;
      * @param tag Only devices carrying this tag, matched case-insensitively (optional)
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListScopeDevicesResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -359,7 +359,7 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
      * @param teamId The team the request acts on
      * @param scopeId A scope ID: &#x60;scp_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;spc_…&#x60;
      * @param tag Only devices carrying this tag, matched case-insensitively (optional)
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
@@ -416,7 +416,7 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
      * @param teamId The team the request acts on
      * @param zone Only the scopes in this zone (optional)
      * @param parentId Only the scopes directly under this one (optional)
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListScopesResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -452,7 +452,7 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
      * @param teamId The team the request acts on
      * @param zone Only the scopes in this zone (optional)
      * @param parentId Only the scopes directly under this one (optional)
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListScopesResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -474,7 +474,7 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
      * @param teamId The team the request acts on
      * @param zone Only the scopes in this zone (optional)
      * @param parentId Only the scopes directly under this one (optional)
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
