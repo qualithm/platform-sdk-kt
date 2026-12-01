@@ -33,7 +33,7 @@ import com.squareup.moshi.JsonClass
  *
  * @param name 
  * @param scopeId A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…`
- * @param payload Replaces every widget; null for none
+ * @param payload Replaces every widget; null for none. At most 64 KiB once serialised
  */
 
 
@@ -46,7 +46,7 @@ public data class UpdateDashboardRequest (
     @Json(name = "scopeId")
     val scopeId: kotlin.String? = null,
 
-    /* Replaces every widget; null for none */
+    /* Replaces every widget; null for none. At most 64 KiB once serialised */
     @Json(name = "payload")
     val payload: kotlin.collections.List<DashboardWidget>? = null
 
