@@ -60,13 +60,13 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
      * By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. Every page reads the same range, so pass the same query with each cursor.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
-     * @param metric The metric to read
-     * @param from Range start, RFC 3339, inclusive
-     * @param to Range end, RFC 3339, exclusive
-     * @param bucket Bucket width in seconds. Default 60. (optional)
+     * @param metric The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;
+     * @param from Range start, RFC 3339, inclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.
+     * @param to Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.
+     * @param bucket Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
      * @param agg Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
      * @param fill &#x60;locf&#x60; carries the last observation forward across empty buckets (optional)
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListTelemetryResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -101,13 +101,13 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
      * By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. Every page reads the same range, so pass the same query with each cursor.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
-     * @param metric The metric to read
-     * @param from Range start, RFC 3339, inclusive
-     * @param to Range end, RFC 3339, exclusive
-     * @param bucket Bucket width in seconds. Default 60. (optional)
+     * @param metric The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;
+     * @param from Range start, RFC 3339, inclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.
+     * @param to Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.
+     * @param bucket Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
      * @param agg Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
      * @param fill &#x60;locf&#x60; carries the last observation forward across empty buckets (optional)
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListTelemetryResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -128,13 +128,13 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
      *
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
-     * @param metric The metric to read
-     * @param from Range start, RFC 3339, inclusive
-     * @param to Range end, RFC 3339, exclusive
-     * @param bucket Bucket width in seconds. Default 60. (optional)
+     * @param metric The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;
+     * @param from Range start, RFC 3339, inclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.
+     * @param to Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.
+     * @param bucket Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
      * @param agg Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
      * @param fill &#x60;locf&#x60; carries the last observation forward across empty buckets (optional)
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */

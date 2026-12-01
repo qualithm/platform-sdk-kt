@@ -38,7 +38,7 @@ public data class CreateDeviceRequest (
 
     /* A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…` */
     @Json(name = "scopeId")
-    val scopeId: kotlin.String? = null
+    val scopeId: kotlin.String
 
 ) {
 
