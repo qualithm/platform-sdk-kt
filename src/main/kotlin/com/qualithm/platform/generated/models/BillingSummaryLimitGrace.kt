@@ -30,16 +30,16 @@ import com.squareup.moshi.JsonClass
 /**
  * Set while a downgrade's grace period keeps more history than the current plan does. After `endsAt`, history the current plan doesn't keep is deleted
  *
- * @param endsAt ISO 8601 time
+ * @param endsAt When the grace period ends
  * @param retentionDays The days of history the grace keeps until `endsAt`
  */
 
 
 public data class BillingSummaryLimitGrace (
 
-    /* ISO 8601 time */
+    /* When the grace period ends */
     @Json(name = "endsAt")
-    val endsAt: kotlin.String,
+    val endsAt: java.time.OffsetDateTime,
 
     /* The days of history the grace keeps until `endsAt` */
     @Json(name = "retentionDays")

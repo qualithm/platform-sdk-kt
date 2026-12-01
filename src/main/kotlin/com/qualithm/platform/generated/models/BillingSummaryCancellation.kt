@@ -30,15 +30,15 @@ import com.squareup.moshi.JsonClass
 /**
  * Set when the paid plan is cancelled at the end of its period
  *
- * @param endsAt ISO 8601 time the plan ends and the team moves to free
+ * @param endsAt UTC time, RFC 3339
  */
 
 
 public data class BillingSummaryCancellation (
 
-    /* ISO 8601 time the plan ends and the team moves to free */
+    /* UTC time, RFC 3339 */
     @Json(name = "endsAt")
-    val endsAt: kotlin.String?
+    val endsAt: java.time.OffsetDateTime?
 
 ) {
 
