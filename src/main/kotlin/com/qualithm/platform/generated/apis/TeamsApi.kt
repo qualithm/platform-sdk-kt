@@ -28,7 +28,6 @@ import okhttp3.Call
 import okhttp3.HttpUrl
 
 import com.qualithm.platform.generated.models.ApiError
-import com.qualithm.platform.generated.models.CreateTeamResponse
 import com.qualithm.platform.generated.models.GetTeamResponse
 import com.qualithm.platform.generated.models.ListTeamsResponse
 import com.qualithm.platform.generated.models.UpdateTeamRequest
@@ -55,80 +54,6 @@ public open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Ca
         public val defaultBasePath: String by lazy {
             System.getProperties().getProperty(ApiClient.BASE_URL_KEY, "http://localhost")
         }
-    }
-
-    /**
-     * POST /v1/teams
-     * Create a team with the caller as owner
-     * The platform names the team; rename it with &#x60;updateTeam&#x60;. The caller switches to the new team.
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
-     * @return CreateTeamResponse
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     * @throws UnsupportedOperationException If the API returns an informational or redirection response
-     * @throws ClientException If the API returns a client error response
-     * @throws ServerException If the API returns a server error response
-     */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun createTeam(idempotencyKey: kotlin.String? = null) : CreateTeamResponse {
-        val localVarResponse = createTeamWithHttpInfo(idempotencyKey = idempotencyKey)
-
-        return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateTeamResponse
-            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
-            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
-            ResponseType.ClientError -> {
-                val localVarError = localVarResponse as ClientError<*>
-                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
-            }
-            ResponseType.ServerError -> {
-                val localVarError = localVarResponse as ServerError<*>
-                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
-            }
-        }
-    }
-
-    /**
-     * POST /v1/teams
-     * Create a team with the caller as owner
-     * The platform names the team; rename it with &#x60;updateTeam&#x60;. The caller switches to the new team.
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
-     * @return ApiResponse<CreateTeamResponse?>
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class)
-    public fun createTeamWithHttpInfo(idempotencyKey: kotlin.String?) : ApiResponse<CreateTeamResponse?> {
-        val localVariableConfig = createTeamRequestConfig(idempotencyKey = idempotencyKey)
-
-        return request<Unit, CreateTeamResponse>(
-            localVariableConfig
-        )
-    }
-
-    /**
-     * To obtain the request config of the operation createTeam
-     *
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
-     * @return RequestConfig
-     */
-    public fun createTeamRequestConfig(idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
-        val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Accept"] = "application/json"
-        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
-
-        return RequestConfig(
-            method = RequestMethod.POST,
-            path = "/v1/teams",
-            query = localVariableQuery,
-            headers = localVariableHeaders,
-            requiresAuthentication = true,
-            body = localVariableBody
-        )
     }
 
     /**

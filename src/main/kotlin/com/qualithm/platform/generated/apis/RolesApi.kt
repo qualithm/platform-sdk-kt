@@ -56,7 +56,7 @@ public open class RolesApi(basePath: kotlin.String = defaultBasePath, client: Ca
 
     /**
      * GET /v1/account/memberships
-     * List the teams the caller belongs to and their role in each
+     * List the teams the caller belongs to and their role in each; a token sees only its own
      * Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
      * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
@@ -89,7 +89,7 @@ public open class RolesApi(basePath: kotlin.String = defaultBasePath, client: Ca
 
     /**
      * GET /v1/account/memberships
-     * List the teams the caller belongs to and their role in each
+     * List the teams the caller belongs to and their role in each; a token sees only its own
      * Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
      * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
