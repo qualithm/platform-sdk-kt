@@ -283,7 +283,7 @@ public open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Ca
      * GET /v1/teams
      * List the caller&#39;s teams; an API token sees only its own
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListTeamsResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -316,7 +316,7 @@ public open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Ca
      * GET /v1/teams
      * List the caller&#39;s teams; an API token sees only its own
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListTeamsResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -335,7 +335,7 @@ public open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Ca
     /**
      * To obtain the request config of the operation listTeams
      *
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */

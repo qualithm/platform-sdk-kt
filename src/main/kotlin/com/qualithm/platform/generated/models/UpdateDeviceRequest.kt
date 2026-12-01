@@ -30,7 +30,7 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param name 
+ * @param name Unique among the live devices of the scope it ends up in; an empty name is refused
  * @param scopeId A scope in the device's zone; a device stays in the zone it was claimed in
  * @param parked Parking holds until a member unparks the device: it can't connect or write meanwhile, but it can renew its credentials, so they and its history stay. Parking an idle-parked device makes it a member's park. An idle park lifts when the device next connects in its zone with a valid credential
  * @param tags Replaces the device's tags; `[]` clears them. Stored lowercased
@@ -39,6 +39,7 @@ import com.squareup.moshi.JsonClass
 
 public data class UpdateDeviceRequest (
 
+    /* Unique among the live devices of the scope it ends up in; an empty name is refused */
     @Json(name = "name")
     val name: kotlin.String? = null,
 

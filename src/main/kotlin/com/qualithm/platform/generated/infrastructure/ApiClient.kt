@@ -364,6 +364,11 @@ public open class ApiClient(public val baseUrl: String, public val client: Call.
                 requestConfig.headers[AUTHORIZATION] = "Bearer $token"
             }
         }
+        if (requestConfig.headers[AUTHORIZATION].isNullOrEmpty()) {
+            accessTokenProvider()?.let { token ->
+                requestConfig.headers[AUTHORIZATION] = "Bearer $token"
+            }
+        }
     }
 
     protected inline fun <reified I, reified T: Any?> request(requestConfig: RequestConfig<I>): ApiResponse<T?> {

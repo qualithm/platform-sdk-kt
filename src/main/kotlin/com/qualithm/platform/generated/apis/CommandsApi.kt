@@ -146,7 +146,7 @@ public open class CommandsApi(basePath: kotlin.String = defaultBasePath, client:
      * Newest first, by &#x60;settledAt&#x60; (or &#x60;enqueuedAt&#x60; while unsettled) then &#x60;id&#x60;.
      * @param teamId The team the request acts on
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListDeviceCommandsResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -181,7 +181,7 @@ public open class CommandsApi(basePath: kotlin.String = defaultBasePath, client:
      * Newest first, by &#x60;settledAt&#x60; (or &#x60;enqueuedAt&#x60; while unsettled) then &#x60;id&#x60;.
      * @param teamId The team the request acts on
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListDeviceCommandsResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -202,7 +202,7 @@ public open class CommandsApi(basePath: kotlin.String = defaultBasePath, client:
      *
      * @param teamId The team the request acts on
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
-     * @param limit Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
