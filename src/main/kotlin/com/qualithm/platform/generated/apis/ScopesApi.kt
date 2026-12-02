@@ -62,7 +62,7 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
     /**
      * POST /v1/teams/{teamId}/scopes
      * Create a scope, top-level in a zone or under a parent
-     * 
+     * &#x60;409&#x60; with &#x60;scope_too_deep&#x60; when the new scope would sit deeper than 16 levels, or &#x60;scope_limit&#x60; when the team already holds 1000 live scopes; &#x60;zone_mismatch&#x60; when &#x60;zone&#x60; differs from the parent&#39;s.
      * @param teamId The team the request acts on
      * @param createScopeRequest 
      * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
@@ -96,7 +96,7 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
     /**
      * POST /v1/teams/{teamId}/scopes
      * Create a scope, top-level in a zone or under a parent
-     * 
+     * &#x60;409&#x60; with &#x60;scope_too_deep&#x60; when the new scope would sit deeper than 16 levels, or &#x60;scope_limit&#x60; when the team already holds 1000 live scopes; &#x60;zone_mismatch&#x60; when &#x60;zone&#x60; differs from the parent&#39;s.
      * @param teamId The team the request acts on
      * @param createScopeRequest 
      * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
