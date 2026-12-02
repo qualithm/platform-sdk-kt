@@ -31,7 +31,7 @@ import com.squareup.moshi.JsonClass
  * The scope the already-claimed device belongs to
  *
  * @param id A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…`
- * @param name 
+ * @param name
  */
 
 

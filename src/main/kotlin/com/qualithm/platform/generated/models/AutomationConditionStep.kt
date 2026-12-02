@@ -30,7 +30,7 @@ import com.squareup.moshi.JsonClass
 /**
  * A chain step that halts the run when its condition does not hold.
  *
- * @param kind 
+ * @param kind
  * @param config The trigger or step's own settings, shaped by its type
  */
 
@@ -47,8 +47,6 @@ public data class AutomationConditionStep (
 ) {
 
     /**
-     * 
-     *
      * Values: CONDITION,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

@@ -28,8 +28,6 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param scopeId The scope the device joins
  * @param label Up to 64 characters
  * @param expiresInMinutes How long the code can be claimed. Default 1440 (24 hours).

@@ -31,7 +31,7 @@ import com.squareup.moshi.JsonClass
 /**
  * The body of every error response.
  *
- * @param message 
+ * @param message
  * @param code A stable machine code. Branch on it, never on `message`; decode an unknown value to a fallback.
  * @param requestId The `Request-Id` this response carried; quote it
  * @param details Each field that failed validation. Validation errors only.

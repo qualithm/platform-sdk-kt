@@ -32,7 +32,7 @@ import com.squareup.moshi.JsonClass
 /**
  * The next renewal from Polar, before tax; null on the free plan, for a plan set to end, or when estimated
  *
- * @param lines 
+ * @param lines
  * @param subtotal The sum of the lines, before discounts
  * @param discount What the subscription's discount takes off
  * @param credit Credit applied to the renewal; zero, since SLA credits arrive as a discount

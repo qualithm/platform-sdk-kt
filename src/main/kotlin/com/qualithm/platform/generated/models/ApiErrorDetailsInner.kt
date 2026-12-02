@@ -28,10 +28,8 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param `field` A JSON pointer into the request
- * @param message 
+ * @param message
  */
 
 

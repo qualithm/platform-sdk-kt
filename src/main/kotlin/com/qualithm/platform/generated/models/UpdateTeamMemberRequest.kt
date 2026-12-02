@@ -29,9 +29,7 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
- * @param role 
+ * @param role
  */
 
 

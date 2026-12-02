@@ -32,7 +32,7 @@ import com.squareup.moshi.JsonClass
  *
  * @param id An audit event ID: `aud_…`; also accepts the legacy `evt_…`
  * @param teamId A team ID: `tem_…`; also accepts the legacy `tm_…`
- * @param actorKind 
+ * @param actorKind
  * @param actorId An ID of any kind: `<kind>_[<zone>_]<ULID>`
  * @param action Dot-namespaced action, e.g. `device.claim`
  * @param targetKind What the action acted on, e.g. `device`
@@ -82,8 +82,6 @@ public data class AuditEvent (
 ) {
 
     /**
-     * 
-     *
      * Values: MEMBER,DEVICE,SYSTEM,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

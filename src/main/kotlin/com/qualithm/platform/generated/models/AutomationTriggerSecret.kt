@@ -28,8 +28,6 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param url Where to POST the trigger
  * @param secret The bearer secret; shown once, never retrievable again
  */

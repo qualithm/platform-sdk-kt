@@ -34,8 +34,8 @@ import com.squareup.moshi.JsonClass
  * @param id An API token ID: `tok_…`
  * @param accountId An account ID: `acc_…`
  * @param teamId A team ID: `tem_…`; also accepts the legacy `tm_…`
- * @param name 
- * @param status 
+ * @param name
+ * @param status
  * @param role The token's role ceiling; null means the creator's current role
  * @param expiresAt UTC time, RFC 3339
  * @param lastUsedAt UTC time, RFC 3339
@@ -92,8 +92,6 @@ public data class ApiToken (
 ) {
 
     /**
-     * 
-     *
      * Values: ACTIVE,REVOKED,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

@@ -32,10 +32,10 @@ import com.squareup.moshi.JsonClass
  *
  * @param id A command ID: `cmd_<zone>_…`; also accepts the legacy `cmd_…`
  * @param deviceId A device ID: `dvc_<zone>_…`; also accepts the legacy `dev_…`
- * @param source 
- * @param topic 
- * @param status 
- * @param lastError 
+ * @param source
+ * @param topic
+ * @param status
+ * @param lastError
  * @param enqueuedAt UTC time, RFC 3339
  * @param settledAt UTC time, RFC 3339
  */
@@ -74,8 +74,6 @@ public data class DeviceCommand (
 ) {
 
     /**
-     * 
-     *
      * Values: AUTOMATION,DASHBOARD,API,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)
@@ -86,8 +84,6 @@ public data class DeviceCommand (
         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
     }
     /**
-     * 
-     *
      * Values: PENDING,SENT,FAILED,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

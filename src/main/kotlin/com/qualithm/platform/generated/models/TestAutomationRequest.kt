@@ -32,7 +32,7 @@ import com.squareup.moshi.JsonClass
  * A device or a sample to test against; a device is required without a sample
  *
  * @param deviceId The device whose latest reading the test evaluates; the trigger's own device when absent
- * @param sample 
+ * @param sample
  * @param notify Also send a test notification, marked as a test, to you alone, when a notification would fire
  */
 

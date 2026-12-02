@@ -28,11 +28,9 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param id An account ID: `acc_…`
- * @param email 
- * @param name 
+ * @param email
+ * @param name
  * @param termsVersion The current Terms of Service version. Ask the person to accept when it differs from `termsAcceptedVersion`.
  * @param termsAcceptedVersion The terms version the person last accepted, or null
  * @param termsAcceptedAt UTC time, RFC 3339

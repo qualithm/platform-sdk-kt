@@ -30,8 +30,8 @@ import com.squareup.moshi.JsonClass
 /**
  * A chain step that does something.
  *
- * @param kind 
- * @param type 
+ * @param kind
+ * @param type
  * @param config The trigger or step's own settings, shaped by its type
  */
 
@@ -51,8 +51,6 @@ public data class AutomationActionStep (
 ) {
 
     /**
-     * 
-     *
      * Values: ACTION,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)
@@ -61,8 +59,6 @@ public data class AutomationActionStep (
         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
     }
     /**
-     * 
-     *
      * Values: DEVICE_COMMAND,NOTIFICATION,OUTBOUND_WEBHOOK,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

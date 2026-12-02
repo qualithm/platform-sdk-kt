@@ -30,10 +30,10 @@ import com.squareup.moshi.JsonClass
 /**
  * Placement in grid cells: x and y not negative, w and h positive
  *
- * @param x 
- * @param y 
- * @param w 
- * @param h 
+ * @param x
+ * @param y
+ * @param w
+ * @param h
  */
 
 

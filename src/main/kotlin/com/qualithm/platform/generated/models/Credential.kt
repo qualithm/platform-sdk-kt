@@ -33,11 +33,11 @@ import com.squareup.moshi.JsonClass
  * @param id A credential ID: `crd_<zone>_…`; also accepts the legacy `cred_…`
  * @param deviceId A device ID: `dvc_<zone>_…`; also accepts the legacy `dev_…`
  * @param authorityId A device authority ID: `dca_…`; also accepts the legacy `auth_…`
- * @param kind 
+ * @param kind
  * @param certFingerprint SHA-256 of a cert credential's certificate
- * @param certSubject 
- * @param label 
- * @param status 
+ * @param certSubject
+ * @param label
+ * @param status
  * @param expiresAt UTC time, RFC 3339
  * @param lastUsedAt UTC time, RFC 3339
  * @param rotatedFrom A credential ID: `crd_<zone>_…`; also accepts the legacy `cred_…`
@@ -99,8 +99,6 @@ public data class Credential (
 ) {
 
     /**
-     * 
-     *
      * Values: TOKEN,CERT,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)
@@ -110,8 +108,6 @@ public data class Credential (
         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
     }
     /**
-     * 
-     *
      * Values: ACTIVE,REVOKED,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

@@ -29,14 +29,12 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param deviceId A device ID: `dvc_<zone>_…`; also accepts the legacy `dev_…`
  * @param scopeId A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…`
  * @param online Whether the device was seen within the offline window
  * @param lastSeenAt When the device was last seen
  * @param metrics The device's current metrics
- * @param primary 
+ * @param primary
  */
 
 

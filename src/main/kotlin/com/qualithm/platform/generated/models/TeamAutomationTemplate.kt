@@ -29,14 +29,12 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
- * @param id 
- * @param version 
- * @param name 
- * @param description 
- * @param trigger 
- * @param slots 
+ * @param id
+ * @param version
+ * @param name
+ * @param description
+ * @param trigger
+ * @param slots
  * @param needs What the template requires: a reading to watch, a device to command, a schedule or a webhook
  * @param usable Whether at least one of the team's devices can use it
  * @param devices The ids of the team's devices that can use it
@@ -78,8 +76,6 @@ public data class TeamAutomationTemplate (
 ) {
 
     /**
-     * 
-     *
      * Values: EVENT,CONNECTIVITY,SCHEDULE,WEBHOOK,MANUAL,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

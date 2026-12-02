@@ -32,13 +32,13 @@ import com.squareup.moshi.JsonClass
 /**
  * An unsaved automation, as a create sends it with the name optional, and a device or a sample to test against
  *
- * @param name 
+ * @param name
  * @param scopeId A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…`
- * @param payload 
+ * @param payload
  * @param template A template id to expand the chain from; exclusive with `payload`
  * @param params The template's slot values, keyed by slot name; used with `template`
  * @param deviceId The device whose latest reading the test evaluates; the trigger's own device when absent
- * @param sample 
+ * @param sample
  * @param notify Also send a test notification, marked as a test, to you alone, when a notification would fire
  */
 

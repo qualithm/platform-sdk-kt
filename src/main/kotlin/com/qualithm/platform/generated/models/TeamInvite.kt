@@ -33,11 +33,11 @@ import com.squareup.moshi.JsonClass
  *
  * @param id An invite ID: `ivt_…`
  * @param teamId A team ID: `tem_…`; also accepts the legacy `tm_…`
- * @param teamName 
+ * @param teamName
  * @param email The invited address; only its account can accept
- * @param role 
+ * @param role
  * @param invitedBy An account ID: `acc_…`
- * @param inviterName 
+ * @param inviterName
  * @param expiresAt When its link stops working
  * @param createdAt UTC time, RFC 3339
  * @param updatedAt UTC time, RFC 3339

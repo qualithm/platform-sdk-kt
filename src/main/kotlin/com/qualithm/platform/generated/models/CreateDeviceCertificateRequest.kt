@@ -28,8 +28,6 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param csrPem The device's PEM certificate signing request
  * @param label Up to 64 characters
  * @param expiresInDays Certificate lifetime in days, at most 30 for a development device. Default 30.

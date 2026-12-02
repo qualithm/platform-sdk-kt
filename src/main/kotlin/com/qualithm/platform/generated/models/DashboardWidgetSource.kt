@@ -30,11 +30,11 @@ import com.squareup.moshi.JsonClass
 /**
  * What the widget shows: an `automationId` for an automation widget, else a `deviceId` or a `capability`
  *
- * @param deviceId 
- * @param capability 
- * @param tag 
- * @param metric 
- * @param automationId 
+ * @param deviceId
+ * @param capability
+ * @param tag
+ * @param metric
+ * @param automationId
  */
 
 

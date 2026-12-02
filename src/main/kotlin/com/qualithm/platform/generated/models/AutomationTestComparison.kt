@@ -31,11 +31,11 @@ import com.squareup.moshi.JsonClass
  * One comparison the test made against the reading.
  *
  * @param index The chain step compared; null for the trigger
- * @param metric 
- * @param op 
+ * @param metric
+ * @param op
  * @param expected The automation's number
  * @param `actual` The reading's value; null when the reading lacks the metric
- * @param passed 
+ * @param passed
  */
 
 
@@ -65,8 +65,6 @@ public data class AutomationTestComparison (
 ) {
 
     /**
-     * 
-     *
      * Values: EQ,NE,GT,GTE,LT,LTE,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

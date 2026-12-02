@@ -32,11 +32,11 @@ import com.squareup.moshi.JsonClass
  *
  * @param id A capability ID: `cap_<zone>_…`; also accepts the legacy `cap_…`
  * @param deviceId A device ID: `dvc_<zone>_…`; also accepts the legacy `dev_…`
- * @param key 
- * @param type 
+ * @param key
+ * @param type
  * @param config The device's settings for the capability. A sensor's `metric` is 1 to 64 ASCII letters, digits, `_`, `.` or `-`.
- * @param name 
- * @param tags 
+ * @param name
+ * @param tags
  */
 
 
@@ -69,8 +69,6 @@ public data class Capability (
 ) {
 
     /**
-     * 
-     *
      * Values: ONOFF,RANGE,ENUM,TRIGGER,SENSOR,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

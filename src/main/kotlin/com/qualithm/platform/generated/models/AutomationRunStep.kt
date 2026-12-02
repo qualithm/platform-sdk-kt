@@ -28,14 +28,12 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
- * @param index 
- * @param kind 
- * @param outcome 
- * @param type 
- * @param error 
- * @param durationMs 
+ * @param index
+ * @param kind
+ * @param outcome
+ * @param type
+ * @param error
+ * @param durationMs
  */
 
 
@@ -62,8 +60,6 @@ public data class AutomationRunStep (
 ) {
 
     /**
-     * 
-     *
      * Values: CONDITION,ACTION,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)
@@ -73,8 +69,6 @@ public data class AutomationRunStep (
         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
     }
     /**
-     * 
-     *
      * Values: PASSED,HALTED,SUCCEEDED,FAILED,SKIPPED,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)
@@ -87,8 +81,6 @@ public data class AutomationRunStep (
         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
     }
     /**
-     * 
-     *
      * Values: DEVICE_COMMAND,NOTIFICATION,OUTBOUND_WEBHOOK,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

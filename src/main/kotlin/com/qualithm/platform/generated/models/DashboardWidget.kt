@@ -30,14 +30,12 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param id Unique within the dashboard
- * @param type 
- * @param layout 
- * @param source 
- * @param title 
- * @param options 
+ * @param type
+ * @param layout
+ * @param source
+ * @param title
+ * @param options
  */
 
 
@@ -65,8 +63,6 @@ public data class DashboardWidget (
 ) {
 
     /**
-     * 
-     *
      * Values: TIME_SERIES,GAUGE,VALUE,CONTROL,AUTOMATION,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)
