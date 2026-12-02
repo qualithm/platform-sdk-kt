@@ -92,6 +92,8 @@ public object SerializerHelper {
                 .withUnknownFallback(com.qualithm.platform.generated.models.HealthSubsystem.UNKNOWN_DEFAULT_OPEN_API).nullSafe())
             .add(com.qualithm.platform.generated.models.InvoiceDocument.Status::class.java, EnumJsonAdapter.create(com.qualithm.platform.generated.models.InvoiceDocument.Status::class.java)
                 .withUnknownFallback(com.qualithm.platform.generated.models.InvoiceDocument.Status.UNKNOWN_DEFAULT_OPEN_API).nullSafe())
+            .add(com.qualithm.platform.generated.models.KnownProblem.Status::class.java, EnumJsonAdapter.create(com.qualithm.platform.generated.models.KnownProblem.Status::class.java)
+                .withUnknownFallback(com.qualithm.platform.generated.models.KnownProblem.Status.UNKNOWN_DEFAULT_OPEN_API).nullSafe())
             .add(com.qualithm.platform.generated.models.MemberRole::class.java, EnumJsonAdapter.create(com.qualithm.platform.generated.models.MemberRole::class.java)
                 .withUnknownFallback(com.qualithm.platform.generated.models.MemberRole.UNKNOWN_DEFAULT_OPEN_API).nullSafe())
             .add(com.qualithm.platform.generated.models.OpenSupportTicketRequest.Category::class.java, EnumJsonAdapter.create(com.qualithm.platform.generated.models.OpenSupportTicketRequest.Category::class.java)

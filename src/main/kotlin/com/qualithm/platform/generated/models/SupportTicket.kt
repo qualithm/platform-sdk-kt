@@ -40,6 +40,7 @@ import com.squareup.moshi.JsonClass
  * @param planTier The team's plan when the ticket was opened
  * @param bestEffort Opened past the month's ticket allowance, so answered at best effort
  * @param plusOnes Repeats of the same failure from the team that joined this ticket
+ * @param knownProblemId A known problem ID: `kpb_…`
  * @param diagnostics
  * @param dueAt UTC time, RFC 3339
  * @param closedAt UTC time, RFC 3339
@@ -89,6 +90,10 @@ public data class SupportTicket (
     /* Repeats of the same failure from the team that joined this ticket */
     @Json(name = "plusOnes")
     val plusOnes: kotlin.Long,
+
+    /* A known problem ID: `kpb_…` */
+    @Json(name = "knownProblemId")
+    val knownProblemId: kotlin.String?,
 
     @Json(name = "diagnostics")
     val diagnostics: SupportTicketDiagnostics,
