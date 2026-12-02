@@ -28,8 +28,6 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param capability The capability key the device declared
  * @param dedupKey Caller-owned idempotency key: reuse it on retry so the device fires once
  * @param `value` Omitted for a `trigger` capability

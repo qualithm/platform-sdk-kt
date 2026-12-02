@@ -28,8 +28,6 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param name 1 to 64 characters
  * @param kind `platform` generates a managed CA; `byo` registers the team's own
  * @param certificatePem The CA certificate, required for `byo`

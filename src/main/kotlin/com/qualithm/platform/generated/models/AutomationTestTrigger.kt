@@ -29,11 +29,9 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
- * @param type 
- * @param matched 
- * @param state 
+ * @param type
+ * @param matched
+ * @param state
  */
 
 
@@ -51,8 +49,6 @@ public data class AutomationTestTrigger (
 ) {
 
     /**
-     * 
-     *
      * Values: EVENT,CONNECTIVITY,SCHEDULE,WEBHOOK,MANUAL,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

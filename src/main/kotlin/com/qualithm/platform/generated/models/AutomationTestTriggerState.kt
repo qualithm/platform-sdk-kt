@@ -30,8 +30,8 @@ import com.squareup.moshi.JsonClass
 /**
  * A connectivity trigger's watched state against the device's
  *
- * @param expected 
- * @param `actual` 
+ * @param expected
+ * @param `actual`
  */
 
 
@@ -46,8 +46,6 @@ public data class AutomationTestTriggerState (
 ) {
 
     /**
-     * 
-     *
      * Values: ONLINE,OFFLINE,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

@@ -30,13 +30,11 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
- * @param id 
- * @param name 
+ * @param id
+ * @param name
  * @param `open` Whether the zone accepts new scopes in this environment
  * @param api The zone's regional API host
- * @param gateway 
+ * @param gateway
  */
 
 

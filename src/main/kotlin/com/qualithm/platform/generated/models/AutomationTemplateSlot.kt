@@ -28,10 +28,8 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
- * @param name 
- * @param kind 
+ * @param name
+ * @param kind
  */
 
 
@@ -46,8 +44,6 @@ public data class AutomationTemplateSlot (
 ) {
 
     /**
-     * 
-     *
      * Values: CHANNEL,DEVICE,METRIC,CONTROL,RECIPIENT,RANGE,SCHEDULE,VALUE,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

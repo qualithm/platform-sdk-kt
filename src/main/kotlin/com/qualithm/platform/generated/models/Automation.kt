@@ -29,15 +29,13 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param id An automation ID: `aut_<zone>_…`; also accepts the legacy `aut_…`
  * @param teamId A team ID: `tem_…`; also accepts the legacy `tm_…`
  * @param scopeId A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…`
- * @param scopeName 
- * @param name 
- * @param enabled 
- * @param payload 
+ * @param scopeName
+ * @param name
+ * @param enabled
+ * @param payload
  * @param createdAt UTC time, RFC 3339
  * @param updatedAt UTC time, RFC 3339
  * @param templateDrift On a single read of a template-built automation: true when its chain no longer matches its template

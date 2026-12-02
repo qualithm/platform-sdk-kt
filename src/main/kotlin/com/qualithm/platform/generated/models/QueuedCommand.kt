@@ -28,8 +28,6 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param id A command ID: `cmd_<zone>_…`; also accepts the legacy `cmd_…`
  * @param duplicate True when the dedup key was already used: no second command was sent
  */

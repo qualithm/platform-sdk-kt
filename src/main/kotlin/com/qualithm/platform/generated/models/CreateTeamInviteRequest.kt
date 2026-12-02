@@ -29,10 +29,8 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param emails The addresses to invite, with or without an account
- * @param role 
+ * @param role
  */
 
 

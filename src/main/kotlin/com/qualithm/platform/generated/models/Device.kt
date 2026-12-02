@@ -31,13 +31,11 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param id A device ID: `dvc_<zone>_…`; also accepts the legacy `dev_…`
  * @param scopeId A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…`
- * @param scopeName 
+ * @param scopeName
  * @param teamId A team ID: `tem_…`; also accepts the legacy `tm_…`
- * @param name 
+ * @param name
  * @param createdAt UTC time, RFC 3339
  * @param updatedAt UTC time, RFC 3339
  * @param parkedAt UTC time, RFC 3339
@@ -45,9 +43,9 @@ import com.squareup.moshi.JsonClass
  * @param capabilitiesDeclared Whether the device's latest session declared its capabilities before sending data; null until a session has done either
  * @param virtual Whether the device declared itself virtual at claim: it runs on a host rather than a board, and its readings count toward the team's monthly events like any device's
  * @param tags Operator-set tags, lowercased and sorted. A capability reference with this tag matches every capability on the device
- * @param level 
- * @param checks 
- * @param attention 
+ * @param level
+ * @param checks
+ * @param attention
  * @param decisions What Qualithm decided when the device was claimed: at most six, most consequential first. Returned by getDevice; empty for a device created without a claim.
  */
 
@@ -127,8 +125,6 @@ public data class Device (
         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
     }
     /**
-     * 
-     *
      * Values: DEVELOPMENT,PRODUCTION,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

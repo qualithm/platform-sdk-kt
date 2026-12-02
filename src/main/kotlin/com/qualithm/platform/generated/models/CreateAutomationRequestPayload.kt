@@ -32,7 +32,7 @@ import com.squareup.moshi.JsonClass
 /**
  * The chain; exclusive with `template`
  *
- * @param trigger 
+ * @param trigger
  * @param chain Ordered condition and action steps; at least one action
  * @param template A template reference; set by the platform on template-built automations
  */

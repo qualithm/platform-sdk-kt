@@ -39,15 +39,15 @@ import com.squareup.moshi.JsonClass
  * What an automation would do with a reading. Nothing is run, recorded or counted.
  *
  * @param matched Whether the automation would fire now: its trigger matches and no condition halts
- * @param device 
- * @param reading 
- * @param trigger 
- * @param compared 
+ * @param device
+ * @param reading
+ * @param trigger
+ * @param compared
  * @param steps The chain as run history records it; an action the test does not take is skipped
- * @param actions 
+ * @param actions
  * @param decisions What Qualithm decided on the builder's behalf, most consequential first: at most 6. A value Qualithm doesn't hold is left off.
  * @param reason Why it would not fire; absent when it would
- * @param notification 
+ * @param notification
  */
 
 

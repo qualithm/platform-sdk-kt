@@ -28,10 +28,8 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
- * @param id 
- * @param pass 
+ * @param id
+ * @param pass
  * @param evidence The fact the result rests on, in plain words
  */
 
@@ -51,8 +49,6 @@ public data class DeviceCheck (
 ) {
 
     /**
-     * 
-     *
      * Values: CREDENTIAL_CERTIFICATE,KEY_PROTECTED,FIRMWARE_SIGNED,CREDENTIAL_CURRENT,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)
