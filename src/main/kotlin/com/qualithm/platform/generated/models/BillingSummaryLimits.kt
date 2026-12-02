@@ -28,8 +28,6 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param events Events a month before new events throttle
  * @param automations Automation runs a month before runs are limited
  */

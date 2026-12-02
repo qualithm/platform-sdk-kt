@@ -28,8 +28,6 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param label Up to 64 characters
  * @param expiresAt A time in the future, within 30 days. Default 30 days from now.
  */

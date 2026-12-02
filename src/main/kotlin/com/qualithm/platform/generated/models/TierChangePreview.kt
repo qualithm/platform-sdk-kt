@@ -31,8 +31,8 @@ import com.squareup.moshi.JsonClass
 /**
  * What a tier change would cost, before it is confirmed.
  *
- * @param from 
- * @param to 
+ * @param from
+ * @param to
  * @param amountDue What the change adds to the next bill, before tax; a negative amount is a credit
  * @param nextPaymentAttempt When the next bill is charged, in Unix seconds
  */
@@ -57,8 +57,6 @@ public data class TierChangePreview (
 ) {
 
     /**
-     * 
-     *
      * Values: PLUS,PRO,MAX,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)
@@ -69,8 +67,6 @@ public data class TierChangePreview (
         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
     }
     /**
-     * 
-     *
      * Values: PLUS,PRO,MAX,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

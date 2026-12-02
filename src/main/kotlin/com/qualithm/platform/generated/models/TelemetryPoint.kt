@@ -28,8 +28,6 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param ts The bucket start, epoch milliseconds
  * @param `value` The bucket's aggregate. Null for a gap with no prior observation, and for the first bucket of a delta or rate series.
  */

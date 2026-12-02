@@ -30,9 +30,7 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
- * @param credential 
+ * @param credential
  * @param secret The bearer token (the MQTT password), shown only once
  * @param broker The gateway the device connects to now; returned when a device renews
  * @param apiUrl The base URL of the device's zone API, where the device sends its renewals and certificate requests; returned when a device renews

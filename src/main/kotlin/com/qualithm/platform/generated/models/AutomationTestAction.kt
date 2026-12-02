@@ -30,8 +30,8 @@ import com.squareup.moshi.JsonClass
 /**
  * An action the automation would take; the test takes none. A signing secret is never shown.
  *
- * @param index 
- * @param type 
+ * @param index
+ * @param type
  * @param config The trigger or step's own settings, shaped by its type
  * @param channel A notification's channel
  */
@@ -56,8 +56,6 @@ public data class AutomationTestAction (
 ) {
 
     /**
-     * 
-     *
      * Values: DEVICE_COMMAND,NOTIFICATION,OUTBOUND_WEBHOOK,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

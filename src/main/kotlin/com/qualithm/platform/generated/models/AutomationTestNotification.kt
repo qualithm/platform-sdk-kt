@@ -30,8 +30,8 @@ import com.squareup.moshi.JsonClass
 /**
  * The test notification, when one was asked for
  *
- * @param sent 
- * @param channel 
+ * @param sent
+ * @param channel
  */
 
 

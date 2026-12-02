@@ -30,7 +30,7 @@ import com.squareup.moshi.JsonClass
 /**
  * What starts the automation's chain.
  *
- * @param type 
+ * @param type
  * @param config The trigger or step's own settings, shaped by its type
  */
 
@@ -47,8 +47,6 @@ public data class AutomationTrigger (
 ) {
 
     /**
-     * 
-     *
      * Values: EVENT,CONNECTIVITY,SCHEDULE,WEBHOOK,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

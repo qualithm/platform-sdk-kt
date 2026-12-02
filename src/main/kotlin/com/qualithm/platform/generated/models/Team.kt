@@ -29,14 +29,12 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param id A team ID: `tem_…`; also accepts the legacy `tm_…`
- * @param name 
+ * @param name
  * @param createdAt UTC time, RFC 3339
  * @param updatedAt UTC time, RFC 3339
  * @param memberId The caller's membership in this team
- * @param memberRole 
+ * @param memberRole
  * @param permissions What the caller can do in this team: their role, lowered to a token's ceiling
  */
 

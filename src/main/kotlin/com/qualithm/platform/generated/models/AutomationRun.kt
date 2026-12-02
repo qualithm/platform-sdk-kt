@@ -30,14 +30,12 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param id An automation run ID: `run_<zone>_…`; also accepts the legacy `run_…`
  * @param automationId An automation ID: `aut_<zone>_…`; also accepts the legacy `aut_…`
- * @param triggerType 
- * @param status 
- * @param steps 
- * @param lastError 
+ * @param triggerType
+ * @param status
+ * @param steps
+ * @param lastError
  * @param triggeredAt UTC time, RFC 3339
  * @param executedAt UTC time, RFC 3339
  * @param decisions What Qualithm decided when the run's alert fired: at most six, most consequential first. Absent when the run fired no alert.
@@ -81,8 +79,6 @@ public data class AutomationRun (
 ) {
 
     /**
-     * 
-     *
      * Values: EVENT,CONNECTIVITY,SCHEDULE,WEBHOOK,MANUAL,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)
@@ -95,8 +91,6 @@ public data class AutomationRun (
         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
     }
     /**
-     * 
-     *
      * Values: PENDING,SUCCEEDED,FAILED,SKIPPED,LIMITED,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

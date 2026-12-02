@@ -29,17 +29,15 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param id A member ID: `mbr_…`; also accepts the legacy `mem_…`
  * @param accountId An account ID: `acc_…`
  * @param teamId A team ID: `tem_…`; also accepts the legacy `tm_…`
- * @param role 
+ * @param role
  * @param createdAt UTC time, RFC 3339
  * @param updatedAt UTC time, RFC 3339
- * @param accountEmail 
- * @param accountName 
- * @param teamName 
+ * @param accountEmail
+ * @param accountName
+ * @param teamName
  */
 
 

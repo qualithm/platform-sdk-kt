@@ -29,9 +29,7 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
- * @param items 
+ * @param items
  * @param nextCursor Pass as `cursor` to read the next page; `null` on the last page
  */
 

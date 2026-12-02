@@ -30,9 +30,9 @@ import com.squareup.moshi.JsonClass
 /**
  * The template and slot values a template-built automation was expanded from.
  *
- * @param id 
- * @param version 
- * @param params 
+ * @param id
+ * @param version
+ * @param params
  */
 
 

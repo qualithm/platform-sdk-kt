@@ -35,15 +35,15 @@ import com.squareup.moshi.JsonClass
 /**
  * The team's device and scope counts, and its plan limits and usage this month.
  *
- * @param deviceTotal 
- * @param scopeTotal 
- * @param tier 
+ * @param deviceTotal
+ * @param scopeTotal
+ * @param tier
  * @param month The month usage counts over: `YYYY-MM`, UTC
- * @param limitGrace 
- * @param limits 
- * @param usage 
- * @param paymentFailed 
- * @param connectedDevices 
+ * @param limitGrace
+ * @param limits
+ * @param usage
+ * @param paymentFailed
+ * @param connectedDevices
  */
 
 
@@ -80,8 +80,6 @@ public data class Usage (
 ) {
 
     /**
-     * 
-     *
      * Values: FREE,PLUS,PRO,MAX,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

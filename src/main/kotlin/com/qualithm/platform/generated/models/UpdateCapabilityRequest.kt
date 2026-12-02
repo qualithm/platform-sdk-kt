@@ -28,8 +28,6 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param name Display name of 1 to 64 characters; `null` clears it
  * @param tags Replaces the capability's tags: at most 32, each 1 to 64 characters after trimming
  */

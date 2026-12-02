@@ -37,16 +37,16 @@ import com.squareup.moshi.JsonClass
 /**
  * The team's plan, its usage this month and its price.
  *
- * @param tier 
+ * @param tier
  * @param month The month usage counts over: `YYYY-MM`, UTC
- * @param limitGrace 
- * @param limits 
- * @param usage 
+ * @param limitGrace
+ * @param limits
+ * @param usage
  * @param monthlyTotal What the next renewal will charge before tax, after the discount that still applies; zero for a plan set to end. A plan change mid-period adds its proration to that bill, which this leaves out. The plan price when `estimated` is true
- * @param upcomingInvoice 
+ * @param upcomingInvoice
  * @param estimated True when Polar couldn't be read, so `monthlyTotal` is the plan price
- * @param cancellation 
- * @param slaCredit 
+ * @param cancellation
+ * @param slaCredit
  */
 
 
@@ -88,8 +88,6 @@ public data class BillingSummary (
 ) {
 
     /**
-     * 
-     *
      * Values: FREE,PLUS,PRO,MAX,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

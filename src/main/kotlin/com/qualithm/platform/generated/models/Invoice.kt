@@ -29,11 +29,9 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param id An invoice ID: `inv_…`
  * @param teamId A team ID: `tem_…`; also accepts the legacy `tm_…`
- * @param status 
+ * @param status
  * @param total The invoice total; null until the billing provider sets it
  * @param createdAt UTC time, RFC 3339
  * @param updatedAt UTC time, RFC 3339

@@ -30,8 +30,8 @@ import com.squareup.moshi.JsonClass
 /**
  * One metered dimension's usage this month against its limit.
  *
- * @param used 
- * @param limit 
+ * @param used
+ * @param limit
  * @param throttled True while this dimension is throttled: devices' new events are refused, or automation runs are recorded as `limited`, until the month resets. Read from the live count the platform enforces, so it can turn true before the hourly `used` reaches `limit`
  */
 
