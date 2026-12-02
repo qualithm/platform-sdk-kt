@@ -30,18 +30,18 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param name Display name; `null` clears it
- * @param tags Replaces the capability's tags
+ * @param name Display name of 1 to 64 characters; `null` clears it
+ * @param tags Replaces the capability's tags: at most 32, each 1 to 64 characters after trimming
  */
 
 
 public data class UpdateCapabilityRequest (
 
-    /* Display name; `null` clears it */
+    /* Display name of 1 to 64 characters; `null` clears it */
     @Json(name = "name")
     val name: kotlin.String? = null,
 
-    /* Replaces the capability's tags */
+    /* Replaces the capability's tags: at most 32, each 1 to 64 characters after trimming */
     @Json(name = "tags")
     val tags: kotlin.collections.List<kotlin.String>? = null
 
