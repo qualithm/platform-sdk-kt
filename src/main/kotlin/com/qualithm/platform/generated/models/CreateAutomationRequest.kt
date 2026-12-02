@@ -31,9 +31,9 @@ import com.squareup.moshi.JsonClass
 /**
  * A name, and either a payload or a template
  *
- * @param name 
+ * @param name
  * @param scopeId A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…`
- * @param payload 
+ * @param payload
  * @param template A template id to expand the chain from; exclusive with `payload`
  * @param params The template's slot values, keyed by slot name; used with `template`
  * @param enabled Whether its trigger fires; absent creates it turned on

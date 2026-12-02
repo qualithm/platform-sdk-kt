@@ -29,14 +29,12 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
  * @param id A dashboard ID: `dsh_<zone>_…`; also accepts the legacy `dash_…`
  * @param teamId A team ID: `tem_…`; also accepts the legacy `tm_…`
  * @param scopeId A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…`
- * @param scopeName 
- * @param name 
- * @param payload 
+ * @param scopeName
+ * @param name
+ * @param payload
  * @param createdAt UTC time, RFC 3339
  * @param updatedAt UTC time, RFC 3339
  */

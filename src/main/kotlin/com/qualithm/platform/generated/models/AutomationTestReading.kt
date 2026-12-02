@@ -30,10 +30,10 @@ import com.squareup.moshi.JsonClass
 /**
  * The reading evaluated; null when the device has reported none
  *
- * @param source 
- * @param metrics 
+ * @param source
+ * @param metrics
  * @param seenAt UTC time, RFC 3339
- * @param topic 
+ * @param topic
  */
 
 
@@ -55,8 +55,6 @@ public data class AutomationTestReading (
 ) {
 
     /**
-     * 
-     *
      * Values: DEVICE,SAMPLE,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

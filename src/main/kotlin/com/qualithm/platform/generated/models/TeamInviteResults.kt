@@ -31,7 +31,7 @@ import com.squareup.moshi.JsonClass
 /**
  * One result per address, in the order given
  *
- * @param items 
+ * @param items
  */
 
 

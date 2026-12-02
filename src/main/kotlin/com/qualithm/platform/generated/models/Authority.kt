@@ -32,11 +32,11 @@ import com.squareup.moshi.JsonClass
  *
  * @param id A device authority ID: `dca_…`; also accepts the legacy `auth_…`
  * @param teamId A team ID: `tem_…`; also accepts the legacy `tm_…`
- * @param name 
- * @param kind 
- * @param certificatePem 
+ * @param name
+ * @param kind
+ * @param certificatePem
  * @param fingerprint SHA-256 of the CA certificate
- * @param status 
+ * @param status
  * @param createdAt UTC time, RFC 3339
  * @param updatedAt UTC time, RFC 3339
  */
@@ -79,8 +79,6 @@ public data class Authority (
 ) {
 
     /**
-     * 
-     *
      * Values: PLATFORM,BYO,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)
@@ -90,8 +88,6 @@ public data class Authority (
         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
     }
     /**
-     * 
-     *
      * Values: ACTIVE,REVOKED,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

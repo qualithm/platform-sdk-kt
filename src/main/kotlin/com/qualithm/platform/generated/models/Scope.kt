@@ -34,8 +34,8 @@ import com.squareup.moshi.JsonClass
  * @param id A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…`
  * @param teamId A team ID: `tem_…`; also accepts the legacy `tm_…`
  * @param parentId A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…`
- * @param name 
- * @param zone 
+ * @param name
+ * @param zone
  * @param createdAt UTC time, RFC 3339
  * @param updatedAt UTC time, RFC 3339
  * @param deviceTotal The live devices in the scope and every scope under it

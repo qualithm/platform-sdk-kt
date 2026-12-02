@@ -32,7 +32,7 @@ import com.squareup.moshi.JsonClass
  *
  * @param id A device ID: `dvc_<zone>_…`; also accepts the legacy `dev_…`
  * @param scopeId A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…`
- * @param online 
+ * @param online
  * @param lastSeenAt UTC time, RFC 3339
  */
 

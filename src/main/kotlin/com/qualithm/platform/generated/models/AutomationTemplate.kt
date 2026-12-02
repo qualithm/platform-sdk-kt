@@ -29,14 +29,12 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
- * @param id 
- * @param version 
- * @param name 
- * @param description 
- * @param trigger 
- * @param slots 
+ * @param id
+ * @param version
+ * @param name
+ * @param description
+ * @param trigger
+ * @param slots
  */
 
 
@@ -63,8 +61,6 @@ public data class AutomationTemplate (
 ) {
 
     /**
-     * 
-     *
      * Values: EVENT,CONNECTIVITY,SCHEDULE,WEBHOOK,MANUAL,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

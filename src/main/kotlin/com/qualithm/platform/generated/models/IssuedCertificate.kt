@@ -30,12 +30,10 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
- * @param credential 
+ * @param credential
  * @param certificatePem The signed device certificate, shown only once
  * @param caCertificatePem The issuing CA's certificate
- * @param broker 
+ * @param broker
  * @param apiUrl The base URL of the device's zone API, where the device sends its renewals and certificate requests
  */
 

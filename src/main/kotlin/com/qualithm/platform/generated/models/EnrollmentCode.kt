@@ -29,9 +29,7 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * 
- *
- * @param enrollment 
+ * @param enrollment
  * @param code The claim code, shown only once
  */
 

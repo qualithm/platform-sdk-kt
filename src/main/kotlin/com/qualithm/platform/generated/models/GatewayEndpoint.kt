@@ -30,8 +30,8 @@ import com.squareup.moshi.JsonClass
 /**
  * Where a device connects: a zone's MQTT gateway.
  *
- * @param host 
- * @param port 
+ * @param host
+ * @param port
  */
 
 

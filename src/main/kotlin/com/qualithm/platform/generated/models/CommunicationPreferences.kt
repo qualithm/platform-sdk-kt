@@ -30,10 +30,10 @@ import com.squareup.moshi.JsonClass
 /**
  * Which marketing emails the account receives. A preference never set reads as `true`.
  *
- * @param blogArticles 
- * @param educationResources 
- * @param events 
- * @param productNewsPromotions 
+ * @param blogArticles
+ * @param educationResources
+ * @param events
+ * @param productNewsPromotions
  */
 
 

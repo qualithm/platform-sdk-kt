@@ -34,13 +34,13 @@ import com.squareup.moshi.JsonClass
  * @param id A claim code ID: `enr_<zone>_…`; also accepts the legacy `enr_…`
  * @param teamId A team ID: `tem_…`; also accepts the legacy `tm_…`
  * @param scopeId A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…`
- * @param label 
- * @param status 
+ * @param label
+ * @param status
  * @param claimedDeviceId A device ID: `dvc_<zone>_…`; also accepts the legacy `dev_…`
  * @param claimedAt UTC time, RFC 3339
  * @param expiresAt UTC time, RFC 3339
  * @param lastFailure Why the latest rejected claim of this code failed, when the team can act on it: `device_already_claimed` means a device presented the code after it was claimed. The claim response stays the generic `401`.
- * @param lastFailureScope 
+ * @param lastFailureScope
  * @param lastFailureAt UTC time, RFC 3339
  * @param createdAt UTC time, RFC 3339
  * @param updatedAt UTC time, RFC 3339
@@ -101,8 +101,6 @@ public data class Enrollment (
 ) {
 
     /**
-     * 
-     *
      * Values: PENDING,CLAIMED,REVOKED,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

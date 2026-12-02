@@ -31,9 +31,9 @@ import com.squareup.moshi.JsonClass
 /**
  * What about the device needs the builder, or null when nothing does: `failed` when it has had a credential but none is usable now, `warning` when its battery is below 20%
  *
- * @param state 
+ * @param state
  * @param problem One sentence: what is wrong and what it means
- * @param action 
+ * @param action
  */
 
 
@@ -52,8 +52,6 @@ public data class DeviceAttention (
 ) {
 
     /**
-     * 
-     *
      * Values: WARNING,FAILED,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)
