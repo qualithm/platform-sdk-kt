@@ -32,9 +32,11 @@ import com.qualithm.platform.generated.models.AddSupportTicketMessageResponse
 import com.qualithm.platform.generated.models.ApiError
 import com.qualithm.platform.generated.models.CloseSupportTicketResponse
 import com.qualithm.platform.generated.models.GetSupportTicketResponse
+import com.qualithm.platform.generated.models.ListKnownProblemsResponse
 import com.qualithm.platform.generated.models.ListSupportTicketsResponse
 import com.qualithm.platform.generated.models.OpenSupportTicketRequest
 import com.qualithm.platform.generated.models.OpenSupportTicketResponse
+import com.qualithm.platform.generated.models.SubscribeKnownProblemResponse
 
 import com.squareup.moshi.Json
 
@@ -63,7 +65,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * POST /v1/teams/{teamId}/support/tickets/{ticketId}/messages
      * Add a message to a support ticket
-     * A message on a pending or closed ticket reopens it.
+     * A message on a pending or closed ticket reopens it, and ends its link to a known problem whose fix is deployed.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param ticketId A support ticket ID: &#x60;tkt_…&#x60;
      * @param addSupportTicketMessageRequest 
@@ -98,7 +100,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * POST /v1/teams/{teamId}/support/tickets/{ticketId}/messages
      * Add a message to a support ticket
-     * A message on a pending or closed ticket reopens it.
+     * A message on a pending or closed ticket reopens it, and ends its link to a known problem whose fix is deployed.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param ticketId A support ticket ID: &#x60;tkt_…&#x60;
      * @param addSupportTicketMessageRequest 
@@ -303,6 +305,120 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * enum for parameter status
      */
+     public enum class StatusListKnownProblems(public val value: kotlin.String) {
+         @Json(name = "open") OPEN("open"),
+         @Json(name = "resolved") RESOLVED("resolved"),
+         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * GET /v1/known-problems
+     * List known problems
+     * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;. Pass &#x60;errorCode&#x60; to check an error you hit before opening a ticket; subscribe your team to a match instead of filing.
+     * @param status  (optional)
+     * @param errorCode Only known problems that explain this error code (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
+     * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
+     * @return ListKnownProblemsResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun listKnownProblems(status: StatusListKnownProblems? = null, errorCode: kotlin.String? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListKnownProblemsResponse {
+        val localVarResponse = listKnownProblemsWithHttpInfo(status = status, errorCode = errorCode, limit = limit, cursor = cursor)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListKnownProblemsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/known-problems
+     * List known problems
+     * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;. Pass &#x60;errorCode&#x60; to check an error you hit before opening a ticket; subscribe your team to a match instead of filing.
+     * @param status  (optional)
+     * @param errorCode Only known problems that explain this error code (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
+     * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
+     * @return ApiResponse<ListKnownProblemsResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun listKnownProblemsWithHttpInfo(status: StatusListKnownProblems?, errorCode: kotlin.String?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListKnownProblemsResponse?> {
+        val localVariableConfig = listKnownProblemsRequestConfig(status = status, errorCode = errorCode, limit = limit, cursor = cursor)
+
+        return request<Unit, ListKnownProblemsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation listKnownProblems
+     *
+     * @param status  (optional)
+     * @param errorCode Only known problems that explain this error code (optional)
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
+     * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
+     * @return RequestConfig
+     */
+    public fun listKnownProblemsRequestConfig(status: StatusListKnownProblems?, errorCode: kotlin.String?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (status != null) {
+                    put("status", listOf(status.value))
+                }
+                if (errorCode != null) {
+                    put("errorCode", listOf(errorCode.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/known-problems",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = false,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter status
+     */
      public enum class StatusListSupportTickets(public val value: kotlin.String) {
          @Json(name = "open") OPEN("open"),
          @Json(name = "pending") PENDING("pending"),
@@ -486,6 +602,160 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/teams/{teamId}/support/tickets".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/teams/{teamId}/support/known-problems/{knownProblemId}/subscription
+     * Subscribe the team to a known problem
+     * Counts as the team&#39;s +1 instead of a ticket, and you get an email when the fix is deployed. Subscribing again changes nothing.
+     * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
+     * @param knownProblemId A known problem ID: &#x60;kpb_…&#x60;
+     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @return SubscribeKnownProblemResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun subscribeKnownProblem(teamId: kotlin.String, knownProblemId: kotlin.String, idempotencyKey: kotlin.String? = null) : SubscribeKnownProblemResponse {
+        val localVarResponse = subscribeKnownProblemWithHttpInfo(teamId = teamId, knownProblemId = knownProblemId, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as SubscribeKnownProblemResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/teams/{teamId}/support/known-problems/{knownProblemId}/subscription
+     * Subscribe the team to a known problem
+     * Counts as the team&#39;s +1 instead of a ticket, and you get an email when the fix is deployed. Subscribing again changes nothing.
+     * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
+     * @param knownProblemId A known problem ID: &#x60;kpb_…&#x60;
+     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @return ApiResponse<SubscribeKnownProblemResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun subscribeKnownProblemWithHttpInfo(teamId: kotlin.String, knownProblemId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<SubscribeKnownProblemResponse?> {
+        val localVariableConfig = subscribeKnownProblemRequestConfig(teamId = teamId, knownProblemId = knownProblemId, idempotencyKey = idempotencyKey)
+
+        return request<Unit, SubscribeKnownProblemResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation subscribeKnownProblem
+     *
+     * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
+     * @param knownProblemId A known problem ID: &#x60;kpb_…&#x60;
+     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @return RequestConfig
+     */
+    public fun subscribeKnownProblemRequestConfig(teamId: kotlin.String, knownProblemId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/teams/{teamId}/support/known-problems/{knownProblemId}/subscription".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"knownProblemId"+"}", encodeURIComponent(knownProblemId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * DELETE /v1/teams/{teamId}/support/known-problems/{knownProblemId}/subscription
+     * Unsubscribe the team from a known problem
+     * Unsubscribing a team that isn&#39;t subscribed changes nothing.
+     * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
+     * @param knownProblemId A known problem ID: &#x60;kpb_…&#x60;
+     * @return void
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun unsubscribeKnownProblem(teamId: kotlin.String, knownProblemId: kotlin.String) : Unit {
+        val localVarResponse = unsubscribeKnownProblemWithHttpInfo(teamId = teamId, knownProblemId = knownProblemId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> Unit
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * DELETE /v1/teams/{teamId}/support/known-problems/{knownProblemId}/subscription
+     * Unsubscribe the team from a known problem
+     * Unsubscribing a team that isn&#39;t subscribed changes nothing.
+     * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
+     * @param knownProblemId A known problem ID: &#x60;kpb_…&#x60;
+     * @return ApiResponse<Unit?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun unsubscribeKnownProblemWithHttpInfo(teamId: kotlin.String, knownProblemId: kotlin.String) : ApiResponse<Unit?> {
+        val localVariableConfig = unsubscribeKnownProblemRequestConfig(teamId = teamId, knownProblemId = knownProblemId)
+
+        return request<Unit, Unit>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation unsubscribeKnownProblem
+     *
+     * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
+     * @param knownProblemId A known problem ID: &#x60;kpb_…&#x60;
+     * @return RequestConfig
+     */
+    public fun unsubscribeKnownProblemRequestConfig(teamId: kotlin.String, knownProblemId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/teams/{teamId}/support/known-problems/{knownProblemId}/subscription".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"knownProblemId"+"}", encodeURIComponent(knownProblemId.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

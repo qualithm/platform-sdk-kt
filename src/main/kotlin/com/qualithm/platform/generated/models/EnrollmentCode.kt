@@ -31,6 +31,7 @@ import com.squareup.moshi.JsonClass
 /**
  * @param enrollment
  * @param code The claim code, shown only once
+ * @param provisioningUrl Where the device claims its code: the setup file's provisioningUrl
  */
 
 
@@ -41,7 +42,11 @@ public data class EnrollmentCode (
 
     /* The claim code, shown only once */
     @Json(name = "code")
-    val code: kotlin.String
+    val code: kotlin.String,
+
+    /* Where the device claims its code: the setup file's provisioningUrl */
+    @Json(name = "provisioningUrl")
+    val provisioningUrl: kotlin.String
 
 ) {
 
