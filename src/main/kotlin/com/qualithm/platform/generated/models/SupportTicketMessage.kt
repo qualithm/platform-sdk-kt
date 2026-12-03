@@ -31,6 +31,7 @@ import com.squareup.moshi.JsonClass
  * @param id A support ticket message ID: `tkm_…`
  * @param ticketId A support ticket ID: `tkt_…`
  * @param authorKind
+ * @param authorName Who wrote it: the team member, the person who mailed the ticket in, or Qualithm Support; null when unknown
  * @param body
  * @param createdAt UTC time, RFC 3339
  */
@@ -48,6 +49,10 @@ public data class SupportTicketMessage (
 
     @Json(name = "authorKind")
     val authorKind: SupportTicketMessage.AuthorKind,
+
+    /* Who wrote it: the team member, the person who mailed the ticket in, or Qualithm Support; null when unknown */
+    @Json(name = "authorName")
+    val authorName: kotlin.String?,
 
     @Json(name = "body")
     val body: kotlin.String,
