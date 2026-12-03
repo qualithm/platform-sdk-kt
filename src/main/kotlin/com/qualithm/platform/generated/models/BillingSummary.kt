@@ -24,8 +24,10 @@
 package com.qualithm.platform.generated.models
 
 import com.qualithm.platform.generated.models.BillingSummaryCancellation
+import com.qualithm.platform.generated.models.BillingSummaryCheaperPlan
 import com.qualithm.platform.generated.models.BillingSummaryLimitGrace
 import com.qualithm.platform.generated.models.BillingSummaryLimits
+import com.qualithm.platform.generated.models.BillingSummaryOverage
 import com.qualithm.platform.generated.models.BillingSummarySlaCredit
 import com.qualithm.platform.generated.models.BillingSummaryUpcomingInvoice
 import com.qualithm.platform.generated.models.BillingSummaryUsage
@@ -42,11 +44,13 @@ import com.squareup.moshi.JsonClass
  * @param limitGrace
  * @param limits
  * @param usage
+ * @param overage
  * @param monthlyTotal What the next renewal will charge before tax, after the discount that still applies; zero for a plan set to end. A plan change mid-period adds its proration to that bill, which this leaves out. The plan price when `estimated` is true
  * @param upcomingInvoice
  * @param estimated True when Polar couldn't be read, so `monthlyTotal` is the plan price
  * @param cancellation
  * @param slaCredit
+ * @param cheaperPlan
  */
 
 
@@ -68,6 +72,9 @@ public data class BillingSummary (
     @Json(name = "usage")
     val usage: BillingSummaryUsage,
 
+    @Json(name = "overage")
+    val overage: BillingSummaryOverage,
+
     /* What the next renewal will charge before tax, after the discount that still applies; zero for a plan set to end. A plan change mid-period adds its proration to that bill, which this leaves out. The plan price when `estimated` is true */
     @Json(name = "monthlyTotal")
     val monthlyTotal: Money,
@@ -83,7 +90,10 @@ public data class BillingSummary (
     val cancellation: BillingSummaryCancellation?,
 
     @Json(name = "slaCredit")
-    val slaCredit: BillingSummarySlaCredit?
+    val slaCredit: BillingSummarySlaCredit?,
+
+    @Json(name = "cheaperPlan")
+    val cheaperPlan: BillingSummaryCheaperPlan?
 
 ) {
 
