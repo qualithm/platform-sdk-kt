@@ -440,7 +440,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
      * List the team&#39;s support tickets
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;. Every page carries the team&#39;s ticket allowance for the month.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
-     * @param status  (optional)
+     * @param status Tickets in this status; repeat &#x60;status&#x60; to list tickets in any of several (optional)
      * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListSupportTicketsResponse
@@ -475,7 +475,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
      * List the team&#39;s support tickets
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;. Every page carries the team&#39;s ticket allowance for the month.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
-     * @param status  (optional)
+     * @param status Tickets in this status; repeat &#x60;status&#x60; to list tickets in any of several (optional)
      * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListSupportTicketsResponse?>
@@ -496,7 +496,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
      * To obtain the request config of the operation listSupportTickets
      *
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
-     * @param status  (optional)
+     * @param status Tickets in this status; repeat &#x60;status&#x60; to list tickets in any of several (optional)
      * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
