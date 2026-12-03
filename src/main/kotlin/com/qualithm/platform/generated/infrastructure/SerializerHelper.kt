@@ -58,6 +58,8 @@ public object SerializerHelper {
                 .withUnknownFallback(com.qualithm.platform.generated.models.AutomationTrigger.Type.UNKNOWN_DEFAULT_OPEN_API).nullSafe())
             .add(com.qualithm.platform.generated.models.BillingSummary.Tier::class.java, EnumJsonAdapter.create(com.qualithm.platform.generated.models.BillingSummary.Tier::class.java)
                 .withUnknownFallback(com.qualithm.platform.generated.models.BillingSummary.Tier.UNKNOWN_DEFAULT_OPEN_API).nullSafe())
+            .add(com.qualithm.platform.generated.models.BillingSummaryCheaperPlan.Plan::class.java, EnumJsonAdapter.create(com.qualithm.platform.generated.models.BillingSummaryCheaperPlan.Plan::class.java)
+                .withUnknownFallback(com.qualithm.platform.generated.models.BillingSummaryCheaperPlan.Plan.UNKNOWN_DEFAULT_OPEN_API).nullSafe())
             .add(com.qualithm.platform.generated.models.BillingSummarySlaCredit.State::class.java, EnumJsonAdapter.create(com.qualithm.platform.generated.models.BillingSummarySlaCredit.State::class.java)
                 .withUnknownFallback(com.qualithm.platform.generated.models.BillingSummarySlaCredit.State.UNKNOWN_DEFAULT_OPEN_API).nullSafe())
             .add(com.qualithm.platform.generated.models.Capability.Type::class.java, EnumJsonAdapter.create(com.qualithm.platform.generated.models.Capability.Type::class.java)
