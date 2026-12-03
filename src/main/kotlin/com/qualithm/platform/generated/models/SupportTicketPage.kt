@@ -24,6 +24,7 @@
 package com.qualithm.platform.generated.models
 
 import com.qualithm.platform.generated.models.SupportTicket
+import com.qualithm.platform.generated.models.SupportTicketAllowance
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -31,6 +32,7 @@ import com.squareup.moshi.JsonClass
 /**
  * @param items
  * @param nextCursor Pass as `cursor` to read the next page; `null` on the last page
+ * @param allowance
  */
 
 
@@ -41,7 +43,10 @@ public data class SupportTicketPage (
 
     /* Pass as `cursor` to read the next page; `null` on the last page */
     @Json(name = "nextCursor")
-    val nextCursor: kotlin.String?
+    val nextCursor: kotlin.String?,
+
+    @Json(name = "allowance")
+    val allowance: SupportTicketAllowance
 
 ) {
 
