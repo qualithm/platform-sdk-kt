@@ -364,6 +364,15 @@ public open class ApiClient(public val baseUrl: String, public val client: Call.
                 requestConfig.headers[AUTHORIZATION] = "Bearer $token"
             }
         }
+        if (requestConfig.headers["Authorization"].isNullOrEmpty()) {
+            if (apiKey["Authorization"] != null) {
+                if (apiKeyPrefix["Authorization"] != null) {
+                    requestConfig.headers["Authorization"] = apiKeyPrefix["Authorization"]!! + " " + apiKey["Authorization"]!!
+                } else {
+                    requestConfig.headers["Authorization"] = apiKey["Authorization"]!!
+                }
+            }
+        }
         if (requestConfig.headers[AUTHORIZATION].isNullOrEmpty()) {
             accessTokenProvider()?.let { token ->
                 requestConfig.headers[AUTHORIZATION] = "Bearer $token"

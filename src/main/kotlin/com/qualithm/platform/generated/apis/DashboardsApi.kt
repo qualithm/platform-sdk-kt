@@ -30,7 +30,13 @@ import okhttp3.HttpUrl
 import com.qualithm.platform.generated.models.ApiError
 import com.qualithm.platform.generated.models.CreateDashboardRequest
 import com.qualithm.platform.generated.models.CreateDashboardResponse
+import com.qualithm.platform.generated.models.CreateDashboardShareResponse
 import com.qualithm.platform.generated.models.GetDashboardResponse
+import com.qualithm.platform.generated.models.GetDashboardShareResponse
+import com.qualithm.platform.generated.models.GetSharedDashboardAutomationsResponse
+import com.qualithm.platform.generated.models.GetSharedDashboardResponse
+import com.qualithm.platform.generated.models.GetSharedDashboardTelemetryResponse
+import com.qualithm.platform.generated.models.GetSharedDashboardValuesResponse
 import com.qualithm.platform.generated.models.ListDashboardsResponse
 import com.qualithm.platform.generated.models.UpdateDashboardRequest
 import com.qualithm.platform.generated.models.UpdateDashboardResponse
@@ -141,6 +147,86 @@ public open class DashboardsApi(basePath: kotlin.String = defaultBasePath, clien
     }
 
     /**
+     * POST /v1/teams/{teamId}/dashboards/{dashboardId}/share
+     * Create a dashboard&#39;s share link
+     * 
+     * @param teamId The team the request acts on
+     * @param dashboardId A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;
+     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @return CreateDashboardShareResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun createDashboardShare(teamId: kotlin.String, dashboardId: kotlin.String, idempotencyKey: kotlin.String? = null) : CreateDashboardShareResponse {
+        val localVarResponse = createDashboardShareWithHttpInfo(teamId = teamId, dashboardId = dashboardId, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateDashboardShareResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/teams/{teamId}/dashboards/{dashboardId}/share
+     * Create a dashboard&#39;s share link
+     * 
+     * @param teamId The team the request acts on
+     * @param dashboardId A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;
+     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @return ApiResponse<CreateDashboardShareResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun createDashboardShareWithHttpInfo(teamId: kotlin.String, dashboardId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<CreateDashboardShareResponse?> {
+        val localVariableConfig = createDashboardShareRequestConfig(teamId = teamId, dashboardId = dashboardId, idempotencyKey = idempotencyKey)
+
+        return request<Unit, CreateDashboardShareResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation createDashboardShare
+     *
+     * @param teamId The team the request acts on
+     * @param dashboardId A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;
+     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @return RequestConfig
+     */
+    public fun createDashboardShareRequestConfig(teamId: kotlin.String, dashboardId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/teams/{teamId}/dashboards/{dashboardId}/share".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"dashboardId"+"}", encodeURIComponent(dashboardId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * DELETE /v1/teams/{teamId}/dashboards/{dashboardId}
      * Delete a dashboard
      * 
@@ -219,6 +305,80 @@ public open class DashboardsApi(basePath: kotlin.String = defaultBasePath, clien
     }
 
     /**
+     * DELETE /v1/teams/{teamId}/dashboards/{dashboardId}/share
+     * Revoke a dashboard&#39;s share link
+     * 
+     * @param teamId The team the request acts on
+     * @param dashboardId A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;
+     * @return void
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun deleteDashboardShare(teamId: kotlin.String, dashboardId: kotlin.String) : Unit {
+        val localVarResponse = deleteDashboardShareWithHttpInfo(teamId = teamId, dashboardId = dashboardId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> Unit
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * DELETE /v1/teams/{teamId}/dashboards/{dashboardId}/share
+     * Revoke a dashboard&#39;s share link
+     * 
+     * @param teamId The team the request acts on
+     * @param dashboardId A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;
+     * @return ApiResponse<Unit?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun deleteDashboardShareWithHttpInfo(teamId: kotlin.String, dashboardId: kotlin.String) : ApiResponse<Unit?> {
+        val localVariableConfig = deleteDashboardShareRequestConfig(teamId = teamId, dashboardId = dashboardId)
+
+        return request<Unit, Unit>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation deleteDashboardShare
+     *
+     * @param teamId The team the request acts on
+     * @param dashboardId A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;
+     * @return RequestConfig
+     */
+    public fun deleteDashboardShareRequestConfig(teamId: kotlin.String, dashboardId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/teams/{teamId}/dashboards/{dashboardId}/share".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"dashboardId"+"}", encodeURIComponent(dashboardId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * GET /v1/teams/{teamId}/dashboards/{dashboardId}
      * Get a dashboard
      * 
@@ -287,6 +447,396 @@ public open class DashboardsApi(basePath: kotlin.String = defaultBasePath, clien
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/teams/{teamId}/dashboards/{dashboardId}".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"dashboardId"+"}", encodeURIComponent(dashboardId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/teams/{teamId}/dashboards/{dashboardId}/share
+     * Get a dashboard&#39;s live share link, without its token
+     * 
+     * @param teamId The team the request acts on
+     * @param dashboardId A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;
+     * @return GetDashboardShareResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun getDashboardShare(teamId: kotlin.String, dashboardId: kotlin.String) : GetDashboardShareResponse {
+        val localVarResponse = getDashboardShareWithHttpInfo(teamId = teamId, dashboardId = dashboardId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetDashboardShareResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/teams/{teamId}/dashboards/{dashboardId}/share
+     * Get a dashboard&#39;s live share link, without its token
+     * 
+     * @param teamId The team the request acts on
+     * @param dashboardId A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;
+     * @return ApiResponse<GetDashboardShareResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun getDashboardShareWithHttpInfo(teamId: kotlin.String, dashboardId: kotlin.String) : ApiResponse<GetDashboardShareResponse?> {
+        val localVariableConfig = getDashboardShareRequestConfig(teamId = teamId, dashboardId = dashboardId)
+
+        return request<Unit, GetDashboardShareResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation getDashboardShare
+     *
+     * @param teamId The team the request acts on
+     * @param dashboardId A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;
+     * @return RequestConfig
+     */
+    public fun getDashboardShareRequestConfig(teamId: kotlin.String, dashboardId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/teams/{teamId}/dashboards/{dashboardId}/share".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"dashboardId"+"}", encodeURIComponent(dashboardId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/shared/dashboard
+     * Read the dashboard a share link shows
+     * Its name and widgets. A widget&#39;s device is the one it resolves to, and an ID outside the team or the dashboard&#39;s scope is left out.
+     * @return GetSharedDashboardResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun getSharedDashboard() : GetSharedDashboardResponse {
+        val localVarResponse = getSharedDashboardWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetSharedDashboardResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/shared/dashboard
+     * Read the dashboard a share link shows
+     * Its name and widgets. A widget&#39;s device is the one it resolves to, and an ID outside the team or the dashboard&#39;s scope is left out.
+     * @return ApiResponse<GetSharedDashboardResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun getSharedDashboardWithHttpInfo() : ApiResponse<GetSharedDashboardResponse?> {
+        val localVariableConfig = getSharedDashboardRequestConfig()
+
+        return request<Unit, GetSharedDashboardResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation getSharedDashboard
+     *
+     * @return RequestConfig
+     */
+    public fun getSharedDashboardRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/shared/dashboard",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/shared/dashboard/automations
+     * Read the latest run of each of a shared dashboard&#39;s automations
+     * By &#x60;automationId&#x60;, ascending.
+     * @return GetSharedDashboardAutomationsResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun getSharedDashboardAutomations() : GetSharedDashboardAutomationsResponse {
+        val localVarResponse = getSharedDashboardAutomationsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetSharedDashboardAutomationsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/shared/dashboard/automations
+     * Read the latest run of each of a shared dashboard&#39;s automations
+     * By &#x60;automationId&#x60;, ascending.
+     * @return ApiResponse<GetSharedDashboardAutomationsResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun getSharedDashboardAutomationsWithHttpInfo() : ApiResponse<GetSharedDashboardAutomationsResponse?> {
+        val localVariableConfig = getSharedDashboardAutomationsRequestConfig()
+
+        return request<Unit, GetSharedDashboardAutomationsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation getSharedDashboardAutomations
+     *
+     * @return RequestConfig
+     */
+    public fun getSharedDashboardAutomationsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/shared/dashboard/automations",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter window
+     */
+     public enum class WindowGetSharedDashboardTelemetry(public val value: kotlin.String) {
+         @Json(name = "1h") _1H("1h"),
+         @Json(name = "24h") _24H("24h"),
+         @Json(name = "7d") _7D("7d"),
+         @Json(name = "30d") _30D("30d"),
+         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * GET /v1/shared/dashboard/telemetry
+     * Read a shared dashboard device&#39;s metric over a fixed window
+     * Bucketed averages by bucket start, ascending. Only a device and metric the dashboard&#39;s widgets read.
+     * @param deviceId A device the dashboard names
+     * @param metric A metric the dashboard reads from that device: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;
+     * @param window How far back to read; the server picks the bucket
+     * @return GetSharedDashboardTelemetryResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun getSharedDashboardTelemetry(deviceId: kotlin.String, metric: kotlin.String, window: WindowGetSharedDashboardTelemetry) : GetSharedDashboardTelemetryResponse {
+        val localVarResponse = getSharedDashboardTelemetryWithHttpInfo(deviceId = deviceId, metric = metric, window = window)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetSharedDashboardTelemetryResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/shared/dashboard/telemetry
+     * Read a shared dashboard device&#39;s metric over a fixed window
+     * Bucketed averages by bucket start, ascending. Only a device and metric the dashboard&#39;s widgets read.
+     * @param deviceId A device the dashboard names
+     * @param metric A metric the dashboard reads from that device: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;
+     * @param window How far back to read; the server picks the bucket
+     * @return ApiResponse<GetSharedDashboardTelemetryResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun getSharedDashboardTelemetryWithHttpInfo(deviceId: kotlin.String, metric: kotlin.String, window: WindowGetSharedDashboardTelemetry) : ApiResponse<GetSharedDashboardTelemetryResponse?> {
+        val localVariableConfig = getSharedDashboardTelemetryRequestConfig(deviceId = deviceId, metric = metric, window = window)
+
+        return request<Unit, GetSharedDashboardTelemetryResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation getSharedDashboardTelemetry
+     *
+     * @param deviceId A device the dashboard names
+     * @param metric A metric the dashboard reads from that device: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;
+     * @param window How far back to read; the server picks the bucket
+     * @return RequestConfig
+     */
+    public fun getSharedDashboardTelemetryRequestConfig(deviceId: kotlin.String, metric: kotlin.String, window: WindowGetSharedDashboardTelemetry) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("deviceId", listOf(deviceId.toString()))
+                put("metric", listOf(metric.toString()))
+                put("window", listOf(window.value))
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/shared/dashboard/telemetry",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/shared/dashboard/values
+     * Read the latest values of a shared dashboard&#39;s devices
+     * By &#x60;deviceId&#x60;, ascending. A device that has never reported has no row.
+     * @return GetSharedDashboardValuesResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun getSharedDashboardValues() : GetSharedDashboardValuesResponse {
+        val localVarResponse = getSharedDashboardValuesWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetSharedDashboardValuesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/shared/dashboard/values
+     * Read the latest values of a shared dashboard&#39;s devices
+     * By &#x60;deviceId&#x60;, ascending. A device that has never reported has no row.
+     * @return ApiResponse<GetSharedDashboardValuesResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun getSharedDashboardValuesWithHttpInfo() : ApiResponse<GetSharedDashboardValuesResponse?> {
+        val localVariableConfig = getSharedDashboardValuesRequestConfig()
+
+        return request<Unit, GetSharedDashboardValuesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation getSharedDashboardValues
+     *
+     * @return RequestConfig
+     */
+    public fun getSharedDashboardValuesRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/shared/dashboard/values",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
@@ -374,6 +924,74 @@ public open class DashboardsApi(basePath: kotlin.String = defaultBasePath, clien
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/teams/{teamId}/dashboards".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/shared/dashboard/events
+     * Stream a shared dashboard&#39;s live events
+     * &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
+     * @return void
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun streamSharedDashboardEvents() : Unit {
+        val localVarResponse = streamSharedDashboardEventsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> Unit
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/shared/dashboard/events
+     * Stream a shared dashboard&#39;s live events
+     * &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
+     * @return ApiResponse<Unit?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun streamSharedDashboardEventsWithHttpInfo() : ApiResponse<Unit?> {
+        val localVariableConfig = streamSharedDashboardEventsRequestConfig()
+
+        return request<Unit, Unit>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation streamSharedDashboardEvents
+     *
+     * @return RequestConfig
+     */
+    public fun streamSharedDashboardEventsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/shared/dashboard/events",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
