@@ -33,6 +33,7 @@ import com.squareup.moshi.JsonClass
  * @param used
  * @param limit
  * @param throttled True while this dimension is throttled: devices' new events are refused, or automation runs are recorded as `limited`, until the month resets. Read from the live count the platform enforces, so it can turn true before the hourly `used` reaches `limit`
+ * @param threshold The highest share of `limit` used this month that notifies the team's owners: 50, 80 or 100, or 0 below half. Read from the hourly `used`
  */
 
 
@@ -46,7 +47,11 @@ public data class BillingUsageDimension (
 
     /* True while this dimension is throttled: devices' new events are refused, or automation runs are recorded as `limited`, until the month resets. Read from the live count the platform enforces, so it can turn true before the hourly `used` reaches `limit` */
     @Json(name = "throttled")
-    val throttled: kotlin.Boolean
+    val throttled: kotlin.Boolean,
+
+    /* The highest share of `limit` used this month that notifies the team's owners: 50, 80 or 100, or 0 below half. Read from the hourly `used` */
+    @Json(name = "threshold")
+    val threshold: kotlin.Long
 
 ) {
 

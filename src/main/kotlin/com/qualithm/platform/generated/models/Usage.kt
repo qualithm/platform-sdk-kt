@@ -25,6 +25,7 @@ package com.qualithm.platform.generated.models
 
 import com.qualithm.platform.generated.models.BillingSummaryLimitGrace
 import com.qualithm.platform.generated.models.BillingSummaryLimits
+import com.qualithm.platform.generated.models.BillingSummaryOverage
 import com.qualithm.platform.generated.models.BillingSummaryUsage
 import com.qualithm.platform.generated.models.UsageConnectedDevices
 import com.qualithm.platform.generated.models.UsagePaymentFailed
@@ -42,6 +43,7 @@ import com.squareup.moshi.JsonClass
  * @param limitGrace
  * @param limits
  * @param usage
+ * @param overage
  * @param paymentFailed
  * @param connectedDevices
  */
@@ -70,6 +72,9 @@ public data class Usage (
 
     @Json(name = "usage")
     val usage: BillingSummaryUsage,
+
+    @Json(name = "overage")
+    val overage: BillingSummaryOverage,
 
     @Json(name = "paymentFailed")
     val paymentFailed: UsagePaymentFailed?,
