@@ -438,7 +438,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * GET /v1/teams/{teamId}/support/tickets
      * List the team&#39;s support tickets
-     * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+     * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;. Every page carries the team&#39;s ticket allowance for the month.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param status  (optional)
      * @param limit Items per page, 1 to 100. Default 50. (optional)
@@ -473,7 +473,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * GET /v1/teams/{teamId}/support/tickets
      * List the team&#39;s support tickets
-     * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+     * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;. Every page carries the team&#39;s ticket allowance for the month.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param status  (optional)
      * @param limit Items per page, 1 to 100. Default 50. (optional)
@@ -531,7 +531,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * POST /v1/teams/{teamId}/support/tickets
      * Open a support ticket
-     * Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another.
+     * Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another. A ticket past the month&#39;s allowance is still opened, and answered at best effort; account access, billing, security, data protection and outage tickets never count against it.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param openSupportTicketRequest 
      * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
@@ -565,7 +565,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * POST /v1/teams/{teamId}/support/tickets
      * Open a support ticket
-     * Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another.
+     * Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another. A ticket past the month&#39;s allowance is still opened, and answered at best effort; account access, billing, security, data protection and outage tickets never count against it.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param openSupportTicketRequest 
      * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
