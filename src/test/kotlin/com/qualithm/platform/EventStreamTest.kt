@@ -2,10 +2,15 @@ package com.qualithm.platform
 
 import com.qualithm.platform.generated.models.AutomationRun
 import com.qualithm.platform.generated.models.SharedAutomationRunChange
+import java.io.Closeable
 import java.io.IOException
 import java.math.BigDecimal
+import java.net.InetAddress
+import java.net.ServerSocket
+import java.net.Socket
 import java.time.OffsetDateTime
-import java.util.concurrent.CountDownLatch
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
@@ -19,8 +24,6 @@ import okhttp3.ResponseBody
 import okhttp3.ResponseBody.Companion.asResponseBody
 import okhttp3.ResponseBody.Companion.toResponseBody
 import okio.Buffer
-import okio.Source
-import okio.Timeout
 import okio.buffer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -50,7 +53,53 @@ private class StreamStub(
     }
 }
 
-private fun sse(text: String) = { text.toResponseBody("text/event-stream".toMediaType()) }
+private val EVENT_STREAM = "text/event-stream; charset=utf-8".toMediaType()
+
+private fun sse(text: String) = { text.toResponseBody(EVENT_STREAM) }
+
+/**
+ * A one-connection HTTP server on a real socket that answers with a chunked event stream, sent a
+ * piece at a time with [send].
+ */
+private class SseServer : Closeable {
+    private val server = ServerSocket(0, 1, InetAddress.getLoopbackAddress())
+    private val connected = CompletableFuture<Socket>()
+    val url = "http://127.0.0.1:${server.localPort}"
+
+    init {
+        thread(isDaemon = true) {
+            val socket = server.accept()
+            val input = socket.getInputStream().bufferedReader()
+            while (input.readLine().orEmpty().isNotEmpty()) {
+                // Skip the request's headers.
+            }
+            val head =
+                "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\n" +
+                    "Transfer-Encoding: chunked\r\n\r\n"
+            socket.getOutputStream().apply {
+                write(head.toByteArray())
+                flush()
+            }
+            connected.complete(socket)
+        }
+    }
+
+    /** Sends [text] as one chunk. */
+    fun send(text: String) {
+        val bytes = text.toByteArray()
+        connected.get(5, TimeUnit.SECONDS).getOutputStream().apply {
+            write("${Integer.toHexString(bytes.size)}\r\n".toByteArray())
+            write(bytes)
+            write("\r\n".toByteArray())
+            flush()
+        }
+    }
+
+    override fun close() {
+        server.close()
+        if (connected.isDone) connected.get().close()
+    }
+}
 
 /** A body whose every read fails, as when the connection drops. */
 private val failingBody = {
@@ -59,7 +108,7 @@ private val failingBody = {
                 throw IOException("Connection Reset")
         }
         .buffer()
-        .asResponseBody(null, -1)
+        .asResponseBody(EVENT_STREAM, -1)
 }
 
 private fun json(status: Int, text: String) =
@@ -77,6 +126,8 @@ class EventStreamTest {
             environment = emptyMap(),
             httpClient = OkHttpClient.Builder().addInterceptor(stub).build(),
         )
+
+    private val gap = "event: sse:gap\ndata: {\"sentAt\":\"$sentAt\"}\n\n"
 
     private val online =
         """{"deviceId":"$deviceId","online":true,"scopeId":"scp_1","lastSeenAt":"$sentAt",""" +
@@ -112,6 +163,7 @@ class EventStreamTest {
         val request = stub.requests.single()
         assertEquals("https://api.qualithm.com/v1/teams/$teamId/events", request.url.toString())
         assertEquals("text/event-stream", request.header("Accept"))
+        assertEquals("no-cache", request.header("Cache-Control"))
         assertEquals("Bearer qm_tok_test", request.header("Authorization"))
         assertEquals(11, events.size)
 
@@ -265,16 +317,16 @@ class EventStreamTest {
     }
 
     @Test
-    fun `turns a 403 into the matching error`() {
-        val stub = json(403, """{"message":"not your team","code":"forbidden"}""")
+    fun `turns a 404 into the matching error`() {
+        val stub = json(404, """{"message":"share link not found","code":"not_found"}""")
         val error =
             assertThrows(PlatformError::class.java) {
                 client(stub).streamSharedDashboardEvents("shr_secret")
             }
 
-        assertEquals(403, error.status)
-        assertEquals(PlatformErrorCode.FORBIDDEN, error.code)
-        assertEquals("not your team", error.message)
+        assertEquals(404, error.status)
+        assertEquals(PlatformErrorCode.NOT_FOUND, error.code)
+        assertEquals("share link not found", error.message)
     }
 
     @Test
@@ -322,38 +374,118 @@ class EventStreamTest {
         assertFalse(stream.hasNext())
     }
 
-    /** A socket-like body: serves [first], then blocks until closed, when reads fail. */
-    private class BlockingSource(first: String) : Source {
-        private val pending = Buffer().writeUtf8(first)
-        private val closed = CountDownLatch(1)
-        val reading = CountDownLatch(1)
+    @Test
+    fun `close ends a read blocked on another thread`() {
+        SseServer().use { server ->
+            val stream =
+                PlatformClient(
+                        token = "qm_tok_test",
+                        baseUrl = server.url,
+                        environment = emptyMap(),
+                    )
+                    .streamEvents(teamId)
+            server.send(gap)
+            assertTrue(stream.next() is TeamEvent.Gap)
 
-        override fun read(sink: Buffer, byteCount: Long): Long {
-            if (pending.size > 0) return pending.read(sink, byteCount)
-            reading.countDown()
-            closed.await()
-            throw IOException("socket closed")
+            val more = AtomicReference<Boolean>()
+            val reader = thread { more.set(stream.hasNext()) }
+            Thread.sleep(200)
+            stream.close()
+            reader.join(TimeUnit.SECONDS.toMillis(5))
+
+            assertFalse(reader.isAlive)
+            assertEquals(false, more.get())
         }
-
-        override fun timeout() = Timeout.NONE
-
-        override fun close() = closed.countDown()
     }
 
     @Test
-    fun `close ends a read blocked on another thread`() {
-        val source = BlockingSource("event: sse:gap\ndata: {\"sentAt\":\"$sentAt\"}\n\n")
-        val stub = StreamStub(body = { source.buffer().asResponseBody(null, -1) })
-        val stream = client(stub).streamEvents(teamId)
-        assertTrue(stream.next() is TeamEvent.Gap)
+    fun `dispatches an event that ends in a bare CR without waiting for the next frame`() {
+        SseServer().use { server ->
+            val stream =
+                PlatformClient(
+                        token = "qm_tok_test",
+                        baseUrl = server.url,
+                        environment = emptyMap(),
+                    )
+                    .streamEvents(teamId)
+            val executor = Executors.newSingleThreadExecutor()
+            try {
+                server.send("event: sse:gap\rdata: {\"sentAt\":\"$sentAt\"}\r\r")
+                val first = executor.submit<TeamEvent> { stream.next() }
+                assertTrue(first.get(5, TimeUnit.SECONDS) is TeamEvent.Gap)
 
-        val more = AtomicReference<Boolean>()
-        val reader = thread { more.set(stream.hasNext()) }
-        assertTrue(source.reading.await(5, TimeUnit.SECONDS))
-        stream.close()
-        reader.join(TimeUnit.SECONDS.toMillis(5))
+                server.send("\nevent: sse:heartbeat\r\ndata: {\"sentAt\":\"$sentAt\"}\r\n\r\n")
+                val second = executor.submit<TeamEvent> { stream.next() }
+                assertTrue(second.get(5, TimeUnit.SECONDS) is TeamEvent.Heartbeat)
+            } finally {
+                stream.close()
+                executor.shutdownNow()
+            }
+        }
+    }
 
-        assertEquals(false, more.get())
+    @Test
+    fun `fails when the response isn't an event stream`() {
+        val json =
+            openFailure(
+                StreamStub(body = { "{}".toResponseBody("application/json".toMediaType()) })
+            )
+        assertTrue(json is PlatformError.Transport)
+        assertEquals("event stream answered with application/json", json.message)
+
+        val none = openFailure(StreamStub(body = { "{}".toResponseBody(null) }))
+        assertEquals("event stream answered with no content type", none.message)
+    }
+
+    @Test
+    fun `ends after sse close`() {
+        val body = "event: sse:close\ndata: {\"sentAt\":\"$sentAt\"}\n\n$gap"
+        val stream = client(StreamStub(body = sse(body))).streamEvents(teamId)
+
+        assertTrue(stream.next() is TeamEvent.Close)
+        assertFalse(stream.hasNext())
+    }
+
+    @Test
+    fun `skips a leading byte order mark`() {
+        val events = client(StreamStub(body = sse("\uFEFF$gap"))).streamEvents(teamId).asSequence()
+
+        assertTrue(events.single() is TeamEvent.Gap)
+    }
+
+    @Test
+    fun `fails on a line over the limit`() {
+        val long = "data: " + "x".repeat(1 shl 20) + "\n\n"
+        val stream = client(StreamStub(body = sse(long))).streamEvents(teamId)
+
+        val error = assertThrows(PlatformError.Transport::class.java) { stream.hasNext() }
+        assertEquals("event stream line exceeds 1048576 bytes", error.message)
+        assertFalse(stream.hasNext())
+        assertThrows(PlatformError.Transport::class.java) {
+            ServerSentEventReader(Buffer().writeUtf8("data: 1234\n\n"), 8).read()
+        }
+    }
+
+    @Test
+    fun `wraps a malformed base URL and a failing interceptor`() {
+        val url =
+            assertThrows(PlatformError.Transport::class.java) {
+                PlatformClient(token = "t", baseUrl = "not a url", environment = emptyMap())
+                    .streamEvents(teamId)
+            }
+        assertTrue(url.cause is IllegalArgumentException)
+
+        val broken = Interceptor { throw IllegalStateException("Interceptor Broke") }
+        val error =
+            assertThrows(PlatformError.Transport::class.java) {
+                PlatformClient(
+                        token = "t",
+                        environment = emptyMap(),
+                        httpClient = OkHttpClient.Builder().addInterceptor(broken).build(),
+                    )
+                    .streamEvents(teamId)
+            }
+        assertEquals("request failed: interceptor broke", error.message)
     }
 
     @Test

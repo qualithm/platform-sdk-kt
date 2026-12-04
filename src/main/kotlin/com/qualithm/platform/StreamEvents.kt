@@ -29,8 +29,8 @@ public sealed interface TeamEvent {
     public data class Open(val data: StreamOpen, override val id: String? = null) : TeamEvent
 
     /**
-     * `sse:gap`: a reconnect, and events sent while away aren't replayed; re-read the state you
-     * show.
+     * `sse:gap`: events may have been missed; re-read the state you show. The server sends it only
+     * to a request carrying `Last-Event-ID`, which this reader never sends.
      *
      * @property data The event's payload.
      */
@@ -71,7 +71,7 @@ public sealed interface TeamEvent {
     }
 
     /**
-     * `sse:close`: the server is ending the stream; reconnect.
+     * `sse:close`: the stream's last event. Reconnect, unless an `sse:error` came first.
      *
      * @property data The event's payload.
      */
@@ -122,7 +122,8 @@ public sealed interface SharedDashboardEvent {
         SharedDashboardEvent
 
     /**
-     * `sse:gap`: a reconnect, and events sent while away aren't replayed; re-read the dashboard.
+     * `sse:gap`: events may have been missed; re-read the dashboard. The server sends it only to a
+     * request carrying `Last-Event-ID`, which this reader never sends.
      *
      * @property data The event's payload.
      */
@@ -158,7 +159,7 @@ public sealed interface SharedDashboardEvent {
     }
 
     /**
-     * `sse:close`: the server is ending the stream; reconnect.
+     * `sse:close`: the stream's last event. Reconnect, unless an `sse:error` came first.
      *
      * @property data The event's payload.
      */

@@ -115,7 +115,9 @@ platform.streamEvents(teamId).use { events ->
 }
 ```
 
-The stream doesn't reconnect. It ends after `sse:close`: open a new one. A shared dashboard's stream
+The stream doesn't reconnect. It ends after `sse:close`: open a new one, unless an `sse:error` came
+first. A stream ignores your client's call timeout, and fails with a `PlatformError.Transport` after
+45 seconds of silence, which you treat as a cue to reconnect. A shared dashboard's stream
 reads the same way, with its share link's token: `platform.streamSharedDashboardEvents(shareToken)`.
 
 ### Error Handling

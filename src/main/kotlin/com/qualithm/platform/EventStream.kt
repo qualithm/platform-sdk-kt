@@ -1,9 +1,11 @@
 package com.qualithm.platform
 
 import java.io.Closeable
+import java.util.concurrent.atomic.AtomicBoolean
 import okhttp3.Call
 import okhttp3.Response
 import okio.BufferedSource
+import okio.ByteString.Companion.decodeHex
 import okio.ByteString.Companion.encodeUtf8
 
 /**
@@ -17,10 +19,13 @@ import okio.ByteString.Companion.encodeUtf8
  * }
  * ```
  *
- * The stream is read once. It doesn't reconnect: when it ends, after `sse:close`, open a new one,
- * and after `sse:gap` re-read the state you show, since events sent while away aren't replayed.
+ * The stream is read once, and it doesn't reconnect. It ends after yielding `sse:close`: open a new
+ * one, unless an `sse:error` came first. It never sends `Last-Event-ID`, so a new stream starts
+ * fresh rather than resuming, and missed events aren't replayed: re-read the state you show.
  *
- * A failure while reading, other than [close], throws a [PlatformError].
+ * A failure while reading, other than [close], throws a [PlatformError]. A stream that goes silent
+ * for longer than its read timeout fails with [PlatformError.Transport]; treat that as a cue to
+ * reconnect.
  *
  * @param T The stream's event type.
  */
@@ -32,8 +37,8 @@ internal constructor(
 ) : Iterator<T>, Closeable {
     private val reader = ServerSentEventReader(response.body.source())
     private var next: T? = null
-
-    @Volatile private var closed = false
+    private val closed = AtomicBoolean(false)
+    private val reading = AtomicBoolean(false)
 
     /** This stream, so that `for (event in stream)` reads it. */
     public operator fun iterator(): Iterator<T> = this
@@ -41,38 +46,55 @@ internal constructor(
     /**
      * Waits for the next event.
      *
-     * @return `false` once the server ends the stream or it's closed.
+     * @return `false` once the stream has ended or been closed.
      * @throws PlatformError when reading fails, or an event's data doesn't decode.
      */
     override fun hasNext(): Boolean {
-        if (next == null && !closed) next = advance()
+        if (next == null && !closed.get()) next = advance()
         return next != null
     }
 
-    /** Reads and decodes the next frame, closing the stream when it ends or fails. */
+    /** Reads the next event; the reading thread releases the response once the stream ends. */
     private fun advance(): T? {
+        reading.set(true)
+        return try {
+            if (closed.get()) null else readEvent()
+        } finally {
+            reading.set(false)
+            if (closed.get()) {
+                call.cancel()
+                response.close()
+            }
+        }
+    }
+
+    /** Reads and decodes one frame, marking the stream ended when it ends or fails. */
+    private fun readEvent(): T? {
         val event =
             try {
                 reader.read()
+            } catch (error: PlatformError) {
+                closed.set(true)
+                throw error
             } catch (@Suppress("TooGenericExceptionCaught") error: Exception) {
                 // Closing makes a blocked read fail; that's the end of the stream, not an error.
-                if (!closed) {
-                    close()
-                    throw PlatformError.fromCause(error)
-                }
-                null
+                if (closed.getAndSet(true)) null else throw PlatformError.fromCause(error)
             }
-        if (event == null) {
-            close()
-            return null
-        }
-        return try {
-            decode(event)
-        } catch (@Suppress("TooGenericExceptionCaught") error: Exception) {
-            close()
-            // The parser's message can quote the body, so it stays on the cause.
-            throw PlatformError.Transport("event ${event.name} doesn't decode", error)
-        }
+        if (event == null) closed.set(true)
+        return event?.let(::decodeEvent)
+    }
+
+    private fun decodeEvent(event: ServerSentEvent): T {
+        val decoded =
+            try {
+                decode(event)
+            } catch (@Suppress("TooGenericExceptionCaught") error: Exception) {
+                closed.set(true)
+                // The parser's message can quote the body, so it stays on the cause.
+                throw PlatformError.Transport("event ${event.name} doesn't decode", error)
+            }
+        if (event.name == CLOSE) closed.set(true)
+        return decoded
     }
 
     /**
@@ -89,14 +111,17 @@ internal constructor(
     }
 
     /**
-     * Cancels the request and releases the connection. A read blocked on another thread returns,
-     * and the stream then has no more events. Closing twice does nothing.
+     * Ends the stream. Safe from any thread: it cancels the request, so a read blocked on another
+     * thread returns `false`, and that thread releases the connection. Closing twice does nothing.
      */
     override fun close() {
-        if (closed) return
-        closed = true
+        if (!closed.compareAndSet(false, true)) return
         call.cancel()
-        response.close()
+        if (!reading.get()) response.close()
+    }
+
+    private companion object {
+        const val CLOSE = "sse:close"
     }
 }
 
@@ -110,13 +135,24 @@ internal constructor(
 internal data class ServerSentEvent(val name: String, val data: String, val id: String?)
 
 /**
- * Reads Server-Sent Events frames from a body, per the WHATWG parsing rules: lines end in CRLF, LF
- * or CR; a blank line dispatches; `:` starts a comment; one space after a field's colon is dropped;
- * a frame with no `data:` line is dropped, as is a frame the body ends before dispatching.
+ * Reads Server-Sent Events frames from a body, per the WHATWG parsing rules: a leading BOM is
+ * dropped; lines end in CRLF, LF or CR; a blank line dispatches; `:` starts a comment; one space
+ * after a field's colon is dropped; a frame with no `data:` line is dropped, as is a frame the body
+ * ends before dispatching. A line longer than [maxLineBytes] fails the stream.
  */
-internal class ServerSentEventReader(private val source: BufferedSource) {
+internal class ServerSentEventReader(
+    private val source: BufferedSource,
+    private val maxLineBytes: Long = MAX_LINE_BYTES,
+) {
+    private var started = false
+    private var afterCr = false
+
     /** The next frame, or `null` at the end of the body. */
     fun read(): ServerSentEvent? {
+        if (!started) {
+            started = true
+            if (source.rangeEquals(0, BOM)) source.skip(BOM.size.toLong())
+        }
         val frame = Frame()
         var line = readLine()
         while (line != null && !(line.isEmpty() && frame.hasData)) {
@@ -159,18 +195,32 @@ internal class ServerSentEventReader(private val source: BufferedSource) {
         fun toEvent() = ServerSentEvent(name.ifEmpty { "message" }, data.toString(), id)
     }
 
-    /** One line without its ending, or `null` when the body ends before the line does. */
+    /**
+     * One line without its ending, or `null` when the body ends before the line does. A CR ending
+     * is remembered rather than looked past, so an event never waits on the next frame's first
+     * byte.
+     */
     private fun readLine(): String? {
-        val end = source.indexOfElement(LINE_ENDINGS)
+        if (afterCr && source.request(1) && source.buffer[0] == LF) source.skip(1)
+        afterCr = false
+        var end = -1L
+        var scanned = 0L
+        while (end < 0 && source.request(scanned + 1)) {
+            end = source.buffer.indexOfElement(LINE_ENDINGS, scanned)
+            scanned = source.buffer.size
+            if ((if (end < 0) scanned else end) > maxLineBytes) {
+                throw PlatformError.Transport("event stream line exceeds $maxLineBytes bytes")
+            }
+        }
         if (end < 0) return null
         val line = source.readUtf8(end)
-        if (source.readByte() == CR && source.request(1) && source.buffer[0] == LF) {
-            source.skip(1)
-        }
+        afterCr = source.readByte() == CR
         return line
     }
 
     private companion object {
+        const val MAX_LINE_BYTES = 1L shl 20
+        val BOM = "efbbbf".decodeHex()
         val LINE_ENDINGS = "\r\n".encodeUtf8()
         const val CR = '\r'.code.toByte()
         const val LF = '\n'.code.toByte()
