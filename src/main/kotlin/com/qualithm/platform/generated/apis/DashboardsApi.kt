@@ -38,6 +38,7 @@ import com.qualithm.platform.generated.models.GetSharedDashboardResponse
 import com.qualithm.platform.generated.models.GetSharedDashboardTelemetryResponse
 import com.qualithm.platform.generated.models.GetSharedDashboardValuesResponse
 import com.qualithm.platform.generated.models.ListDashboardsResponse
+import com.qualithm.platform.generated.models.StreamSharedDashboardEvents200Response
 import com.qualithm.platform.generated.models.UpdateDashboardRequest
 import com.qualithm.platform.generated.models.UpdateDashboardResponse
 
@@ -934,20 +935,21 @@ public open class DashboardsApi(basePath: kotlin.String = defaultBasePath, clien
     /**
      * GET /v1/shared/dashboard/events
      * Stream a shared dashboard&#39;s live events
-     * &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
-     * @return void
+     * &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. The SSE &#x60;id:&#x60; field restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, so re-read the dashboard. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
+     * @return StreamSharedDashboardEvents200Response
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
      * @throws ClientException If the API returns a client error response
      * @throws ServerException If the API returns a server error response
      */
+    @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun streamSharedDashboardEvents() : Unit {
+    public fun streamSharedDashboardEvents() : StreamSharedDashboardEvents200Response {
         val localVarResponse = streamSharedDashboardEventsWithHttpInfo()
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> Unit
+            ResponseType.Success -> (localVarResponse as Success<*>).data as StreamSharedDashboardEvents200Response
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -964,16 +966,17 @@ public open class DashboardsApi(basePath: kotlin.String = defaultBasePath, clien
     /**
      * GET /v1/shared/dashboard/events
      * Stream a shared dashboard&#39;s live events
-     * &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
-     * @return ApiResponse<Unit?>
+     * &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. The SSE &#x60;id:&#x60; field restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, so re-read the dashboard. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
+     * @return ApiResponse<StreamSharedDashboardEvents200Response?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
+    @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    public fun streamSharedDashboardEventsWithHttpInfo() : ApiResponse<Unit?> {
+    public fun streamSharedDashboardEventsWithHttpInfo() : ApiResponse<StreamSharedDashboardEvents200Response?> {
         val localVariableConfig = streamSharedDashboardEventsRequestConfig()
 
-        return request<Unit, Unit>(
+        return request<Unit, StreamSharedDashboardEvents200Response>(
             localVariableConfig
         )
     }
