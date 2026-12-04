@@ -374,6 +374,20 @@ class EventStreamTest {
         assertFalse(stream.hasNext())
     }
 
+    /** Waits until [reader] is blocked reading its socket. */
+    private fun awaitSocketRead(reader: Thread) {
+        val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5)
+        fun inSocketRead() =
+            reader.stackTrace.any {
+                it.className.startsWith("sun.nio.ch.NioSocketImpl") &&
+                    it.methodName.contains("read")
+            }
+        while (!inSocketRead()) {
+            check(System.nanoTime() < deadline) { "reader never blocked on the socket" }
+            Thread.onSpinWait()
+        }
+    }
+
     @Test
     fun `close ends a read blocked on another thread`() {
         SseServer().use { server ->
@@ -389,7 +403,7 @@ class EventStreamTest {
 
             val more = AtomicReference<Boolean>()
             val reader = thread { more.set(stream.hasNext()) }
-            Thread.sleep(200)
+            awaitSocketRead(reader)
             stream.close()
             reader.join(TimeUnit.SECONDS.toMillis(5))
 

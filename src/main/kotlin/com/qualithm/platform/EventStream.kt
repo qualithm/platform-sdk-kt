@@ -39,6 +39,7 @@ internal constructor(
     private var next: T? = null
     private val closed = AtomicBoolean(false)
     private val reading = AtomicBoolean(false)
+    private val released = AtomicBoolean(false)
 
     /** This stream, so that `for (event in stream)` reads it. */
     public operator fun iterator(): Iterator<T> = this
@@ -63,7 +64,7 @@ internal constructor(
             reading.set(false)
             if (closed.get()) {
                 call.cancel()
-                response.close()
+                release()
             }
         }
     }
@@ -117,7 +118,12 @@ internal constructor(
     override fun close() {
         if (!closed.compareAndSet(false, true)) return
         call.cancel()
-        if (!reading.get()) response.close()
+        if (!reading.get()) release()
+    }
+
+    /** Closes the response once, whichever of [close] and the reading thread gets there first. */
+    private fun release() {
+        if (released.compareAndSet(false, true)) response.close()
     }
 
     private companion object {
