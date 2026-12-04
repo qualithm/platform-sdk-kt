@@ -52,7 +52,7 @@ public sealed class PlatformError(override val message: String, cause: Throwable
         private val envelopeAdapter = Serializer.moshi.adapter(Any::class.java)
 
         /** Builds the error for a non-2xx response, reading the `{ message, code }` envelope. */
-        fun fromResponse(status: Int, body: String?, cause: Throwable): Api {
+        fun fromResponse(status: Int, body: String?, cause: Throwable? = null): Api {
             val envelope =
                 try {
                     body?.let { envelopeAdapter.fromJson(it) } as? Map<*, *>

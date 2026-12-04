@@ -94,6 +94,32 @@ do {
 } while (cursor != null)
 ```
 
+### Read the event stream
+
+The team's live events arrive as Server-Sent Events, so read them with `streamEvents`, not the
+generated `EventsApi.streamEvents`. Each event is a `TeamEvent` that wraps its generated model.
+Reading blocks until the next event arrives, and `close()`, or leaving `use`, ends the stream:
+
+```kotlin
+import com.qualithm.platform.TeamEvent
+
+platform.streamEvents(teamId).use { events ->
+    for (event in events) {
+        when (event) {
+            is TeamEvent.DeviceState -> println("${event.data.deviceId} online: ${event.data.online}")
+            is TeamEvent.AutomationRun -> println("${event.data.automationId}: ${event.data.status}")
+            is TeamEvent.Gap -> Unit // events were missed: re-read the state you show
+            else -> Unit
+        }
+    }
+}
+```
+
+The stream doesn't reconnect. It ends after `sse:close`: open a new one, unless an `sse:error` came
+first. A stream that drops before `sse:close`, or goes silent for 45 seconds, fails with a
+`PlatformError.Transport`: reconnect then too. A stream ignores your client's call timeout. A shared dashboard's stream
+reads the same way, with its share link's token: `platform.streamSharedDashboardEvents(shareToken)`.
+
 ### Error Handling
 
 `platform.call` throws only `PlatformError`. Branch on `code`, never on `message`. A code this
@@ -155,7 +181,8 @@ changes. To regenerate by hand:
 scripts/generate
 ```
 
-The hand-written layer is `PlatformClient.kt` and `PlatformError.kt` in `com.qualithm.platform`.
+The hand-written layer is `PlatformClient.kt`, `PlatformError.kt` and the event stream reader in
+`com.qualithm.platform`.
 
 The generated directory compiles as its own Gradle source set, `generated`, whose classes and
 sources ship in the one jar. That source set compiles without `allWarningsAsErrors`, and ktfmt,
