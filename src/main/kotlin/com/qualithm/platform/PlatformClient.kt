@@ -4,10 +4,15 @@ import com.qualithm.platform.generated.infrastructure.ClientError
 import com.qualithm.platform.generated.infrastructure.ClientException
 import com.qualithm.platform.generated.infrastructure.ServerError
 import com.qualithm.platform.generated.infrastructure.ServerException
+import java.io.IOException
+import java.time.Duration
 import java.util.concurrent.ConcurrentHashMap
 import okhttp3.Call
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.Response
 
 /**
  * The Qualithm Platform API, authenticated with one API token.
@@ -20,6 +25,13 @@ import okhttp3.OkHttpClient
  * ```
  *
  * Generated calls block the calling thread, so on Android make them off the main thread.
+ *
+ * The event streams answer only Server-Sent Events, so read them with [streamEvents] and
+ * [streamSharedDashboardEvents] rather than the generated `EventsApi.streamEvents` and
+ * `DashboardsApi.streamSharedDashboardEvents`. A stream ignores [httpClient]'s call timeout, since
+ * it stays open as long as the server keeps it, and fails with [PlatformError.Transport] after 45
+ * seconds without a byte, whether waiting for the response headers or for the next event; the
+ * server sends a heartbeat far more often, so treat that failure as a cue to reconnect.
  *
  * @param token An API token (`qm_tok_…`). Defaults to `QUALITHM_API_TOKEN`.
  * @param baseUrl The API's base URL. Defaults to `QUALITHM_API_URL`, else [DEFAULT_BASE_URL].
@@ -50,8 +62,10 @@ public class PlatformClient(
         if (bearer == null) throw PlatformError.MissingToken()
         this.baseUrl = (baseUrl ?: set("QUALITHM_API_URL") ?: DEFAULT_BASE_URL).trimEnd('/')
         val authorize = Interceptor { chain ->
+            val authorization =
+                chain.request().tag(Authorization::class.java)?.value ?: "Bearer $bearer"
             chain.proceed(
-                chain.request().newBuilder().header("Authorization", "Bearer $bearer").build()
+                chain.request().newBuilder().header("Authorization", authorization).build()
             )
         }
         // First, so the caller's own interceptors see the request as sent.
@@ -101,8 +115,105 @@ public class PlatformClient(
             throw PlatformError.fromCause(error)
         }
 
+    /**
+     * Opens the team's live event stream: each `device.state` and `automation.run` as it happens,
+     * with the `sse:*` events that run the stream.
+     *
+     * @param teamId The team the token belongs to.
+     * @return The open stream; close it when done.
+     * @throws PlatformError when the stream doesn't open.
+     */
+    public fun streamEvents(teamId: String): EventStream<TeamEvent> =
+        openStream(listOf("v1", "teams", teamId, "events"), null, ::teamEvent)
+
+    /**
+     * Opens a shared dashboard's live event stream, authenticated with its share link's token
+     * instead of this client's API token.
+     *
+     * @param shareToken The share link's token, sent as `Authorization: Share <token>`.
+     * @return The open stream; close it when done.
+     * @throws PlatformError when the stream doesn't open.
+     */
+    public fun streamSharedDashboardEvents(shareToken: String): EventStream<SharedDashboardEvent> =
+        openStream(
+            listOf("v1", "shared", "dashboard", "events"),
+            Authorization("Share $shareToken"),
+            ::sharedDashboardEvent,
+        )
+
+    /** Sends the stream request and returns its body as an [EventStream], or throws its error. */
+    private fun <T> openStream(
+        path: List<String>,
+        authorization: Authorization?,
+        decode: (ServerSentEvent) -> T,
+    ): EventStream<T> {
+        val call: Call
+        val response =
+            try {
+                val url =
+                    baseUrl
+                        .toHttpUrl()
+                        .newBuilder()
+                        .apply { path.forEach(::addPathSegment) }
+                        .build()
+                val request =
+                    Request.Builder()
+                        .url(url)
+                        .header("Accept", EVENT_STREAM)
+                        .header("Cache-Control", "no-cache")
+                        .tag(Authorization::class.java, authorization)
+                        .build()
+                call = streamClient.newCall(request)
+                call.execute()
+            } catch (@Suppress("TooGenericExceptionCaught") error: Exception) {
+                // A malformed base URL, a failed connection or a caller's interceptor.
+                throw PlatformError.fromCause(error)
+            }
+        requireEventStream(response)
+        return EventStream(call, response, decode)
+    }
+
+    /** Throws the error a stream response carries, or a mismatched content type. */
+    private fun requireEventStream(response: Response) {
+        if (!response.isSuccessful) {
+            val body =
+                try {
+                    response.use { it.body.string() }
+                } catch (_: IOException) {
+                    null
+                }
+            throw PlatformError.fromResponse(response.code, body)
+        }
+        val type = response.body.contentType()?.let { "${it.type}/${it.subtype}" }
+        if (type != EVENT_STREAM) {
+            response.close()
+            throw PlatformError.Transport("event stream answered with ${type ?: "no content type"}")
+        }
+    }
+
+    /**
+     * [httpClient] for streams: no call timeout, since a stream stays open for as long as the
+     * server keeps it, and a read timeout well above the server's heartbeat interval, so a
+     * connection that goes silent fails with [PlatformError.Transport] instead of hanging.
+     */
+    private val streamClient: OkHttpClient by lazy {
+        this.httpClient
+            .newBuilder()
+            .callTimeout(Duration.ZERO)
+            .readTimeout(STREAM_READ_TIMEOUT)
+            .build()
+    }
+
+    /** An `Authorization` header that replaces the API token on one request. */
+    private class Authorization(val value: String)
+
     /** Constants shared by every client. */
     public companion object {
+        private const val EVENT_STREAM = "text/event-stream"
+
+        /** Heartbeats arrive about every 10 seconds, so this much silence means a dead stream. */
+        private val STREAM_READ_TIMEOUT = Duration.ofSeconds(45)
+
         /** The production API; `QUALITHM_API_URL` or `baseUrl` points the client elsewhere. */
         public const val DEFAULT_BASE_URL: String = "https://api.qualithm.com"
     }
