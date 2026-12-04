@@ -28,15 +28,17 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * @param runId The queued run's id
+ * Sent periodically to show the stream is alive; ignore it.
+ *
+ * @param sentAt When the event was sent
  */
 
 
-public data class TriggerAutomationResponseData (
+public data class StreamHeartbeat (
 
-    /* The queued run's id */
-    @Json(name = "runId")
-    val runId: kotlin.String
+    /* When the event was sent */
+    @Json(name = "sentAt")
+    val sentAt: java.time.OffsetDateTime
 
 ) {
 
