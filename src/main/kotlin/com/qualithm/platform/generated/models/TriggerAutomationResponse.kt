@@ -23,7 +23,7 @@
 
 package com.qualithm.platform.generated.models
 
-import com.qualithm.platform.generated.models.TriggerAutomationResponseData
+import com.qualithm.platform.generated.models.CreateAutomationRunResponseData
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -36,7 +36,7 @@ import com.squareup.moshi.JsonClass
 public data class TriggerAutomationResponse (
 
     @Json(name = "data")
-    val `data`: TriggerAutomationResponseData
+    val `data`: CreateAutomationRunResponseData
 
 ) {
 

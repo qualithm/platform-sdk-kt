@@ -28,6 +28,7 @@ import okhttp3.Call
 import okhttp3.HttpUrl
 
 import com.qualithm.platform.generated.models.ApiError
+import com.qualithm.platform.generated.models.StreamEvents200Response
 
 import com.squareup.moshi.Json
 
@@ -56,21 +57,22 @@ public open class EventsApi(basePath: kotlin.String = defaultBasePath, client: C
     /**
      * GET /v1/teams/{teamId}/events
      * Stream the team&#39;s live events
-     * 
+     * Each &#x60;device.state&#x60; and &#x60;automation.run&#x60; as it happens, with &#x60;sse:*&#x60; events that run the stream. The SSE &#x60;id:&#x60; field numbers one connection&#39;s events, restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, since events may have been missed, so re-read the state you show. Within 2 hours, at a point spread over the last 12 minutes, the stream sends &#x60;sse:rotate&#x60; and closes 30 seconds later; a revoked credential ends it with &#x60;sse:error&#x60;. Every stream ends with &#x60;sse:close&#x60;: reconnect.
      * @param teamId The team the request acts on
-     * @return void
+     * @return StreamEvents200Response
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
      * @throws ClientException If the API returns a client error response
      * @throws ServerException If the API returns a server error response
      */
+    @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun streamEvents(teamId: kotlin.String) : Unit {
+    public fun streamEvents(teamId: kotlin.String) : StreamEvents200Response {
         val localVarResponse = streamEventsWithHttpInfo(teamId = teamId)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> Unit
+            ResponseType.Success -> (localVarResponse as Success<*>).data as StreamEvents200Response
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -87,17 +89,18 @@ public open class EventsApi(basePath: kotlin.String = defaultBasePath, client: C
     /**
      * GET /v1/teams/{teamId}/events
      * Stream the team&#39;s live events
-     * 
+     * Each &#x60;device.state&#x60; and &#x60;automation.run&#x60; as it happens, with &#x60;sse:*&#x60; events that run the stream. The SSE &#x60;id:&#x60; field numbers one connection&#39;s events, restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, since events may have been missed, so re-read the state you show. Within 2 hours, at a point spread over the last 12 minutes, the stream sends &#x60;sse:rotate&#x60; and closes 30 seconds later; a revoked credential ends it with &#x60;sse:error&#x60;. Every stream ends with &#x60;sse:close&#x60;: reconnect.
      * @param teamId The team the request acts on
-     * @return ApiResponse<Unit?>
+     * @return ApiResponse<StreamEvents200Response?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
+    @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    public fun streamEventsWithHttpInfo(teamId: kotlin.String) : ApiResponse<Unit?> {
+    public fun streamEventsWithHttpInfo(teamId: kotlin.String) : ApiResponse<StreamEvents200Response?> {
         val localVariableConfig = streamEventsRequestConfig(teamId = teamId)
 
-        return request<Unit, Unit>(
+        return request<Unit, StreamEvents200Response>(
             localVariableConfig
         )
     }
