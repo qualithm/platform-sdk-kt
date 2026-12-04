@@ -20,8 +20,10 @@ import okio.ByteString.Companion.encodeUtf8
  * ```
  *
  * The stream is read once, and it doesn't reconnect. It ends after yielding `sse:close`: open a new
- * one, unless an `sse:error` came first. It never sends `Last-Event-ID`, so a new stream starts
- * fresh rather than resuming, and missed events aren't replayed: re-read the state you show.
+ * one, unless an `sse:error` came first. A body that stops before `sse:close` is a dropped
+ * connection, and throws [PlatformError.Transport]; reconnect then too. It never sends
+ * `Last-Event-ID`, so a new stream starts fresh rather than resuming, and missed events aren't
+ * replayed: re-read the state you show.
  *
  * A failure while reading, other than [close], throws a [PlatformError]. A stream that goes silent
  * for longer than its read timeout fails with [PlatformError.Transport]; treat that as a cue to
@@ -47,7 +49,7 @@ internal constructor(
     /**
      * Waits for the next event.
      *
-     * @return `false` once the stream has ended or been closed.
+     * @return `false` once the stream has yielded `sse:close` or been closed.
      * @throws PlatformError when reading fails, or an event's data doesn't decode.
      */
     override fun hasNext(): Boolean {
@@ -71,19 +73,25 @@ internal constructor(
 
     /** Reads and decodes one frame, marking the stream ended when it ends or fails. */
     private fun readEvent(): T? {
-        val event =
-            try {
-                reader.read()
-            } catch (error: PlatformError) {
-                closed.set(true)
-                throw error
-            } catch (@Suppress("TooGenericExceptionCaught") error: Exception) {
-                // Closing makes a blocked read fail; that's the end of the stream, not an error.
-                if (closed.getAndSet(true)) null else throw PlatformError.fromCause(error)
-            }
-        if (event == null) closed.set(true)
+        val event = readFrame()
+        if (event == null && !closed.getAndSet(true)) {
+            // Only sse:close ends a stream; a body that just stops is a dropped connection.
+            throw PlatformError.Transport("event stream ended before sse:close")
+        }
         return event?.let(::decodeEvent)
     }
+
+    /** The next frame, or `null` at the end of the body or when [close] interrupted the read. */
+    private fun readFrame(): ServerSentEvent? =
+        try {
+            reader.read()
+        } catch (error: PlatformError) {
+            closed.set(true)
+            throw error
+        } catch (@Suppress("TooGenericExceptionCaught") error: Exception) {
+            // Closing makes a blocked read fail; that's the end of the stream, not an error.
+            if (closed.getAndSet(true)) null else throw PlatformError.fromCause(error)
+        }
 
     private fun decodeEvent(event: ServerSentEvent): T {
         val decoded =

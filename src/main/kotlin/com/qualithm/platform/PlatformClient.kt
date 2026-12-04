@@ -30,8 +30,8 @@ import okhttp3.Response
  * [streamSharedDashboardEvents] rather than the generated `EventsApi.streamEvents` and
  * `DashboardsApi.streamSharedDashboardEvents`. A stream ignores [httpClient]'s call timeout, since
  * it stays open as long as the server keeps it, and fails with [PlatformError.Transport] after 45
- * seconds without a byte; the server sends a heartbeat far more often, so treat that failure as a
- * cue to reconnect.
+ * seconds without a byte, whether waiting for the response headers or for the next event; the
+ * server sends a heartbeat far more often, so treat that failure as a cue to reconnect.
  *
  * @param token An API token (`qm_tok_…`). Defaults to `QUALITHM_API_TOKEN`.
  * @param baseUrl The API's base URL. Defaults to `QUALITHM_API_URL`, else [DEFAULT_BASE_URL].

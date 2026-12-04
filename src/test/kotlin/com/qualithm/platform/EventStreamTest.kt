@@ -95,6 +95,17 @@ private class SseServer : Closeable {
         }
     }
 
+    /** Ends the chunked body cleanly and closes the connection. */
+    fun finish() {
+        connected.get(5, TimeUnit.SECONDS).apply {
+            getOutputStream().apply {
+                write("0\r\n\r\n".toByteArray())
+                flush()
+            }
+            close()
+        }
+    }
+
     override fun close() {
         server.close()
         if (connected.isDone) connected.get().close()
@@ -128,6 +139,7 @@ class EventStreamTest {
         )
 
     private val gap = "event: sse:gap\ndata: {\"sentAt\":\"$sentAt\"}\n\n"
+    private val close = "event: sse:close\ndata: {\"sentAt\":\"$sentAt\"}\n\n"
 
     private val online =
         """{"deviceId":"$deviceId","online":true,"scopeId":"scp_1","lastSeenAt":"$sentAt",""" +
@@ -278,27 +290,22 @@ class EventStreamTest {
                     "event: cut\ndata: never dispatched",
                 )
                 .joinToString("")
-        val events = client(StreamStub(body = sse(body))).streamEvents(teamId).asSequence().toList()
+        val stream = client(StreamStub(body = sse(body))).streamEvents(teamId)
 
-        assertEquals(
-            listOf(
-                TeamEvent.Unknown("message", "", null),
-                TeamEvent.Unknown("message", " two spaces", null),
-                TeamEvent.Unknown("message", "x", null),
-            ),
-            events,
-        )
+        assertEquals(TeamEvent.Unknown("message", "", null), stream.next())
+        assertEquals(TeamEvent.Unknown("message", " two spaces", null), stream.next())
+        assertEquals(TeamEvent.Unknown("message", "x", null), stream.next())
+        // The cut frame is dropped, and the body ended without sse:close.
+        assertThrows(PlatformError.Transport::class.java) { stream.hasNext() }
     }
 
     @Test
     fun `iterates with a for loop and ends with no such element`() {
-        val stream =
-            client(StreamStub(body = sse("event: sse:gap\ndata: {\"sentAt\":\"$sentAt\"}\n\n")))
-                .streamEvents(teamId)
+        val stream = client(StreamStub(body = sse(gap + close))).streamEvents(teamId)
         val names = mutableListOf<TeamEvent>()
         for (event in stream) names += event
 
-        assertEquals(1, names.size)
+        assertEquals(2, names.size)
         assertFalse(stream.hasNext())
         assertThrows(NoSuchElementException::class.java) { stream.next() }
     }
@@ -383,8 +390,9 @@ class EventStreamTest {
                     it.methodName.contains("read")
             }
         while (!inSocketRead()) {
+            check(reader.isAlive) { "reader ended before blocking on the socket" }
             check(System.nanoTime() < deadline) { "reader never blocked on the socket" }
-            Thread.onSpinWait()
+            Thread.sleep(1)
         }
     }
 
@@ -461,10 +469,55 @@ class EventStreamTest {
     }
 
     @Test
-    fun `skips a leading byte order mark`() {
-        val events = client(StreamStub(body = sse("\uFEFF$gap"))).streamEvents(teamId).asSequence()
+    fun `fails when the body ends before sse close`() {
+        SseServer().use { server ->
+            val stream =
+                PlatformClient(
+                        token = "qm_tok_test",
+                        baseUrl = server.url,
+                        environment = emptyMap(),
+                    )
+                    .streamEvents(teamId)
+            server.send(gap)
+            server.send(gap)
+            server.finish()
 
-        assertTrue(events.single() is TeamEvent.Gap)
+            assertTrue(stream.next() is TeamEvent.Gap)
+            assertTrue(stream.next() is TeamEvent.Gap)
+            val error = assertThrows(PlatformError.Transport::class.java) { stream.hasNext() }
+            assertEquals("event stream ended before sse:close", error.message)
+            assertFalse(stream.hasNext())
+        }
+    }
+
+    @Test
+    fun `decodes an unknown enum value to the fallback`() {
+        val run =
+            "event: automation.run\ndata: {\"id\":\"run_1\",\"automationId\":\"aut_1\"," +
+                "\"triggerType\":\"geofence\",\"steps\":[],\"lastError\":null," +
+                "\"status\":\"paused\",\"triggeredAt\":\"$sentAt\",\"executedAt\":null}\n\n"
+        val shared =
+            "event: automation.run\ndata: {\"automationId\":\"aut_1\",\"status\":\"paused\"," +
+                "\"triggeredAt\":\"$sentAt\",\"executedAt\":null}\n\n"
+
+        val team = client(StreamStub(body = sse(run + close))).streamEvents(teamId).next()
+        val dashboard =
+            client(StreamStub(body = sse(shared + close))).streamSharedDashboardEvents("s").next()
+
+        val data = (team as TeamEvent.AutomationRun).data
+        assertEquals(AutomationRun.Status.UNKNOWN_DEFAULT_OPEN_API, data.status)
+        assertEquals(AutomationRun.TriggerType.UNKNOWN_DEFAULT_OPEN_API, data.triggerType)
+        assertEquals(
+            SharedAutomationRunChange.Status.UNKNOWN_DEFAULT_OPEN_API,
+            (dashboard as SharedDashboardEvent.AutomationRun).data.status,
+        )
+    }
+
+    @Test
+    fun `skips a leading byte order mark`() {
+        val events = client(StreamStub(body = sse("\uFEFF$gap$close"))).streamEvents(teamId)
+
+        assertTrue(events.next() is TeamEvent.Gap)
     }
 
     @Test
