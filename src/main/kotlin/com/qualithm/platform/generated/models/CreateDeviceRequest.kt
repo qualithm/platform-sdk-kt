@@ -28,17 +28,27 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * The scope to create it in
+ * The device to create
  *
- * @param scopeId A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…`
+ * @param scopeId The scope to create it in
+ * @param name Unique among the scope's live devices; an empty name is refused. Defaults to `Device <id suffix>`
+ * @param tags At most 32, each 1 to 64 characters after trimming. Stored lowercased
  */
 
 
 public data class CreateDeviceRequest (
 
-    /* A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…` */
+    /* The scope to create it in */
     @Json(name = "scopeId")
-    val scopeId: kotlin.String
+    val scopeId: kotlin.String,
+
+    /* Unique among the scope's live devices; an empty name is refused. Defaults to `Device <id suffix>` */
+    @Json(name = "name")
+    val name: kotlin.String? = null,
+
+    /* At most 32, each 1 to 64 characters after trimming. Stored lowercased */
+    @Json(name = "tags")
+    val tags: kotlin.collections.List<kotlin.String>? = null
 
 ) {
 
