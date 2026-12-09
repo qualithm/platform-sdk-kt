@@ -26,6 +26,7 @@ package com.qualithm.platform.generated.models
 import com.qualithm.platform.generated.models.BillingSummaryLimitGrace
 import com.qualithm.platform.generated.models.BillingSummaryLimits
 import com.qualithm.platform.generated.models.BillingSummaryOverage
+import com.qualithm.platform.generated.models.BillingSummaryTrial
 import com.qualithm.platform.generated.models.BillingSummaryUsage
 import com.qualithm.platform.generated.models.UsageConnectedDevices
 import com.qualithm.platform.generated.models.UsagePaymentFailed
@@ -41,6 +42,7 @@ import com.squareup.moshi.JsonClass
  * @param tier
  * @param month The month usage counts over: `YYYY-MM`, UTC
  * @param limitGrace
+ * @param trial
  * @param limits
  * @param usage
  * @param overage
@@ -66,6 +68,9 @@ public data class Usage (
 
     @Json(name = "limitGrace")
     val limitGrace: BillingSummaryLimitGrace?,
+
+    @Json(name = "trial")
+    val trial: BillingSummaryTrial?,
 
     @Json(name = "limits")
     val limits: BillingSummaryLimits,
