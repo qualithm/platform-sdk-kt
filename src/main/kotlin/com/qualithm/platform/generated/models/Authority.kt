@@ -28,15 +28,16 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * A certificate authority device certificates chain to: platform-managed or brought by the team.
+ * A certificate authority device certificates chain to.
  *
  * @param id A device authority ID: `dca_…`; also accepts the legacy `auth_…`
  * @param teamId A team ID: `tem_…`; also accepts the legacy `tm_…`
  * @param name
- * @param kind
+ * @param kind `byo` is withdrawn: no new one can be created, but one stored before then is still listed
  * @param certificatePem
  * @param fingerprint SHA-256 of the CA certificate
- * @param status
+ * @param status `revoked`: the authority no longer issues or authenticates. It stays listed only while `revocationPending` is true.
+ * @param revocationPending Whether a zone has yet to confirm the credentials this revoked authority issued are revoked. The platform retries until every zone does, then the authority leaves the list.
  * @param createdAt UTC time, RFC 3339
  * @param updatedAt UTC time, RFC 3339
  */
@@ -55,6 +56,7 @@ public data class Authority (
     @Json(name = "name")
     val name: kotlin.String,
 
+    /* `byo` is withdrawn: no new one can be created, but one stored before then is still listed */
     @Json(name = "kind")
     val kind: Authority.Kind,
 
@@ -65,8 +67,13 @@ public data class Authority (
     @Json(name = "fingerprint")
     val fingerprint: kotlin.String?,
 
+    /* `revoked`: the authority no longer issues or authenticates. It stays listed only while `revocationPending` is true. */
     @Json(name = "status")
     val status: Authority.Status,
+
+    /* Whether a zone has yet to confirm the credentials this revoked authority issued are revoked. The platform retries until every zone does, then the authority leaves the list. */
+    @Json(name = "revocationPending")
+    val revocationPending: kotlin.Boolean,
 
     /* UTC time, RFC 3339 */
     @Json(name = "createdAt")
@@ -79,6 +86,8 @@ public data class Authority (
 ) {
 
     /**
+     * `byo` is withdrawn: no new one can be created, but one stored before then is still listed
+     *
      * Values: PLATFORM,BYO,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)
@@ -88,6 +97,8 @@ public data class Authority (
         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
     }
     /**
+     * `revoked`: the authority no longer issues or authenticates. It stays listed only while `revocationPending` is true.
+     *
      * Values: ACTIVE,REVOKED,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)
