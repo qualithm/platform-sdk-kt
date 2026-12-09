@@ -29,8 +29,7 @@ import com.squareup.moshi.JsonClass
 
 /**
  * @param name 1 to 64 characters
- * @param kind `platform` generates a managed CA; `byo` registers the team's own
- * @param certificatePem The CA certificate, required for `byo`
+ * @param kind `platform`: Qualithm generates the CA and holds its key
  */
 
 
@@ -40,25 +39,20 @@ public data class CreateAuthorityRequest (
     @Json(name = "name")
     val name: kotlin.String,
 
-    /* `platform` generates a managed CA; `byo` registers the team's own */
+    /* `platform`: Qualithm generates the CA and holds its key */
     @Json(name = "kind")
-    val kind: CreateAuthorityRequest.Kind,
-
-    /* The CA certificate, required for `byo` */
-    @Json(name = "certificatePem")
-    val certificatePem: kotlin.String? = null
+    val kind: CreateAuthorityRequest.Kind
 
 ) {
 
     /**
-     * `platform` generates a managed CA; `byo` registers the team's own
+     * `platform`: Qualithm generates the CA and holds its key
      *
-     * Values: PLATFORM,BYO,UNKNOWN_DEFAULT_OPEN_API
+     * Values: PLATFORM,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)
     public enum class Kind(public val value: kotlin.String) {
         @Json(name = "platform") PLATFORM("platform"),
-        @Json(name = "byo") BYO("byo"),
         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
     }
 
