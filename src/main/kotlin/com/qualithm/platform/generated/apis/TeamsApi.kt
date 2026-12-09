@@ -59,7 +59,7 @@ public open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Ca
     /**
      * DELETE /v1/teams/{teamId}
      * Delete the team with its scopes, devices and memberships
-     * Every device credential of the team is revoked, and its devices&#39; live sessions end.
+     * Every device credential of the team is revoked, and its devices&#39; live sessions end. A paid plan&#39;s subscription ends at once, with no refund for the period already paid; when billing can&#39;t end it, the team is not deleted and the call fails with &#x60;failed_dependency&#x60; (424), so it can be retried.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param ifMatch The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)
      * @return void
@@ -91,7 +91,7 @@ public open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Ca
     /**
      * DELETE /v1/teams/{teamId}
      * Delete the team with its scopes, devices and memberships
-     * Every device credential of the team is revoked, and its devices&#39; live sessions end.
+     * Every device credential of the team is revoked, and its devices&#39; live sessions end. A paid plan&#39;s subscription ends at once, with no refund for the period already paid; when billing can&#39;t end it, the team is not deleted and the call fails with &#x60;failed_dependency&#x60; (424), so it can be retried.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param ifMatch The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)
      * @return ApiResponse<Unit?>
