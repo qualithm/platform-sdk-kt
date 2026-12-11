@@ -24,6 +24,7 @@
 package com.qualithm.platform.generated.models
 
 import com.qualithm.platform.generated.models.AutomationActionStep
+import com.qualithm.platform.generated.models.AutomationActionStepConfig
 import com.qualithm.platform.generated.models.AutomationConditionStep
 
 import com.squareup.moshi.Json
@@ -31,7 +32,7 @@ import com.squareup.moshi.JsonClass
 
 /**
  * @param kind
- * @param config The trigger or step's own settings, shaped by its type
+ * @param config
  * @param type
  */
 
@@ -41,9 +42,8 @@ public data class AutomationPayloadChainInner (
     @Json(name = "kind")
     val kind: AutomationPayloadChainInner.Kind,
 
-    /* The trigger or step's own settings, shaped by its type */
     @Json(name = "config")
-    val config: kotlin.collections.Map<kotlin.String, kotlin.Any?>,
+    val config: AutomationActionStepConfig,
 
     @Json(name = "type")
     val type: AutomationPayloadChainInner.Type
