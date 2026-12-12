@@ -28,7 +28,7 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * Which marketing emails the account receives. A preference never set reads as `true`.
+ * Which marketing emails the account receives. Each is off until the account turns it on; a preference never set reads as `false`.
  *
  * @param blogArticles
  * @param educationResources
