@@ -62,7 +62,7 @@ public open class DevicesApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * POST /v1/teams/{teamId}/devices
      * Create a device in a scope
-     * 
+     * &#x60;409&#x60; with &#x60;device_limit&#x60; when the team already holds its plan&#39;s most live devices (1,000 on Free, 100,000 on a paid plan), or &#x60;name_taken&#x60; when another live device in the scope has the name.
      * @param teamId The team the request acts on
      * @param createDeviceRequest 
      * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
@@ -96,7 +96,7 @@ public open class DevicesApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * POST /v1/teams/{teamId}/devices
      * Create a device in a scope
-     * 
+     * &#x60;409&#x60; with &#x60;device_limit&#x60; when the team already holds its plan&#39;s most live devices (1,000 on Free, 100,000 on a paid plan), or &#x60;name_taken&#x60; when another live device in the scope has the name.
      * @param teamId The team the request acts on
      * @param createDeviceRequest 
      * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
