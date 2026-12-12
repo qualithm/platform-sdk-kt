@@ -55,6 +55,47 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
     }
 
     /**
+     * enum for parameter agg
+     */
+     public enum class AggListTelemetry(public val value: kotlin.String) {
+         @Json(name = "avg") AVG("avg"),
+         @Json(name = "min") MIN("min"),
+         @Json(name = "max") MAX("max"),
+         @Json(name = "sum") SUM("sum"),
+         @Json(name = "count") COUNT("count"),
+         @Json(name = "last") LAST("last"),
+         @Json(name = "delta") DELTA("delta"),
+         @Json(name = "rate") RATE("rate"),
+         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter fill
+     */
+     public enum class FillListTelemetry(public val value: kotlin.String) {
+         @Json(name = "locf") LOCF("locf"),
+         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
      * GET /v1/teams/{teamId}/devices/{deviceId}/telemetry
      * Read a device metric as bucketed points
      * By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. Every page reads the same range, so pass the same query with each cursor.
@@ -65,7 +106,7 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
      * @param to Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.
      * @param bucket Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
      * @param agg Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
-     * @param fill &#x60;locf&#x60; carries the last observation forward across empty buckets (optional)
+     * @param fill &#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)
      * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListTelemetryResponse
@@ -77,7 +118,7 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun listTelemetry(teamId: kotlin.String, deviceId: kotlin.String, metric: kotlin.String, from: java.time.OffsetDateTime, to: java.time.OffsetDateTime, bucket: kotlin.String? = null, agg: kotlin.String? = null, fill: kotlin.String? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListTelemetryResponse {
+    public fun listTelemetry(teamId: kotlin.String, deviceId: kotlin.String, metric: kotlin.String, from: java.time.OffsetDateTime, to: java.time.OffsetDateTime, bucket: kotlin.Int? = null, agg: AggListTelemetry? = null, fill: FillListTelemetry? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListTelemetryResponse {
         val localVarResponse = listTelemetryWithHttpInfo(teamId = teamId, deviceId = deviceId, metric = metric, from = from, to = to, bucket = bucket, agg = agg, fill = fill, limit = limit, cursor = cursor)
 
         return when (localVarResponse.responseType) {
@@ -106,7 +147,7 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
      * @param to Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.
      * @param bucket Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
      * @param agg Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
-     * @param fill &#x60;locf&#x60; carries the last observation forward across empty buckets (optional)
+     * @param fill &#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)
      * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListTelemetryResponse?>
@@ -115,7 +156,7 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    public fun listTelemetryWithHttpInfo(teamId: kotlin.String, deviceId: kotlin.String, metric: kotlin.String, from: java.time.OffsetDateTime, to: java.time.OffsetDateTime, bucket: kotlin.String?, agg: kotlin.String?, fill: kotlin.String?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListTelemetryResponse?> {
+    public fun listTelemetryWithHttpInfo(teamId: kotlin.String, deviceId: kotlin.String, metric: kotlin.String, from: java.time.OffsetDateTime, to: java.time.OffsetDateTime, bucket: kotlin.Int?, agg: AggListTelemetry?, fill: FillListTelemetry?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListTelemetryResponse?> {
         val localVariableConfig = listTelemetryRequestConfig(teamId = teamId, deviceId = deviceId, metric = metric, from = from, to = to, bucket = bucket, agg = agg, fill = fill, limit = limit, cursor = cursor)
 
         return request<Unit, ListTelemetryResponse>(
@@ -133,12 +174,12 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
      * @param to Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.
      * @param bucket Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
      * @param agg Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
-     * @param fill &#x60;locf&#x60; carries the last observation forward across empty buckets (optional)
+     * @param fill &#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)
      * @param limit Items per page, 1 to 100. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
-    public fun listTelemetryRequestConfig(teamId: kotlin.String, deviceId: kotlin.String, metric: kotlin.String, from: java.time.OffsetDateTime, to: java.time.OffsetDateTime, bucket: kotlin.String?, agg: kotlin.String?, fill: kotlin.String?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
+    public fun listTelemetryRequestConfig(teamId: kotlin.String, deviceId: kotlin.String, metric: kotlin.String, from: java.time.OffsetDateTime, to: java.time.OffsetDateTime, bucket: kotlin.Int?, agg: AggListTelemetry?, fill: FillListTelemetry?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -149,10 +190,10 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
                     put("bucket", listOf(bucket.toString()))
                 }
                 if (agg != null) {
-                    put("agg", listOf(agg.toString()))
+                    put("agg", listOf(agg.value))
                 }
                 if (fill != null) {
-                    put("fill", listOf(fill.toString()))
+                    put("fill", listOf(fill.value))
                 }
                 if (limit != null) {
                     put("limit", listOf(limit.toString()))
