@@ -396,13 +396,31 @@ public open class CredentialsApi(basePath: kotlin.String = defaultBasePath, clie
     }
 
     /**
+     * enum for parameter revoke
+     */
+     public enum class RevokeRotateDeviceCredential(public val value: kotlin.String) {
+         @Json(name = "true") TRUE("true"),
+         @Json(name = "false") FALSE("false"),
+         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
      * POST /v1/teams/{teamId}/devices/{deviceId}/credentials/{credentialId}/rotate
      * Rotate a device&#39;s token credential
      * 
      * @param teamId The team the request acts on
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
      * @param credentialId A credential ID: &#x60;crd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cred_…&#x60;
-     * @param revoke &#x60;true&#x60; revokes the old credential now; otherwise it stays active until it expires (optional)
+     * @param revoke &#x60;true&#x60; revokes the old credential now; &#x60;false&#x60;, the default, keeps it active until it expires (optional)
      * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
      * @param rotateDeviceCredentialRequest  (optional)
      * @return RotateDeviceCredentialResponse
@@ -414,7 +432,7 @@ public open class CredentialsApi(basePath: kotlin.String = defaultBasePath, clie
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun rotateDeviceCredential(teamId: kotlin.String, deviceId: kotlin.String, credentialId: kotlin.String, revoke: kotlin.String? = null, idempotencyKey: kotlin.String? = null, rotateDeviceCredentialRequest: RotateDeviceCredentialRequest? = null) : RotateDeviceCredentialResponse {
+    public fun rotateDeviceCredential(teamId: kotlin.String, deviceId: kotlin.String, credentialId: kotlin.String, revoke: RevokeRotateDeviceCredential? = null, idempotencyKey: kotlin.String? = null, rotateDeviceCredentialRequest: RotateDeviceCredentialRequest? = null) : RotateDeviceCredentialResponse {
         val localVarResponse = rotateDeviceCredentialWithHttpInfo(teamId = teamId, deviceId = deviceId, credentialId = credentialId, revoke = revoke, idempotencyKey = idempotencyKey, rotateDeviceCredentialRequest = rotateDeviceCredentialRequest)
 
         return when (localVarResponse.responseType) {
@@ -439,7 +457,7 @@ public open class CredentialsApi(basePath: kotlin.String = defaultBasePath, clie
      * @param teamId The team the request acts on
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
      * @param credentialId A credential ID: &#x60;crd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cred_…&#x60;
-     * @param revoke &#x60;true&#x60; revokes the old credential now; otherwise it stays active until it expires (optional)
+     * @param revoke &#x60;true&#x60; revokes the old credential now; &#x60;false&#x60;, the default, keeps it active until it expires (optional)
      * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
      * @param rotateDeviceCredentialRequest  (optional)
      * @return ApiResponse<RotateDeviceCredentialResponse?>
@@ -448,7 +466,7 @@ public open class CredentialsApi(basePath: kotlin.String = defaultBasePath, clie
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    public fun rotateDeviceCredentialWithHttpInfo(teamId: kotlin.String, deviceId: kotlin.String, credentialId: kotlin.String, revoke: kotlin.String?, idempotencyKey: kotlin.String?, rotateDeviceCredentialRequest: RotateDeviceCredentialRequest?) : ApiResponse<RotateDeviceCredentialResponse?> {
+    public fun rotateDeviceCredentialWithHttpInfo(teamId: kotlin.String, deviceId: kotlin.String, credentialId: kotlin.String, revoke: RevokeRotateDeviceCredential?, idempotencyKey: kotlin.String?, rotateDeviceCredentialRequest: RotateDeviceCredentialRequest?) : ApiResponse<RotateDeviceCredentialResponse?> {
         val localVariableConfig = rotateDeviceCredentialRequestConfig(teamId = teamId, deviceId = deviceId, credentialId = credentialId, revoke = revoke, idempotencyKey = idempotencyKey, rotateDeviceCredentialRequest = rotateDeviceCredentialRequest)
 
         return request<RotateDeviceCredentialRequest, RotateDeviceCredentialResponse>(
@@ -462,17 +480,17 @@ public open class CredentialsApi(basePath: kotlin.String = defaultBasePath, clie
      * @param teamId The team the request acts on
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
      * @param credentialId A credential ID: &#x60;crd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cred_…&#x60;
-     * @param revoke &#x60;true&#x60; revokes the old credential now; otherwise it stays active until it expires (optional)
+     * @param revoke &#x60;true&#x60; revokes the old credential now; &#x60;false&#x60;, the default, keeps it active until it expires (optional)
      * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
      * @param rotateDeviceCredentialRequest  (optional)
      * @return RequestConfig
      */
-    public fun rotateDeviceCredentialRequestConfig(teamId: kotlin.String, deviceId: kotlin.String, credentialId: kotlin.String, revoke: kotlin.String?, idempotencyKey: kotlin.String?, rotateDeviceCredentialRequest: RotateDeviceCredentialRequest?) : RequestConfig<RotateDeviceCredentialRequest> {
+    public fun rotateDeviceCredentialRequestConfig(teamId: kotlin.String, deviceId: kotlin.String, credentialId: kotlin.String, revoke: RevokeRotateDeviceCredential?, idempotencyKey: kotlin.String?, rotateDeviceCredentialRequest: RotateDeviceCredentialRequest?) : RequestConfig<RotateDeviceCredentialRequest> {
         val localVariableBody = rotateDeviceCredentialRequest
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
                 if (revoke != null) {
-                    put("revoke", listOf(revoke.toString()))
+                    put("revoke", listOf(revoke.value))
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
