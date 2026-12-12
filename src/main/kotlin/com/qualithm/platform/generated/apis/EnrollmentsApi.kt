@@ -59,7 +59,7 @@ public open class EnrollmentsApi(basePath: kotlin.String = defaultBasePath, clie
     /**
      * POST /v1/teams/{teamId}/enrollments
      * Create a claim code that lets a device add itself to a scope
-     * 
+     * &#x60;409&#x60; with &#x60;enrollment_limit&#x60; when the team already holds 1000 pending, unexpired claim codes in the scope&#39;s zone.
      * @param teamId The team the request acts on
      * @param createEnrollmentRequest 
      * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
@@ -93,7 +93,7 @@ public open class EnrollmentsApi(basePath: kotlin.String = defaultBasePath, clie
     /**
      * POST /v1/teams/{teamId}/enrollments
      * Create a claim code that lets a device add itself to a scope
-     * 
+     * &#x60;409&#x60; with &#x60;enrollment_limit&#x60; when the team already holds 1000 pending, unexpired claim codes in the scope&#39;s zone.
      * @param teamId The team the request acts on
      * @param createEnrollmentRequest 
      * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
