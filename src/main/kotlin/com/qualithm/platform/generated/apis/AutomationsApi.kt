@@ -950,7 +950,7 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
     /**
      * POST /v1/automations/trigger
      * Trigger a webhook automation
-     * 
+     * Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
      * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
      * @param body  (optional)
      * @return TriggerAutomationResponse
@@ -983,7 +983,7 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
     /**
      * POST /v1/automations/trigger
      * Trigger a webhook automation
-     * 
+     * Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
      * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
      * @param body  (optional)
      * @return ApiResponse<TriggerAutomationResponse?>

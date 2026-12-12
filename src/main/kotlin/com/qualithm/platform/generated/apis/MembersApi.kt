@@ -142,7 +142,7 @@ public open class MembersApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * DELETE /v1/teams/{teamId}/members/{memberId}
      * Remove a member from the team
-     * A viewer can remove only themselves; a manager only viewers and themselves.
+     * A viewer can remove only themselves; a manager only viewers and themselves. An API token or OAuth access token with a role ceiling acts at the lower of that ceiling and the member&#39;s role, and at viewer it cannot remove any member, its own included: leave the team from the app instead.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param memberId A member ID: &#x60;mbr_…&#x60;; also accepts the legacy &#x60;mem_…&#x60;
      * @return void
@@ -174,7 +174,7 @@ public open class MembersApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * DELETE /v1/teams/{teamId}/members/{memberId}
      * Remove a member from the team
-     * A viewer can remove only themselves; a manager only viewers and themselves.
+     * A viewer can remove only themselves; a manager only viewers and themselves. An API token or OAuth access token with a role ceiling acts at the lower of that ceiling and the member&#39;s role, and at viewer it cannot remove any member, its own included: leave the team from the app instead.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param memberId A member ID: &#x60;mbr_…&#x60;; also accepts the legacy &#x60;mem_…&#x60;
      * @return ApiResponse<Unit?>
