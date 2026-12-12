@@ -222,7 +222,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * DELETE /v1/teams/{teamId}/invites/{inviteId}
      * Withdraw a pending invite
-     * Its link stops working at once.
+     * Its link stops working at once. Only an owner can withdraw an owner invite.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param inviteId An invite ID: &#x60;ivt_…&#x60;
      * @return void
@@ -254,7 +254,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * DELETE /v1/teams/{teamId}/invites/{inviteId}
      * Withdraw a pending invite
-     * Its link stops working at once.
+     * Its link stops working at once. Only an owner can withdraw an owner invite.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param inviteId An invite ID: &#x60;ivt_…&#x60;
      * @return ApiResponse<Unit?>
@@ -457,7 +457,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * POST /v1/teams/{teamId}/invites/{inviteId}/resend
      * Mail a pending invite again
-     * Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared.
+     * Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared. Only an owner can resend an owner invite.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param inviteId An invite ID: &#x60;ivt_…&#x60;
      * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
@@ -491,7 +491,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
     /**
      * POST /v1/teams/{teamId}/invites/{inviteId}/resend
      * Mail a pending invite again
-     * Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared.
+     * Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared. Only an owner can resend an owner invite.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param inviteId An invite ID: &#x60;ivt_…&#x60;
      * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
