@@ -98,7 +98,7 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
     /**
      * GET /v1/teams/{teamId}/devices/{deviceId}/telemetry
      * Read a device metric as bucketed points
-     * By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. Every page reads the same range, so pass the same query with each cursor.
+     * By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
      * @param metric The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;
@@ -107,7 +107,7 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
      * @param bucket Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
      * @param agg Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
      * @param fill &#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)
-     * @param limit Items per page, 1 to 100. Default 50. (optional)
+     * @param limit Items per page, 1 to 5000. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ListTelemetryResponse
      * @throws IllegalStateException If the request is not correctly configured
@@ -139,7 +139,7 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
     /**
      * GET /v1/teams/{teamId}/devices/{deviceId}/telemetry
      * Read a device metric as bucketed points
-     * By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. Every page reads the same range, so pass the same query with each cursor.
+     * By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
      * @param metric The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;
@@ -148,7 +148,7 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
      * @param bucket Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
      * @param agg Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
      * @param fill &#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)
-     * @param limit Items per page, 1 to 100. Default 50. (optional)
+     * @param limit Items per page, 1 to 5000. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return ApiResponse<ListTelemetryResponse?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -175,7 +175,7 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
      * @param bucket Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
      * @param agg Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
      * @param fill &#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)
-     * @param limit Items per page, 1 to 100. Default 50. (optional)
+     * @param limit Items per page, 1 to 5000. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
