@@ -30,6 +30,7 @@ import okhttp3.HttpUrl
 import com.qualithm.platform.generated.models.ApiError
 import com.qualithm.platform.generated.models.CreateDeviceCommandRequest
 import com.qualithm.platform.generated.models.CreateDeviceCommandResponse
+import com.qualithm.platform.generated.models.GetDeviceCommandResponse
 import com.qualithm.platform.generated.models.ListDeviceCommandsResponse
 
 import com.squareup.moshi.Json
@@ -133,6 +134,85 @@ public open class CommandsApi(basePath: kotlin.String = defaultBasePath, client:
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/teams/{teamId}/devices/{deviceId}/commands".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"deviceId"+"}", encodeURIComponent(deviceId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/teams/{teamId}/devices/{deviceId}/commands/{commandId}
+     * Get one command sent to a device
+     * &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+     * @param teamId The team the request acts on
+     * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
+     * @param commandId A command ID: &#x60;cmd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cmd_…&#x60;
+     * @return GetDeviceCommandResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun getDeviceCommand(teamId: kotlin.String, deviceId: kotlin.String, commandId: kotlin.String) : GetDeviceCommandResponse {
+        val localVarResponse = getDeviceCommandWithHttpInfo(teamId = teamId, deviceId = deviceId, commandId = commandId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetDeviceCommandResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/teams/{teamId}/devices/{deviceId}/commands/{commandId}
+     * Get one command sent to a device
+     * &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+     * @param teamId The team the request acts on
+     * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
+     * @param commandId A command ID: &#x60;cmd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cmd_…&#x60;
+     * @return ApiResponse<GetDeviceCommandResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun getDeviceCommandWithHttpInfo(teamId: kotlin.String, deviceId: kotlin.String, commandId: kotlin.String) : ApiResponse<GetDeviceCommandResponse?> {
+        val localVariableConfig = getDeviceCommandRequestConfig(teamId = teamId, deviceId = deviceId, commandId = commandId)
+
+        return request<Unit, GetDeviceCommandResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation getDeviceCommand
+     *
+     * @param teamId The team the request acts on
+     * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
+     * @param commandId A command ID: &#x60;cmd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cmd_…&#x60;
+     * @return RequestConfig
+     */
+    public fun getDeviceCommandRequestConfig(teamId: kotlin.String, deviceId: kotlin.String, commandId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/teams/{teamId}/devices/{deviceId}/commands/{commandId}".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"deviceId"+"}", encodeURIComponent(deviceId.toString())).replace("{"+"commandId"+"}", encodeURIComponent(commandId.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
