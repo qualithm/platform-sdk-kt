@@ -33,7 +33,7 @@ import com.squareup.moshi.JsonClass
  * @param id An automation run ID: `run_<zone>_…`; also accepts the legacy `run_…`
  * @param automationId An automation ID: `aut_<zone>_…`; also accepts the legacy `aut_…`
  * @param triggerType
- * @param status
+ * @param status How the run ended. It can still change from `succeeded` to `failed` while a webhook step is `pending`
  * @param steps
  * @param lastError
  * @param triggeredAt UTC time, RFC 3339
@@ -55,6 +55,7 @@ public data class AutomationRun (
     @Json(name = "triggerType")
     val triggerType: AutomationRun.TriggerType,
 
+    /* How the run ended. It can still change from `succeeded` to `failed` while a webhook step is `pending` */
     @Json(name = "status")
     val status: AutomationRun.Status,
 
@@ -91,6 +92,8 @@ public data class AutomationRun (
         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
     }
     /**
+     * How the run ended. It can still change from `succeeded` to `failed` while a webhook step is `pending`
+     *
      * Values: PENDING,SUCCEEDED,FAILED,SKIPPED,LIMITED,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)
