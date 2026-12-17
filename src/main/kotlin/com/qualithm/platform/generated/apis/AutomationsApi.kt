@@ -32,6 +32,8 @@ import com.qualithm.platform.generated.models.CreateAutomationRequest
 import com.qualithm.platform.generated.models.CreateAutomationResponse
 import com.qualithm.platform.generated.models.CreateAutomationRunResponse
 import com.qualithm.platform.generated.models.CreateAutomationTriggerSecretResponse
+import com.qualithm.platform.generated.models.CreateWebhookDeliveryRequest
+import com.qualithm.platform.generated.models.CreateWebhookDeliveryResponse
 import com.qualithm.platform.generated.models.GetAutomationResponse
 import com.qualithm.platform.generated.models.ListAutomationRunsResponse
 import com.qualithm.platform.generated.models.ListAutomationTemplatesResponse
@@ -303,6 +305,93 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/teams/{teamId}/automations/{automationId}/trigger-secret".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"automationId"+"}", encodeURIComponent(automationId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/teams/{teamId}/automations/{automationId}/runs/{runId}/webhook-deliveries
+     * Send a failed webhook step again
+     * Sends the same body with the same &#x60;qualithm-idempotency-key&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param runId An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;
+     * @param createWebhookDeliveryRequest 
+     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @return CreateWebhookDeliveryResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun createWebhookDelivery(teamId: kotlin.String, automationId: kotlin.String, runId: kotlin.String, createWebhookDeliveryRequest: CreateWebhookDeliveryRequest, idempotencyKey: kotlin.String? = null) : CreateWebhookDeliveryResponse {
+        val localVarResponse = createWebhookDeliveryWithHttpInfo(teamId = teamId, automationId = automationId, runId = runId, createWebhookDeliveryRequest = createWebhookDeliveryRequest, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWebhookDeliveryResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/teams/{teamId}/automations/{automationId}/runs/{runId}/webhook-deliveries
+     * Send a failed webhook step again
+     * Sends the same body with the same &#x60;qualithm-idempotency-key&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param runId An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;
+     * @param createWebhookDeliveryRequest 
+     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @return ApiResponse<CreateWebhookDeliveryResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun createWebhookDeliveryWithHttpInfo(teamId: kotlin.String, automationId: kotlin.String, runId: kotlin.String, createWebhookDeliveryRequest: CreateWebhookDeliveryRequest, idempotencyKey: kotlin.String?) : ApiResponse<CreateWebhookDeliveryResponse?> {
+        val localVariableConfig = createWebhookDeliveryRequestConfig(teamId = teamId, automationId = automationId, runId = runId, createWebhookDeliveryRequest = createWebhookDeliveryRequest, idempotencyKey = idempotencyKey)
+
+        return request<CreateWebhookDeliveryRequest, CreateWebhookDeliveryResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation createWebhookDelivery
+     *
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param runId An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;
+     * @param createWebhookDeliveryRequest 
+     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @return RequestConfig
+     */
+    public fun createWebhookDeliveryRequestConfig(teamId: kotlin.String, automationId: kotlin.String, runId: kotlin.String, createWebhookDeliveryRequest: CreateWebhookDeliveryRequest, idempotencyKey: kotlin.String?) : RequestConfig<CreateWebhookDeliveryRequest> {
+        val localVariableBody = createWebhookDeliveryRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/teams/{teamId}/automations/{automationId}/runs/{runId}/webhook-deliveries".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"automationId"+"}", encodeURIComponent(automationId.toString())).replace("{"+"runId"+"}", encodeURIComponent(runId.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
