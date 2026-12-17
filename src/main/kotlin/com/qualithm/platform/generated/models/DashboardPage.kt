@@ -24,6 +24,7 @@
 package com.qualithm.platform.generated.models
 
 import com.qualithm.platform.generated.models.Dashboard
+import com.qualithm.platform.generated.models.ZoneId
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -31,6 +32,7 @@ import com.squareup.moshi.JsonClass
 /**
  * @param items
  * @param nextCursor Pass as `cursor` to read the next page; `null` on the last page
+ * @param unavailableZones Only on a partial page: the zones that could not be read, whose items are missing from it. `nextCursor` is then `null`; ask for the same page again to see them.
  */
 
 
@@ -41,7 +43,11 @@ public data class DashboardPage (
 
     /* Pass as `cursor` to read the next page; `null` on the last page */
     @Json(name = "nextCursor")
-    val nextCursor: kotlin.String?
+    val nextCursor: kotlin.String?,
+
+    /* Only on a partial page: the zones that could not be read, whose items are missing from it. `nextCursor` is then `null`; ask for the same page again to see them. */
+    @Json(name = "unavailableZones")
+    val unavailableZones: kotlin.collections.List<ZoneId>? = null
 
 ) {
 
