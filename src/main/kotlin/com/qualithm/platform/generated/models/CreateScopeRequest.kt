@@ -31,7 +31,7 @@ import com.squareup.moshi.JsonClass
 /**
  * A name, and either a zone or a parent
  *
- * @param name Up to 64 characters
+ * @param name 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single `.`, `'` or `-` inside a word
  * @param zone Required for a top-level scope; a child takes its parent's zone
  * @param parentId The parent scope; absent for a top-level scope
  */
@@ -39,7 +39,7 @@ import com.squareup.moshi.JsonClass
 
 public data class CreateScopeRequest (
 
-    /* Up to 64 characters */
+    /* 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single `.`, `'` or `-` inside a word */
     @Json(name = "name")
     val name: kotlin.String,
 
