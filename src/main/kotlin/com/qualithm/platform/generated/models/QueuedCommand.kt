@@ -53,13 +53,14 @@ public data class QueuedCommand (
     /**
      * `pending` when queued, and on a retry with the same key: the command's own URL has its current status
      *
-     * Values: PENDING,SENT,FAILED,UNKNOWN_DEFAULT_OPEN_API
+     * Values: PENDING,SENT,FAILED,EXPIRED,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)
     public enum class Status(public val value: kotlin.String) {
         @Json(name = "pending") PENDING("pending"),
         @Json(name = "sent") SENT("sent"),
         @Json(name = "failed") FAILED("failed"),
+        @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
     }
 

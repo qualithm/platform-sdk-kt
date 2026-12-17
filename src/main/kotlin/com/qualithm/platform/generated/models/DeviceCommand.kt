@@ -38,6 +38,7 @@ import com.squareup.moshi.JsonClass
  * @param lastError
  * @param enqueuedAt UTC time, RFC 3339
  * @param settledAt UTC time, RFC 3339
+ * @param expiresAt When a command that waited for its offline device expires, or expired. Absent when it never waited
  */
 
 
@@ -69,7 +70,11 @@ public data class DeviceCommand (
 
     /* UTC time, RFC 3339 */
     @Json(name = "settledAt")
-    val settledAt: java.time.OffsetDateTime?
+    val settledAt: java.time.OffsetDateTime?,
+
+    /* When a command that waited for its offline device expires, or expired. Absent when it never waited */
+    @Json(name = "expiresAt")
+    val expiresAt: java.time.OffsetDateTime? = null
 
 ) {
 
@@ -84,13 +89,14 @@ public data class DeviceCommand (
         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
     }
     /**
-     * Values: PENDING,SENT,FAILED,UNKNOWN_DEFAULT_OPEN_API
+     * Values: PENDING,SENT,FAILED,EXPIRED,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)
     public enum class Status(public val value: kotlin.String) {
         @Json(name = "pending") PENDING("pending"),
         @Json(name = "sent") SENT("sent"),
         @Json(name = "failed") FAILED("failed"),
+        @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
     }
 
