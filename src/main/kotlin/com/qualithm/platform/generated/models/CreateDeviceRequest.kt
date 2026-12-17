@@ -31,7 +31,7 @@ import com.squareup.moshi.JsonClass
  * The device to create
  *
  * @param scopeId The scope to create it in
- * @param name Unique among the scope's live devices; an empty name is refused. Defaults to `Device <id suffix>`
+ * @param name 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single `.`, `'` or `-` inside a word. Unique among the scope's live devices. Defaults to `Device <id suffix>`
  * @param tags At most 32, each 1 to 64 characters after trimming. Stored lowercased
  */
 
@@ -42,7 +42,7 @@ public data class CreateDeviceRequest (
     @Json(name = "scopeId")
     val scopeId: kotlin.String,
 
-    /* Unique among the scope's live devices; an empty name is refused. Defaults to `Device <id suffix>` */
+    /* 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single `.`, `'` or `-` inside a word. Unique among the scope's live devices. Defaults to `Device <id suffix>` */
     @Json(name = "name")
     val name: kotlin.String? = null,
 

@@ -29,7 +29,7 @@ import com.squareup.moshi.JsonClass
 
 /**
  * @param scopeId The scope the device joins
- * @param label Up to 64 characters
+ * @param label Up to 64 characters after trimming
  * @param expiresInMinutes How long the code can be claimed. Default 1440 (24 hours), at most 43200 (30 days).
  */
 
@@ -40,7 +40,7 @@ public data class CreateEnrollmentRequest (
     @Json(name = "scopeId")
     val scopeId: kotlin.String,
 
-    /* Up to 64 characters */
+    /* Up to 64 characters after trimming */
     @Json(name = "label")
     val label: kotlin.String? = null,
 
