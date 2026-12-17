@@ -35,6 +35,7 @@ import com.qualithm.platform.generated.models.CreateAutomationTriggerSecretRespo
 import com.qualithm.platform.generated.models.CreateWebhookDeliveryRequest
 import com.qualithm.platform.generated.models.CreateWebhookDeliveryResponse
 import com.qualithm.platform.generated.models.GetAutomationResponse
+import com.qualithm.platform.generated.models.GetAutomationRunResponse
 import com.qualithm.platform.generated.models.ListAutomationRunsResponse
 import com.qualithm.platform.generated.models.ListAutomationTemplatesResponse
 import com.qualithm.platform.generated.models.ListAutomationsResponse
@@ -546,6 +547,85 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/teams/{teamId}/automations/{automationId}".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"automationId"+"}", encodeURIComponent(automationId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/teams/{teamId}/automations/{automationId}/runs/{runId}
+     * Get one run of an automation
+     * &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param runId An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;
+     * @return GetAutomationRunResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun getAutomationRun(teamId: kotlin.String, automationId: kotlin.String, runId: kotlin.String) : GetAutomationRunResponse {
+        val localVarResponse = getAutomationRunWithHttpInfo(teamId = teamId, automationId = automationId, runId = runId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAutomationRunResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/teams/{teamId}/automations/{automationId}/runs/{runId}
+     * Get one run of an automation
+     * &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param runId An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;
+     * @return ApiResponse<GetAutomationRunResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun getAutomationRunWithHttpInfo(teamId: kotlin.String, automationId: kotlin.String, runId: kotlin.String) : ApiResponse<GetAutomationRunResponse?> {
+        val localVariableConfig = getAutomationRunRequestConfig(teamId = teamId, automationId = automationId, runId = runId)
+
+        return request<Unit, GetAutomationRunResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation getAutomationRun
+     *
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param runId An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;
+     * @return RequestConfig
+     */
+    public fun getAutomationRunRequestConfig(teamId: kotlin.String, automationId: kotlin.String, runId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/teams/{teamId}/automations/{automationId}/runs/{runId}".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"automationId"+"}", encodeURIComponent(automationId.toString())).replace("{"+"runId"+"}", encodeURIComponent(runId.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
