@@ -29,7 +29,7 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * The team's latest SLA credit, from the last two closed months
+ * The team's latest SLA credit, from the last three closed months
  *
  * @param month The month the SLA was missed, as YYYY-MM
  * @param amount The credit off the next renewal, with any earlier SLA credit it was combined with
