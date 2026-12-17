@@ -28,15 +28,21 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * @param ts The bucket start, epoch milliseconds
+ * @param bucketStartAt When the bucket starts, RFC 3339 in UTC
+ * @param ts Deprecated: use `bucketStartAt`. The bucket start, epoch milliseconds.
  * @param `value` The bucket's aggregate. Null for a gap with no prior observation, and for the first bucket of a delta or rate series.
  */
 
 
 public data class TelemetryPoint (
 
-    /* The bucket start, epoch milliseconds */
+    /* When the bucket starts, RFC 3339 in UTC */
+    @Json(name = "bucketStartAt")
+    val bucketStartAt: java.time.OffsetDateTime,
+
+    /* Deprecated: use `bucketStartAt`. The bucket start, epoch milliseconds. */
     @Json(name = "ts")
+    @Deprecated(message = "This property is deprecated.")
     val ts: kotlin.Long,
 
     /* The bucket's aggregate. Null for a gap with no prior observation, and for the first bucket of a delta or rate series. */

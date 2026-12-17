@@ -29,7 +29,7 @@ import com.squareup.moshi.JsonClass
 
 /**
  * @param csrPem The device's PEM certificate signing request
- * @param label Up to 64 characters
+ * @param label Up to 64 characters after trimming
  * @param expiresInDays Certificate lifetime in days, at most 30 for a development device. Default 30.
  */
 
@@ -40,7 +40,7 @@ public data class CreateDeviceCertificateRequest (
     @Json(name = "csrPem")
     val csrPem: kotlin.String,
 
-    /* Up to 64 characters */
+    /* Up to 64 characters after trimming */
     @Json(name = "label")
     val label: kotlin.String? = null,
 

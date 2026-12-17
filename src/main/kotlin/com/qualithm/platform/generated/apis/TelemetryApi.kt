@@ -98,13 +98,14 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
     /**
      * GET /v1/teams/{teamId}/devices/{deviceId}/telemetry
      * Read a device metric as bucketed points
-     * By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
+     * By &#x60;bucketStartAt&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;: the last 24 hours when you name neither. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it, &#x60;from&#x60; and &#x60;to&#x60; included.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
      * @param metric The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;
-     * @param from Range start, RFC 3339, inclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.
-     * @param to Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.
-     * @param bucket Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
+     * @param from Range start, RFC 3339, inclusive. Default 24 hours before &#x60;to&#x60;. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)
+     * @param to Range end, RFC 3339, exclusive. Default now. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)
+     * @param bucketSeconds Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
+     * @param bucket Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)
      * @param agg Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
      * @param fill &#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)
      * @param limit Items per page, 1 to 5000. Default 50. (optional)
@@ -118,8 +119,8 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun listTelemetry(teamId: kotlin.String, deviceId: kotlin.String, metric: kotlin.String, from: java.time.OffsetDateTime, to: java.time.OffsetDateTime, bucket: kotlin.Int? = null, agg: AggListTelemetry? = null, fill: FillListTelemetry? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListTelemetryResponse {
-        val localVarResponse = listTelemetryWithHttpInfo(teamId = teamId, deviceId = deviceId, metric = metric, from = from, to = to, bucket = bucket, agg = agg, fill = fill, limit = limit, cursor = cursor)
+    public fun listTelemetry(teamId: kotlin.String, deviceId: kotlin.String, metric: kotlin.String, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, bucketSeconds: kotlin.Int? = null, bucket: kotlin.Int? = null, agg: AggListTelemetry? = null, fill: FillListTelemetry? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListTelemetryResponse {
+        val localVarResponse = listTelemetryWithHttpInfo(teamId = teamId, deviceId = deviceId, metric = metric, from = from, to = to, bucketSeconds = bucketSeconds, bucket = bucket, agg = agg, fill = fill, limit = limit, cursor = cursor)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListTelemetryResponse
@@ -139,13 +140,14 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
     /**
      * GET /v1/teams/{teamId}/devices/{deviceId}/telemetry
      * Read a device metric as bucketed points
-     * By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
+     * By &#x60;bucketStartAt&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;: the last 24 hours when you name neither. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it, &#x60;from&#x60; and &#x60;to&#x60; included.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
      * @param metric The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;
-     * @param from Range start, RFC 3339, inclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.
-     * @param to Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.
-     * @param bucket Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
+     * @param from Range start, RFC 3339, inclusive. Default 24 hours before &#x60;to&#x60;. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)
+     * @param to Range end, RFC 3339, exclusive. Default now. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)
+     * @param bucketSeconds Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
+     * @param bucket Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)
      * @param agg Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
      * @param fill &#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)
      * @param limit Items per page, 1 to 5000. Default 50. (optional)
@@ -156,8 +158,8 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    public fun listTelemetryWithHttpInfo(teamId: kotlin.String, deviceId: kotlin.String, metric: kotlin.String, from: java.time.OffsetDateTime, to: java.time.OffsetDateTime, bucket: kotlin.Int?, agg: AggListTelemetry?, fill: FillListTelemetry?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListTelemetryResponse?> {
-        val localVariableConfig = listTelemetryRequestConfig(teamId = teamId, deviceId = deviceId, metric = metric, from = from, to = to, bucket = bucket, agg = agg, fill = fill, limit = limit, cursor = cursor)
+    public fun listTelemetryWithHttpInfo(teamId: kotlin.String, deviceId: kotlin.String, metric: kotlin.String, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, bucketSeconds: kotlin.Int?, bucket: kotlin.Int?, agg: AggListTelemetry?, fill: FillListTelemetry?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListTelemetryResponse?> {
+        val localVariableConfig = listTelemetryRequestConfig(teamId = teamId, deviceId = deviceId, metric = metric, from = from, to = to, bucketSeconds = bucketSeconds, bucket = bucket, agg = agg, fill = fill, limit = limit, cursor = cursor)
 
         return request<Unit, ListTelemetryResponse>(
             localVariableConfig
@@ -170,22 +172,30 @@ public open class TelemetryApi(basePath: kotlin.String = defaultBasePath, client
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
      * @param metric The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;
-     * @param from Range start, RFC 3339, inclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.
-     * @param to Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.
-     * @param bucket Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
+     * @param from Range start, RFC 3339, inclusive. Default 24 hours before &#x60;to&#x60;. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)
+     * @param to Range end, RFC 3339, exclusive. Default now. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)
+     * @param bucketSeconds Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)
+     * @param bucket Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)
      * @param agg Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)
      * @param fill &#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)
      * @param limit Items per page, 1 to 5000. Default 50. (optional)
      * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
      * @return RequestConfig
      */
-    public fun listTelemetryRequestConfig(teamId: kotlin.String, deviceId: kotlin.String, metric: kotlin.String, from: java.time.OffsetDateTime, to: java.time.OffsetDateTime, bucket: kotlin.Int?, agg: AggListTelemetry?, fill: FillListTelemetry?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
+    public fun listTelemetryRequestConfig(teamId: kotlin.String, deviceId: kotlin.String, metric: kotlin.String, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, bucketSeconds: kotlin.Int?, bucket: kotlin.Int?, agg: AggListTelemetry?, fill: FillListTelemetry?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
                 put("metric", listOf(metric.toString()))
-                put("from", listOf(parseDateToQueryString<java.time.OffsetDateTime>(from)))
-                put("to", listOf(parseDateToQueryString<java.time.OffsetDateTime>(to)))
+                if (from != null) {
+                    put("from", listOf(parseDateToQueryString<java.time.OffsetDateTime>(from)))
+                }
+                if (to != null) {
+                    put("to", listOf(parseDateToQueryString<java.time.OffsetDateTime>(to)))
+                }
+                if (bucketSeconds != null) {
+                    put("bucketSeconds", listOf(bucketSeconds.toString()))
+                }
                 if (bucket != null) {
                     put("bucket", listOf(bucket.toString()))
                 }
