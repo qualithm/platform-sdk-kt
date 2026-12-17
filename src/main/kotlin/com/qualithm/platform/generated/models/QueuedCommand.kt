@@ -30,6 +30,7 @@ import com.squareup.moshi.JsonClass
 /**
  * @param id A command ID: `cmd_<zone>_…`; also accepts the legacy `cmd_…`
  * @param duplicate True when the dedup key was already used: no second command was sent
+ * @param status `pending` when queued, and on a retry with the same key: the command's own URL has its current status
  */
 
 
@@ -41,10 +42,26 @@ public data class QueuedCommand (
 
     /* True when the dedup key was already used: no second command was sent */
     @Json(name = "duplicate")
-    val duplicate: kotlin.Boolean
+    val duplicate: kotlin.Boolean,
+
+    /* `pending` when queued, and on a retry with the same key: the command's own URL has its current status */
+    @Json(name = "status")
+    val status: QueuedCommand.Status
 
 ) {
 
+    /**
+     * `pending` when queued, and on a retry with the same key: the command's own URL has its current status
+     *
+     * Values: PENDING,SENT,FAILED,UNKNOWN_DEFAULT_OPEN_API
+     */
+    @JsonClass(generateAdapter = false)
+    public enum class Status(public val value: kotlin.String) {
+        @Json(name = "pending") PENDING("pending"),
+        @Json(name = "sent") SENT("sent"),
+        @Json(name = "failed") FAILED("failed"),
+        @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+    }
 
 }
 
