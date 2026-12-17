@@ -28,14 +28,14 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * @param label Up to 64 characters
+ * @param label Up to 64 characters after trimming
  * @param expiresAt A time in the future, within 30 days. Default 30 days from now.
  */
 
 
 public data class CreateDeviceCredentialRequest (
 
-    /* Up to 64 characters */
+    /* Up to 64 characters after trimming */
     @Json(name = "label")
     val label: kotlin.String? = null,
 

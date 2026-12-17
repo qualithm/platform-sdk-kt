@@ -34,7 +34,8 @@ import com.squareup.moshi.JsonClass
  * @param from
  * @param to
  * @param amountDue What the change adds to the next bill, before tax; a negative amount is a credit
- * @param nextPaymentAttempt When the next bill is charged, in Unix seconds
+ * @param nextPaymentAttemptAt UTC time, RFC 3339
+ * @param nextPaymentAttempt Deprecated: use `nextPaymentAttemptAt`. When the next bill is charged, in Unix seconds.
  */
 
 
@@ -50,7 +51,11 @@ public data class TierChangePreview (
     @Json(name = "amountDue")
     val amountDue: Money,
 
-    /* When the next bill is charged, in Unix seconds */
+    /* UTC time, RFC 3339 */
+    @Json(name = "nextPaymentAttemptAt")
+    val nextPaymentAttemptAt: java.time.OffsetDateTime?,
+
+    /* Deprecated: use `nextPaymentAttemptAt`. When the next bill is charged, in Unix seconds. */
     @Json(name = "nextPaymentAttempt")
     val nextPaymentAttempt: kotlin.Long?
 
