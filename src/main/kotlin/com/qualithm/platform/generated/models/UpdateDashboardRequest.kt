@@ -29,7 +29,7 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * @param name
+ * @param name 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single `.`, `'` or `-` inside a word
  * @param scopeId A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…`
  * @param payload Replaces every widget; null for none. At most 64 KiB once serialised
  */
@@ -37,6 +37,7 @@ import com.squareup.moshi.JsonClass
 
 public data class UpdateDashboardRequest (
 
+    /* 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single `.`, `'` or `-` inside a word */
     @Json(name = "name")
     val name: kotlin.String? = null,
 

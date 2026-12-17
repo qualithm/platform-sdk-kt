@@ -31,7 +31,7 @@ import com.squareup.moshi.JsonClass
 /**
  * At least one of name, enabled, scopeId, payload or template
  *
- * @param name
+ * @param name 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single `.`, `'` or `-` inside a word
  * @param enabled Whether its trigger fires
  * @param scopeId A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…`
  * @param payload
@@ -42,6 +42,7 @@ import com.squareup.moshi.JsonClass
 
 public data class UpdateAutomationRequest (
 
+    /* 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single `.`, `'` or `-` inside a word */
     @Json(name = "name")
     val name: kotlin.String? = null,
 

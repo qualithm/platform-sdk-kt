@@ -28,14 +28,14 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * @param name 1 to 64 characters
+ * @param name 1 to 64 characters after trimming
  * @param kind `platform`: Qualithm generates the CA and holds its key
  */
 
 
 public data class CreateAuthorityRequest (
 
-    /* 1 to 64 characters */
+    /* 1 to 64 characters after trimming */
     @Json(name = "name")
     val name: kotlin.String,
 
