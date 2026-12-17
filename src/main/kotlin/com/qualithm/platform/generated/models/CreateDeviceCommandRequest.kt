@@ -31,6 +31,7 @@ import com.squareup.moshi.JsonClass
  * @param capability The capability key the device declared
  * @param dedupKey Caller-owned idempotency key: reuse it on retry so the device fires once. Not only spaces
  * @param `value` Omitted for a `trigger` capability
+ * @param expiresInSeconds How long the command may wait for an offline device to reconnect before it expires unsent. Defaults to 300
  */
 
 
@@ -46,7 +47,11 @@ public data class CreateDeviceCommandRequest (
 
     /* Omitted for a `trigger` capability */
     @Json(name = "value")
-    val `value`: kotlin.Any? = null
+    val `value`: kotlin.Any? = null,
+
+    /* How long the command may wait for an offline device to reconnect before it expires unsent. Defaults to 300 */
+    @Json(name = "expiresInSeconds")
+    val expiresInSeconds: kotlin.Int? = null
 
 ) {
 

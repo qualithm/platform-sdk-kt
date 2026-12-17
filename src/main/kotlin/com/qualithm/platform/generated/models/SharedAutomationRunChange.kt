@@ -31,7 +31,7 @@ import com.squareup.moshi.JsonClass
  * A dashboard automation's settled run: its status and times only.
  *
  * @param automationId An automation ID: `aut_<zone>_…`; also accepts the legacy `aut_…`
- * @param status How the run ended. It can still change from `succeeded` to `failed` while a webhook step is `pending`
+ * @param status How the run ended. It can still change from `succeeded` to `failed` while a webhook step is `pending`, and a failed webhook step sent again can move it from `failed` to `succeeded` unless the run itself gave up
  * @param triggeredAt UTC time, RFC 3339
  * @param executedAt UTC time, RFC 3339
  */
@@ -43,7 +43,7 @@ public data class SharedAutomationRunChange (
     @Json(name = "automationId")
     val automationId: kotlin.String,
 
-    /* How the run ended. It can still change from `succeeded` to `failed` while a webhook step is `pending` */
+    /* How the run ended. It can still change from `succeeded` to `failed` while a webhook step is `pending`, and a failed webhook step sent again can move it from `failed` to `succeeded` unless the run itself gave up */
     @Json(name = "status")
     val status: SharedAutomationRunChange.Status,
 
@@ -58,7 +58,7 @@ public data class SharedAutomationRunChange (
 ) {
 
     /**
-     * How the run ended. It can still change from `succeeded` to `failed` while a webhook step is `pending`
+     * How the run ended. It can still change from `succeeded` to `failed` while a webhook step is `pending`, and a failed webhook step sent again can move it from `failed` to `succeeded` unless the run itself gave up
      *
      * Values: PENDING,SUCCEEDED,FAILED,SKIPPED,LIMITED,UNKNOWN_DEFAULT_OPEN_API
      */
