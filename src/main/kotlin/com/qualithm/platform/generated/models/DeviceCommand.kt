@@ -38,7 +38,7 @@ import com.squareup.moshi.JsonClass
  * @param lastError
  * @param enqueuedAt UTC time, RFC 3339
  * @param settledAt UTC time, RFC 3339
- * @param expiresAt When a command that waited for its offline device expires, or expired. Absent when it never waited
+ * @param expiresAt When the command's window closes, or closed: set once it waited for its offline device, and on every `expired` command. Absent otherwise
  */
 
 
@@ -72,7 +72,7 @@ public data class DeviceCommand (
     @Json(name = "settledAt")
     val settledAt: java.time.OffsetDateTime?,
 
-    /* When a command that waited for its offline device expires, or expired. Absent when it never waited */
+    /* When the command's window closes, or closed: set once it waited for its offline device, and on every `expired` command. Absent otherwise */
     @Json(name = "expiresAt")
     val expiresAt: java.time.OffsetDateTime? = null
 
