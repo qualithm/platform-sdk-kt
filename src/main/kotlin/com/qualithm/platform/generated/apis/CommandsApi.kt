@@ -144,7 +144,7 @@ public open class CommandsApi(basePath: kotlin.String = defaultBasePath, client:
     /**
      * GET /v1/teams/{teamId}/devices/{deviceId}/commands/{commandId}
      * Get one command sent to a device
-     * &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+     * &#x60;pending&#x60; until the command is sent or fails, or &#x60;expired&#x60; when its device stayed offline past &#x60;expiresAt&#x60;. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
      * @param teamId The team the request acts on
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
      * @param commandId A command ID: &#x60;cmd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cmd_…&#x60;
@@ -178,7 +178,7 @@ public open class CommandsApi(basePath: kotlin.String = defaultBasePath, client:
     /**
      * GET /v1/teams/{teamId}/devices/{deviceId}/commands/{commandId}
      * Get one command sent to a device
-     * &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+     * &#x60;pending&#x60; until the command is sent or fails, or &#x60;expired&#x60; when its device stayed offline past &#x60;expiresAt&#x60;. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
      * @param teamId The team the request acts on
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
      * @param commandId A command ID: &#x60;cmd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cmd_…&#x60;
