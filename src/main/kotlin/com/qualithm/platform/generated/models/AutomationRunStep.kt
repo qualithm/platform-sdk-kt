@@ -23,6 +23,7 @@
 
 package com.qualithm.platform.generated.models
 
+import com.qualithm.platform.generated.models.AutomationDeliveryAttempt
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -30,10 +31,11 @@ import com.squareup.moshi.JsonClass
 /**
  * @param index
  * @param kind
- * @param outcome
+ * @param outcome What the step came to. A webhook step is `pending` while it is being delivered, which can take up to 24 hours and end after its run has
  * @param type
  * @param error
  * @param durationMs
+ * @param attempts Every try at delivering a webhook step, oldest first, once it settles
  */
 
 
@@ -45,6 +47,7 @@ public data class AutomationRunStep (
     @Json(name = "kind")
     val kind: AutomationRunStep.Kind,
 
+    /* What the step came to. A webhook step is `pending` while it is being delivered, which can take up to 24 hours and end after its run has */
     @Json(name = "outcome")
     val outcome: AutomationRunStep.Outcome,
 
@@ -55,7 +58,11 @@ public data class AutomationRunStep (
     val error: kotlin.String? = null,
 
     @Json(name = "durationMs")
-    val durationMs: java.math.BigDecimal? = null
+    val durationMs: java.math.BigDecimal? = null,
+
+    /* Every try at delivering a webhook step, oldest first, once it settles */
+    @Json(name = "attempts")
+    val attempts: kotlin.collections.List<AutomationDeliveryAttempt>? = null
 
 ) {
 
@@ -69,12 +76,15 @@ public data class AutomationRunStep (
         @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
     }
     /**
-     * Values: PASSED,HALTED,SUCCEEDED,FAILED,SKIPPED,UNKNOWN_DEFAULT_OPEN_API
+     * What the step came to. A webhook step is `pending` while it is being delivered, which can take up to 24 hours and end after its run has
+     *
+     * Values: PASSED,HALTED,PENDING,SUCCEEDED,FAILED,SKIPPED,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)
     public enum class Outcome(public val value: kotlin.String) {
         @Json(name = "passed") PASSED("passed"),
         @Json(name = "halted") HALTED("halted"),
+        @Json(name = "pending") PENDING("pending"),
         @Json(name = "succeeded") SUCCEEDED("succeeded"),
         @Json(name = "failed") FAILED("failed"),
         @Json(name = "skipped") SKIPPED("skipped"),

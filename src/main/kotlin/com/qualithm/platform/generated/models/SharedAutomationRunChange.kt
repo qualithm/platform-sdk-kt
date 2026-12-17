@@ -31,7 +31,7 @@ import com.squareup.moshi.JsonClass
  * A dashboard automation's settled run: its status and times only.
  *
  * @param automationId An automation ID: `aut_<zone>_…`; also accepts the legacy `aut_…`
- * @param status
+ * @param status How the run ended. It can still change from `succeeded` to `failed` while a webhook step is `pending`
  * @param triggeredAt UTC time, RFC 3339
  * @param executedAt UTC time, RFC 3339
  */
@@ -43,6 +43,7 @@ public data class SharedAutomationRunChange (
     @Json(name = "automationId")
     val automationId: kotlin.String,
 
+    /* How the run ended. It can still change from `succeeded` to `failed` while a webhook step is `pending` */
     @Json(name = "status")
     val status: SharedAutomationRunChange.Status,
 
@@ -57,6 +58,8 @@ public data class SharedAutomationRunChange (
 ) {
 
     /**
+     * How the run ended. It can still change from `succeeded` to `failed` while a webhook step is `pending`
+     *
      * Values: PENDING,SUCCEEDED,FAILED,SKIPPED,LIMITED,UNKNOWN_DEFAULT_OPEN_API
      */
     @JsonClass(generateAdapter = false)

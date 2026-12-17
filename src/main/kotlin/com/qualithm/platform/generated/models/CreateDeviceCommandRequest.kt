@@ -29,7 +29,7 @@ import com.squareup.moshi.JsonClass
 
 /**
  * @param capability The capability key the device declared
- * @param dedupKey Caller-owned idempotency key: reuse it on retry so the device fires once
+ * @param dedupKey Caller-owned idempotency key: reuse it on retry so the device fires once. Not only spaces
  * @param `value` Omitted for a `trigger` capability
  */
 
@@ -40,7 +40,7 @@ public data class CreateDeviceCommandRequest (
     @Json(name = "capability")
     val capability: kotlin.String,
 
-    /* Caller-owned idempotency key: reuse it on retry so the device fires once */
+    /* Caller-owned idempotency key: reuse it on retry so the device fires once. Not only spaces */
     @Json(name = "dedupKey")
     val dedupKey: kotlin.String,
 
