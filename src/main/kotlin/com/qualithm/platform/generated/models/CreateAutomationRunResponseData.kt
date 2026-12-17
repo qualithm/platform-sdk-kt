@@ -29,6 +29,7 @@ import com.squareup.moshi.JsonClass
 
 /**
  * @param id The queued run's id
+ * @param status `pending` when queued: the run's own URL has its current status
  */
 
 
@@ -36,10 +37,28 @@ public data class CreateAutomationRunResponseData (
 
     /* The queued run's id */
     @Json(name = "id")
-    val id: kotlin.String
+    val id: kotlin.String,
+
+    /* `pending` when queued: the run's own URL has its current status */
+    @Json(name = "status")
+    val status: CreateAutomationRunResponseData.Status
 
 ) {
 
+    /**
+     * `pending` when queued: the run's own URL has its current status
+     *
+     * Values: PENDING,SUCCEEDED,FAILED,SKIPPED,LIMITED,UNKNOWN_DEFAULT_OPEN_API
+     */
+    @JsonClass(generateAdapter = false)
+    public enum class Status(public val value: kotlin.String) {
+        @Json(name = "pending") PENDING("pending"),
+        @Json(name = "succeeded") SUCCEEDED("succeeded"),
+        @Json(name = "failed") FAILED("failed"),
+        @Json(name = "skipped") SKIPPED("skipped"),
+        @Json(name = "limited") LIMITED("limited"),
+        @Json(name = "unknown_default_open_api") UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
+    }
 
 }
 
