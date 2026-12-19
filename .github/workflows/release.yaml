@@ -36,6 +36,8 @@ jobs:
   publish:
     if: ${{ !endsWith(github.repository, '-example') && startsWith(github.ref, 'refs/tags/') }}
     name: Publish to Maven Central
+    # Hosted: this job holds the signing key and the Central Portal token, so it
+    # never shares a sandbox runner with pull-request jobs.
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment:
