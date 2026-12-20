@@ -69,7 +69,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param ticketId A support ticket ID: &#x60;tkt_…&#x60;
      * @param addSupportTicketMessageRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return AddSupportTicketMessageResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -104,7 +104,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param ticketId A support ticket ID: &#x60;tkt_…&#x60;
      * @param addSupportTicketMessageRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return ApiResponse<AddSupportTicketMessageResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -125,7 +125,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param ticketId A support ticket ID: &#x60;tkt_…&#x60;
      * @param addSupportTicketMessageRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return RequestConfig
      */
     public fun addSupportTicketMessageRequestConfig(teamId: kotlin.String, ticketId: kotlin.String, addSupportTicketMessageRequest: AddSupportTicketMessageRequest, idempotencyKey: kotlin.String?) : RequestConfig<AddSupportTicketMessageRequest> {
@@ -152,7 +152,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
      * Closing a closed ticket changes nothing. A new message reopens it.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param ticketId A support ticket ID: &#x60;tkt_…&#x60;
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return CloseSupportTicketResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -186,7 +186,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
      * Closing a closed ticket changes nothing. A new message reopens it.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param ticketId A support ticket ID: &#x60;tkt_…&#x60;
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return ApiResponse<CloseSupportTicketResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -206,7 +206,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
      *
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param ticketId A support ticket ID: &#x60;tkt_…&#x60;
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return RequestConfig
      */
     public fun closeSupportTicketRequestConfig(teamId: kotlin.String, ticketId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
@@ -534,7 +534,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
      * Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another. A ticket past the month&#39;s allowance is still opened, and answered at best effort; account access, billing, security, data protection and outage tickets never count against it.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param openSupportTicketRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return OpenSupportTicketResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -568,7 +568,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
      * Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another. A ticket past the month&#39;s allowance is still opened, and answered at best effort; account access, billing, security, data protection and outage tickets never count against it.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param openSupportTicketRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return ApiResponse<OpenSupportTicketResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -588,7 +588,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
      *
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param openSupportTicketRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return RequestConfig
      */
     public fun openSupportTicketRequestConfig(teamId: kotlin.String, openSupportTicketRequest: OpenSupportTicketRequest, idempotencyKey: kotlin.String?) : RequestConfig<OpenSupportTicketRequest> {
@@ -615,7 +615,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
      * Counts as the team&#39;s +1 instead of a ticket, and you get an email when the fix is deployed. Subscribing again changes nothing.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param knownProblemId A known problem ID: &#x60;kpb_…&#x60;
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return SubscribeKnownProblemResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -649,7 +649,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
      * Counts as the team&#39;s +1 instead of a ticket, and you get an email when the fix is deployed. Subscribing again changes nothing.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param knownProblemId A known problem ID: &#x60;kpb_…&#x60;
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return ApiResponse<SubscribeKnownProblemResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -669,7 +669,7 @@ public open class SupportApi(basePath: kotlin.String = defaultBasePath, client: 
      *
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param knownProblemId A known problem ID: &#x60;kpb_…&#x60;
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return RequestConfig
      */
     public fun subscribeKnownProblemRequestConfig(teamId: kotlin.String, knownProblemId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
