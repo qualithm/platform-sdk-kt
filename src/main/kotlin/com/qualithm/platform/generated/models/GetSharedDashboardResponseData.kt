@@ -23,7 +23,7 @@
 
 package com.qualithm.platform.generated.models
 
-import com.qualithm.platform.generated.models.DashboardWidget
+import com.qualithm.platform.generated.models.GetSharedDashboardResponseDataWidgetsInner
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -40,7 +40,7 @@ public data class GetSharedDashboardResponseData (
     val name: kotlin.String,
 
     @Json(name = "widgets")
-    val widgets: kotlin.collections.List<DashboardWidget>
+    val widgets: kotlin.collections.List<GetSharedDashboardResponseDataWidgetsInner>
 
 ) {
 
