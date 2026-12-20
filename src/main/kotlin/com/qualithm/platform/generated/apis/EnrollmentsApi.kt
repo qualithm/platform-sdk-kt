@@ -62,7 +62,7 @@ public open class EnrollmentsApi(basePath: kotlin.String = defaultBasePath, clie
      * &#x60;409&#x60; with &#x60;enrollment_limit&#x60; when the team already holds 1000 pending, unexpired claim codes in the scope&#39;s zone.
      * @param teamId The team the request acts on
      * @param createEnrollmentRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return CreateEnrollmentResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -96,7 +96,7 @@ public open class EnrollmentsApi(basePath: kotlin.String = defaultBasePath, clie
      * &#x60;409&#x60; with &#x60;enrollment_limit&#x60; when the team already holds 1000 pending, unexpired claim codes in the scope&#39;s zone.
      * @param teamId The team the request acts on
      * @param createEnrollmentRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return ApiResponse<CreateEnrollmentResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -116,7 +116,7 @@ public open class EnrollmentsApi(basePath: kotlin.String = defaultBasePath, clie
      *
      * @param teamId The team the request acts on
      * @param createEnrollmentRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return RequestConfig
      */
     public fun createEnrollmentRequestConfig(teamId: kotlin.String, createEnrollmentRequest: CreateEnrollmentRequest, idempotencyKey: kotlin.String?) : RequestConfig<CreateEnrollmentRequest> {

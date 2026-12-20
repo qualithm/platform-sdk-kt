@@ -65,7 +65,7 @@ public open class DevicesApi(basePath: kotlin.String = defaultBasePath, client: 
      * &#x60;409&#x60; with &#x60;device_limit&#x60; when the team already holds its plan&#39;s most live devices (1,000 on Free, 100,000 on a paid plan), or &#x60;name_taken&#x60; when another live device in the scope has the name.
      * @param teamId The team the request acts on
      * @param createDeviceRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return CreateDeviceResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -99,7 +99,7 @@ public open class DevicesApi(basePath: kotlin.String = defaultBasePath, client: 
      * &#x60;409&#x60; with &#x60;device_limit&#x60; when the team already holds its plan&#39;s most live devices (1,000 on Free, 100,000 on a paid plan), or &#x60;name_taken&#x60; when another live device in the scope has the name.
      * @param teamId The team the request acts on
      * @param createDeviceRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return ApiResponse<CreateDeviceResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -119,7 +119,7 @@ public open class DevicesApi(basePath: kotlin.String = defaultBasePath, client: 
      *
      * @param teamId The team the request acts on
      * @param createDeviceRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return RequestConfig
      */
     public fun createDeviceRequestConfig(teamId: kotlin.String, createDeviceRequest: CreateDeviceRequest, idempotencyKey: kotlin.String?) : RequestConfig<CreateDeviceRequest> {

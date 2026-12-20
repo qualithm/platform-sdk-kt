@@ -65,7 +65,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      * Accept the invite an invite link names
      * Only the account whose email the invite names can accept it; anyone else gets &#x60;403&#x60; with &#x60;invite_email_mismatch&#x60;.
      * @param acceptInviteRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return AcceptInviteResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -98,7 +98,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      * Accept the invite an invite link names
      * Only the account whose email the invite names can accept it; anyone else gets &#x60;403&#x60; with &#x60;invite_email_mismatch&#x60;.
      * @param acceptInviteRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return ApiResponse<AcceptInviteResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -117,7 +117,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      * To obtain the request config of the operation acceptInvite
      *
      * @param acceptInviteRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return RequestConfig
      */
     public fun acceptInviteRequestConfig(acceptInviteRequest: AcceptInviteRequest, idempotencyKey: kotlin.String?) : RequestConfig<AcceptInviteRequest> {
@@ -144,7 +144,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      * Each address gets an invite whose link expires after 7 days; only the account with that email can accept it. The team, and the inviting account across all its teams, may each send a limited number of invite emails per hour.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param createTeamInviteRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return CreateTeamInviteResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -178,7 +178,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      * Each address gets an invite whose link expires after 7 days; only the account with that email can accept it. The team, and the inviting account across all its teams, may each send a limited number of invite emails per hour.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param createTeamInviteRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return ApiResponse<CreateTeamInviteResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -198,7 +198,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      *
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param createTeamInviteRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return RequestConfig
      */
     public fun createTeamInviteRequestConfig(teamId: kotlin.String, createTeamInviteRequest: CreateTeamInviteRequest, idempotencyKey: kotlin.String?) : RequestConfig<CreateTeamInviteRequest> {
@@ -460,7 +460,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      * Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared. Only an owner can resend an owner invite.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param inviteId An invite ID: &#x60;ivt_…&#x60;
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return ResendTeamInviteResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -494,7 +494,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      * Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared. Only an owner can resend an owner invite.
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param inviteId An invite ID: &#x60;ivt_…&#x60;
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return ApiResponse<ResendTeamInviteResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -514,7 +514,7 @@ public open class InvitesApi(basePath: kotlin.String = defaultBasePath, client: 
      *
      * @param teamId A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;
      * @param inviteId An invite ID: &#x60;ivt_…&#x60;
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return RequestConfig
      */
     public fun resendTeamInviteRequestConfig(teamId: kotlin.String, inviteId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {

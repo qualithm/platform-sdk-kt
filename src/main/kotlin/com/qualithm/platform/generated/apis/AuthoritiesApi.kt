@@ -59,10 +59,10 @@ public open class AuthoritiesApi(basePath: kotlin.String = defaultBasePath, clie
     /**
      * POST /v1/teams/{teamId}/authorities
      * Register a certificate authority
-     * 
+     * &#x60;409&#x60; with &#x60;authority_limit&#x60; when the team already holds 20 active authorities; revoking one frees its slot.
      * @param teamId The team the request acts on
      * @param createAuthorityRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return CreateAuthorityResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -93,10 +93,10 @@ public open class AuthoritiesApi(basePath: kotlin.String = defaultBasePath, clie
     /**
      * POST /v1/teams/{teamId}/authorities
      * Register a certificate authority
-     * 
+     * &#x60;409&#x60; with &#x60;authority_limit&#x60; when the team already holds 20 active authorities; revoking one frees its slot.
      * @param teamId The team the request acts on
      * @param createAuthorityRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return ApiResponse<CreateAuthorityResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -116,7 +116,7 @@ public open class AuthoritiesApi(basePath: kotlin.String = defaultBasePath, clie
      *
      * @param teamId The team the request acts on
      * @param createAuthorityRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return RequestConfig
      */
     public fun createAuthorityRequestConfig(teamId: kotlin.String, createAuthorityRequest: CreateAuthorityRequest, idempotencyKey: kotlin.String?) : RequestConfig<CreateAuthorityRequest> {
