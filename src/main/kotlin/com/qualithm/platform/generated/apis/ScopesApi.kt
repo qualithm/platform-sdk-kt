@@ -65,7 +65,7 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
      * &#x60;409&#x60; with &#x60;scope_too_deep&#x60; when the new scope would sit deeper than 16 levels, or &#x60;scope_limit&#x60; when the team already holds 1000 live scopes; &#x60;zone_mismatch&#x60; when &#x60;zone&#x60; differs from the parent&#39;s.
      * @param teamId The team the request acts on
      * @param createScopeRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return CreateScopeResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -99,7 +99,7 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
      * &#x60;409&#x60; with &#x60;scope_too_deep&#x60; when the new scope would sit deeper than 16 levels, or &#x60;scope_limit&#x60; when the team already holds 1000 live scopes; &#x60;zone_mismatch&#x60; when &#x60;zone&#x60; differs from the parent&#39;s.
      * @param teamId The team the request acts on
      * @param createScopeRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return ApiResponse<CreateScopeResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -119,7 +119,7 @@ public open class ScopesApi(basePath: kotlin.String = defaultBasePath, client: C
      *
      * @param teamId The team the request acts on
      * @param createScopeRequest 
-     * @param idempotencyKey A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
      * @return RequestConfig
      */
     public fun createScopeRequestConfig(teamId: kotlin.String, createScopeRequest: CreateScopeRequest, idempotencyKey: kotlin.String?) : RequestConfig<CreateScopeRequest> {
