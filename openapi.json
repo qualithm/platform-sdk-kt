@@ -10596,7 +10596,8 @@
           "gone",
           "authority_limit",
           "event_streams_limited",
-          "idempotency_reply_withheld"
+          "idempotency_reply_withheld",
+          "billing_shared"
         ],
         "description": "A stable machine code. Branch on it, never on `message`; decode an unknown value to a fallback."
       },
