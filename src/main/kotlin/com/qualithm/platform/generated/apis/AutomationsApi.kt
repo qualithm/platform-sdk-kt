@@ -27,7 +27,26 @@ import java.io.IOException
 import okhttp3.Call
 import okhttp3.HttpUrl
 
-import com.qualithm.platform.generated.models.AutomationWebhookPayload
+import com.qualithm.platform.generated.models.ApiError
+import com.qualithm.platform.generated.models.CreateAutomationRequest
+import com.qualithm.platform.generated.models.CreateAutomationResponse
+import com.qualithm.platform.generated.models.CreateAutomationRunResponse
+import com.qualithm.platform.generated.models.CreateAutomationTriggerSecretResponse
+import com.qualithm.platform.generated.models.CreateWebhookDeliveryRequest
+import com.qualithm.platform.generated.models.CreateWebhookDeliveryResponse
+import com.qualithm.platform.generated.models.GetAutomationResponse
+import com.qualithm.platform.generated.models.GetAutomationRunResponse
+import com.qualithm.platform.generated.models.ListAutomationRunsResponse
+import com.qualithm.platform.generated.models.ListAutomationTemplatesResponse
+import com.qualithm.platform.generated.models.ListAutomationsResponse
+import com.qualithm.platform.generated.models.ListDeviceAutomationTemplatesResponse
+import com.qualithm.platform.generated.models.TestAutomationRequest
+import com.qualithm.platform.generated.models.TestAutomationResponse
+import com.qualithm.platform.generated.models.TestDraftAutomationRequest
+import com.qualithm.platform.generated.models.TestDraftAutomationResponse
+import com.qualithm.platform.generated.models.TriggerAutomationResponse
+import com.qualithm.platform.generated.models.UpdateAutomationRequest
+import com.qualithm.platform.generated.models.UpdateAutomationResponse
 
 import com.squareup.moshi.Json
 
@@ -54,16 +73,340 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
     }
 
     /**
-     * POST /automationWebhook
-     * An automation&#39;s outbound-webhook step
-     * What an automation&#39;s outbound-webhook step POSTs to its URL. Verify &#x60;webhook-signature&#x60; with any Standard Webhooks library, against the raw body, before acting on it.  Delivery is at least once: up to 8 attempts within 24 h, the first at once and each later one after 10 s, 1 min, 5 min, 30 min, 2 h, 6 h, 12 h, each spread by up to a fifth either way. A timeout, a connection failure, 408, 429 and any 5xx are retried; a longer &#x60;Retry-After&#x60; is honoured. Any other answer ends the delivery. A failed step can be sent again with createWebhookDelivery, with the same &#x60;webhook-id&#x60;, so drop an id you have already processed.
-     * @param webhookId The delivery&#39;s id, &#x60;&lt;runId&gt;:&lt;stepIndex&gt;&#x60;: the same on every retry and redelivery. Drop a request whose id you have already processed.
-     * @param webhookTimestamp This attempt&#39;s Unix time in seconds; refuse one far from your clock
-     * @param webhookSignature Space-separated &#x60;v1,&lt;base64&gt;&#x60; signatures: HMAC-SHA256 of &#x60;&lt;webhook-id&gt;.&lt;webhook-timestamp&gt;.&lt;body&gt;&#x60;, as Standard Webhooks defines. A &#x60;whsec_&#x60; secret keys it by its decoded bytes; any other secret by its UTF-8 bytes, so give a Standard Webhooks library &#x60;whsec_&#x60; and the secret&#39;s base64.
-     * @param qualithmSignature Legacy: &#x60;t&#x3D;&lt;webhook-timestamp&gt;,v1&#x3D;&lt;hex&gt;&#x60;, HMAC-SHA256 of &#x60;&lt;t&gt;.&lt;body&gt;&#x60; keyed by the secret&#39;s UTF-8 bytes. Verify &#x60;webhook-signature&#x60; instead.
-     * @param qualithmIdempotencyKey Legacy: the same value as &#x60;webhook-id&#x60;
-     * @param userAgent 
-     * @param automationWebhookPayload 
+     * POST /v1/teams/{teamId}/automations
+     * Create an automation
+     * 
+     * @param teamId The team the request acts on
+     * @param createAutomationRequest 
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
+     * @return CreateAutomationResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun createAutomation(teamId: kotlin.String, createAutomationRequest: CreateAutomationRequest, idempotencyKey: kotlin.String? = null) : CreateAutomationResponse {
+        val localVarResponse = createAutomationWithHttpInfo(teamId = teamId, createAutomationRequest = createAutomationRequest, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAutomationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/teams/{teamId}/automations
+     * Create an automation
+     * 
+     * @param teamId The team the request acts on
+     * @param createAutomationRequest 
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
+     * @return ApiResponse<CreateAutomationResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun createAutomationWithHttpInfo(teamId: kotlin.String, createAutomationRequest: CreateAutomationRequest, idempotencyKey: kotlin.String?) : ApiResponse<CreateAutomationResponse?> {
+        val localVariableConfig = createAutomationRequestConfig(teamId = teamId, createAutomationRequest = createAutomationRequest, idempotencyKey = idempotencyKey)
+
+        return request<CreateAutomationRequest, CreateAutomationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation createAutomation
+     *
+     * @param teamId The team the request acts on
+     * @param createAutomationRequest 
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
+     * @return RequestConfig
+     */
+    public fun createAutomationRequestConfig(teamId: kotlin.String, createAutomationRequest: CreateAutomationRequest, idempotencyKey: kotlin.String?) : RequestConfig<CreateAutomationRequest> {
+        val localVariableBody = createAutomationRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/teams/{teamId}/automations".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/teams/{teamId}/automations/{automationId}/runs
+     * Start a run of an automation&#39;s chain now
+     * 
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
+     * @return CreateAutomationRunResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun createAutomationRun(teamId: kotlin.String, automationId: kotlin.String, idempotencyKey: kotlin.String? = null) : CreateAutomationRunResponse {
+        val localVarResponse = createAutomationRunWithHttpInfo(teamId = teamId, automationId = automationId, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAutomationRunResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/teams/{teamId}/automations/{automationId}/runs
+     * Start a run of an automation&#39;s chain now
+     * 
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
+     * @return ApiResponse<CreateAutomationRunResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun createAutomationRunWithHttpInfo(teamId: kotlin.String, automationId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<CreateAutomationRunResponse?> {
+        val localVariableConfig = createAutomationRunRequestConfig(teamId = teamId, automationId = automationId, idempotencyKey = idempotencyKey)
+
+        return request<Unit, CreateAutomationRunResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation createAutomationRun
+     *
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
+     * @return RequestConfig
+     */
+    public fun createAutomationRunRequestConfig(teamId: kotlin.String, automationId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/teams/{teamId}/automations/{automationId}/runs".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"automationId"+"}", encodeURIComponent(automationId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/teams/{teamId}/automations/{automationId}/trigger-secret
+     * Issue or rotate an automation&#39;s trigger secret
+     * 
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
+     * @return CreateAutomationTriggerSecretResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun createAutomationTriggerSecret(teamId: kotlin.String, automationId: kotlin.String, idempotencyKey: kotlin.String? = null) : CreateAutomationTriggerSecretResponse {
+        val localVarResponse = createAutomationTriggerSecretWithHttpInfo(teamId = teamId, automationId = automationId, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAutomationTriggerSecretResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/teams/{teamId}/automations/{automationId}/trigger-secret
+     * Issue or rotate an automation&#39;s trigger secret
+     * 
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
+     * @return ApiResponse<CreateAutomationTriggerSecretResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun createAutomationTriggerSecretWithHttpInfo(teamId: kotlin.String, automationId: kotlin.String, idempotencyKey: kotlin.String?) : ApiResponse<CreateAutomationTriggerSecretResponse?> {
+        val localVariableConfig = createAutomationTriggerSecretRequestConfig(teamId = teamId, automationId = automationId, idempotencyKey = idempotencyKey)
+
+        return request<Unit, CreateAutomationTriggerSecretResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation createAutomationTriggerSecret
+     *
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
+     * @return RequestConfig
+     */
+    public fun createAutomationTriggerSecretRequestConfig(teamId: kotlin.String, automationId: kotlin.String, idempotencyKey: kotlin.String?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/teams/{teamId}/automations/{automationId}/trigger-secret".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"automationId"+"}", encodeURIComponent(automationId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/teams/{teamId}/automations/{automationId}/runs/{runId}/webhook-deliveries
+     * Send a failed webhook step again
+     * Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param runId An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;
+     * @param createWebhookDeliveryRequest 
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
+     * @return CreateWebhookDeliveryResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun createWebhookDelivery(teamId: kotlin.String, automationId: kotlin.String, runId: kotlin.String, createWebhookDeliveryRequest: CreateWebhookDeliveryRequest, idempotencyKey: kotlin.String? = null) : CreateWebhookDeliveryResponse {
+        val localVarResponse = createWebhookDeliveryWithHttpInfo(teamId = teamId, automationId = automationId, runId = runId, createWebhookDeliveryRequest = createWebhookDeliveryRequest, idempotencyKey = idempotencyKey)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWebhookDeliveryResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/teams/{teamId}/automations/{automationId}/runs/{runId}/webhook-deliveries
+     * Send a failed webhook step again
+     * Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param runId An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;
+     * @param createWebhookDeliveryRequest 
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
+     * @return ApiResponse<CreateWebhookDeliveryResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun createWebhookDeliveryWithHttpInfo(teamId: kotlin.String, automationId: kotlin.String, runId: kotlin.String, createWebhookDeliveryRequest: CreateWebhookDeliveryRequest, idempotencyKey: kotlin.String?) : ApiResponse<CreateWebhookDeliveryResponse?> {
+        val localVariableConfig = createWebhookDeliveryRequestConfig(teamId = teamId, automationId = automationId, runId = runId, createWebhookDeliveryRequest = createWebhookDeliveryRequest, idempotencyKey = idempotencyKey)
+
+        return request<CreateWebhookDeliveryRequest, CreateWebhookDeliveryResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation createWebhookDelivery
+     *
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param runId An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;
+     * @param createWebhookDeliveryRequest 
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
+     * @return RequestConfig
+     */
+    public fun createWebhookDeliveryRequestConfig(teamId: kotlin.String, automationId: kotlin.String, runId: kotlin.String, createWebhookDeliveryRequest: CreateWebhookDeliveryRequest, idempotencyKey: kotlin.String?) : RequestConfig<CreateWebhookDeliveryRequest> {
+        val localVariableBody = createWebhookDeliveryRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/teams/{teamId}/automations/{automationId}/runs/{runId}/webhook-deliveries".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"automationId"+"}", encodeURIComponent(automationId.toString())).replace("{"+"runId"+"}", encodeURIComponent(runId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * DELETE /v1/teams/{teamId}/automations/{automationId}
+     * Delete an automation
+     * 
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param ifMatch The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)
      * @return void
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -72,8 +415,8 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
      * @throws ServerException If the API returns a server error response
      */
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun receiveAutomationWebhook(webhookId: kotlin.String, webhookTimestamp: kotlin.String, webhookSignature: kotlin.String, qualithmSignature: kotlin.String, qualithmIdempotencyKey: kotlin.String, userAgent: kotlin.String, automationWebhookPayload: AutomationWebhookPayload) : Unit {
-        val localVarResponse = receiveAutomationWebhookWithHttpInfo(webhookId = webhookId, webhookTimestamp = webhookTimestamp, webhookSignature = webhookSignature, qualithmSignature = qualithmSignature, qualithmIdempotencyKey = qualithmIdempotencyKey, userAgent = userAgent, automationWebhookPayload = automationWebhookPayload)
+    public fun deleteAutomation(teamId: kotlin.String, automationId: kotlin.String, ifMatch: kotlin.String? = null) : Unit {
+        val localVarResponse = deleteAutomationWithHttpInfo(teamId = teamId, automationId = automationId, ifMatch = ifMatch)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> Unit
@@ -91,60 +434,846 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
     }
 
     /**
-     * POST /automationWebhook
-     * An automation&#39;s outbound-webhook step
-     * What an automation&#39;s outbound-webhook step POSTs to its URL. Verify &#x60;webhook-signature&#x60; with any Standard Webhooks library, against the raw body, before acting on it.  Delivery is at least once: up to 8 attempts within 24 h, the first at once and each later one after 10 s, 1 min, 5 min, 30 min, 2 h, 6 h, 12 h, each spread by up to a fifth either way. A timeout, a connection failure, 408, 429 and any 5xx are retried; a longer &#x60;Retry-After&#x60; is honoured. Any other answer ends the delivery. A failed step can be sent again with createWebhookDelivery, with the same &#x60;webhook-id&#x60;, so drop an id you have already processed.
-     * @param webhookId The delivery&#39;s id, &#x60;&lt;runId&gt;:&lt;stepIndex&gt;&#x60;: the same on every retry and redelivery. Drop a request whose id you have already processed.
-     * @param webhookTimestamp This attempt&#39;s Unix time in seconds; refuse one far from your clock
-     * @param webhookSignature Space-separated &#x60;v1,&lt;base64&gt;&#x60; signatures: HMAC-SHA256 of &#x60;&lt;webhook-id&gt;.&lt;webhook-timestamp&gt;.&lt;body&gt;&#x60;, as Standard Webhooks defines. A &#x60;whsec_&#x60; secret keys it by its decoded bytes; any other secret by its UTF-8 bytes, so give a Standard Webhooks library &#x60;whsec_&#x60; and the secret&#39;s base64.
-     * @param qualithmSignature Legacy: &#x60;t&#x3D;&lt;webhook-timestamp&gt;,v1&#x3D;&lt;hex&gt;&#x60;, HMAC-SHA256 of &#x60;&lt;t&gt;.&lt;body&gt;&#x60; keyed by the secret&#39;s UTF-8 bytes. Verify &#x60;webhook-signature&#x60; instead.
-     * @param qualithmIdempotencyKey Legacy: the same value as &#x60;webhook-id&#x60;
-     * @param userAgent 
-     * @param automationWebhookPayload 
+     * DELETE /v1/teams/{teamId}/automations/{automationId}
+     * Delete an automation
+     * 
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param ifMatch The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)
      * @return ApiResponse<Unit?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Throws(IllegalStateException::class, IOException::class)
-    public fun receiveAutomationWebhookWithHttpInfo(webhookId: kotlin.String, webhookTimestamp: kotlin.String, webhookSignature: kotlin.String, qualithmSignature: kotlin.String, qualithmIdempotencyKey: kotlin.String, userAgent: kotlin.String, automationWebhookPayload: AutomationWebhookPayload) : ApiResponse<Unit?> {
-        val localVariableConfig = receiveAutomationWebhookRequestConfig(webhookId = webhookId, webhookTimestamp = webhookTimestamp, webhookSignature = webhookSignature, qualithmSignature = qualithmSignature, qualithmIdempotencyKey = qualithmIdempotencyKey, userAgent = userAgent, automationWebhookPayload = automationWebhookPayload)
+    public fun deleteAutomationWithHttpInfo(teamId: kotlin.String, automationId: kotlin.String, ifMatch: kotlin.String?) : ApiResponse<Unit?> {
+        val localVariableConfig = deleteAutomationRequestConfig(teamId = teamId, automationId = automationId, ifMatch = ifMatch)
 
-        return request<AutomationWebhookPayload, Unit>(
+        return request<Unit, Unit>(
             localVariableConfig
         )
     }
 
     /**
-     * To obtain the request config of the operation receiveAutomationWebhook
+     * To obtain the request config of the operation deleteAutomation
      *
-     * @param webhookId The delivery&#39;s id, &#x60;&lt;runId&gt;:&lt;stepIndex&gt;&#x60;: the same on every retry and redelivery. Drop a request whose id you have already processed.
-     * @param webhookTimestamp This attempt&#39;s Unix time in seconds; refuse one far from your clock
-     * @param webhookSignature Space-separated &#x60;v1,&lt;base64&gt;&#x60; signatures: HMAC-SHA256 of &#x60;&lt;webhook-id&gt;.&lt;webhook-timestamp&gt;.&lt;body&gt;&#x60;, as Standard Webhooks defines. A &#x60;whsec_&#x60; secret keys it by its decoded bytes; any other secret by its UTF-8 bytes, so give a Standard Webhooks library &#x60;whsec_&#x60; and the secret&#39;s base64.
-     * @param qualithmSignature Legacy: &#x60;t&#x3D;&lt;webhook-timestamp&gt;,v1&#x3D;&lt;hex&gt;&#x60;, HMAC-SHA256 of &#x60;&lt;t&gt;.&lt;body&gt;&#x60; keyed by the secret&#39;s UTF-8 bytes. Verify &#x60;webhook-signature&#x60; instead.
-     * @param qualithmIdempotencyKey Legacy: the same value as &#x60;webhook-id&#x60;
-     * @param userAgent 
-     * @param automationWebhookPayload 
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param ifMatch The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)
      * @return RequestConfig
      */
-    public fun receiveAutomationWebhookRequestConfig(webhookId: kotlin.String, webhookTimestamp: kotlin.String, webhookSignature: kotlin.String, qualithmSignature: kotlin.String, qualithmIdempotencyKey: kotlin.String, userAgent: kotlin.String, automationWebhookPayload: AutomationWebhookPayload) : RequestConfig<AutomationWebhookPayload> {
-        val localVariableBody = automationWebhookPayload
+    public fun deleteAutomationRequestConfig(teamId: kotlin.String, automationId: kotlin.String, ifMatch: kotlin.String?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+        ifMatch?.apply { localVariableHeaders["If-Match"] = this.toString() }
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/teams/{teamId}/automations/{automationId}".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"automationId"+"}", encodeURIComponent(automationId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/teams/{teamId}/automations/{automationId}
+     * Get an automation
+     * 
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @return GetAutomationResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun getAutomation(teamId: kotlin.String, automationId: kotlin.String) : GetAutomationResponse {
+        val localVarResponse = getAutomationWithHttpInfo(teamId = teamId, automationId = automationId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAutomationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/teams/{teamId}/automations/{automationId}
+     * Get an automation
+     * 
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @return ApiResponse<GetAutomationResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun getAutomationWithHttpInfo(teamId: kotlin.String, automationId: kotlin.String) : ApiResponse<GetAutomationResponse?> {
+        val localVariableConfig = getAutomationRequestConfig(teamId = teamId, automationId = automationId)
+
+        return request<Unit, GetAutomationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation getAutomation
+     *
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @return RequestConfig
+     */
+    public fun getAutomationRequestConfig(teamId: kotlin.String, automationId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/teams/{teamId}/automations/{automationId}".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"automationId"+"}", encodeURIComponent(automationId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/teams/{teamId}/automations/{automationId}/runs/{runId}
+     * Get one run of an automation
+     * &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param runId An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;
+     * @return GetAutomationRunResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun getAutomationRun(teamId: kotlin.String, automationId: kotlin.String, runId: kotlin.String) : GetAutomationRunResponse {
+        val localVarResponse = getAutomationRunWithHttpInfo(teamId = teamId, automationId = automationId, runId = runId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAutomationRunResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/teams/{teamId}/automations/{automationId}/runs/{runId}
+     * Get one run of an automation
+     * &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param runId An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;
+     * @return ApiResponse<GetAutomationRunResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun getAutomationRunWithHttpInfo(teamId: kotlin.String, automationId: kotlin.String, runId: kotlin.String) : ApiResponse<GetAutomationRunResponse?> {
+        val localVariableConfig = getAutomationRunRequestConfig(teamId = teamId, automationId = automationId, runId = runId)
+
+        return request<Unit, GetAutomationRunResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation getAutomationRun
+     *
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param runId An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;
+     * @return RequestConfig
+     */
+    public fun getAutomationRunRequestConfig(teamId: kotlin.String, automationId: kotlin.String, runId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/teams/{teamId}/automations/{automationId}/runs/{runId}".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"automationId"+"}", encodeURIComponent(automationId.toString())).replace("{"+"runId"+"}", encodeURIComponent(runId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/teams/{teamId}/automations/{automationId}/runs
+     * List an automation&#39;s runs
+     * Newest first, by &#x60;triggeredAt&#x60; then &#x60;id&#x60;.
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
+     * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
+     * @return ListAutomationRunsResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun listAutomationRuns(teamId: kotlin.String, automationId: kotlin.String, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListAutomationRunsResponse {
+        val localVarResponse = listAutomationRunsWithHttpInfo(teamId = teamId, automationId = automationId, limit = limit, cursor = cursor)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListAutomationRunsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/teams/{teamId}/automations/{automationId}/runs
+     * List an automation&#39;s runs
+     * Newest first, by &#x60;triggeredAt&#x60; then &#x60;id&#x60;.
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
+     * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
+     * @return ApiResponse<ListAutomationRunsResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun listAutomationRunsWithHttpInfo(teamId: kotlin.String, automationId: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListAutomationRunsResponse?> {
+        val localVariableConfig = listAutomationRunsRequestConfig(teamId = teamId, automationId = automationId, limit = limit, cursor = cursor)
+
+        return request<Unit, ListAutomationRunsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation listAutomationRuns
+     *
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
+     * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
+     * @return RequestConfig
+     */
+    public fun listAutomationRunsRequestConfig(teamId: kotlin.String, automationId: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/teams/{teamId}/automations/{automationId}/runs".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"automationId"+"}", encodeURIComponent(automationId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/teams/{teamId}/automation-templates
+     * List every automation template and whether the team&#39;s devices can use it
+     * 
+     * @param teamId The team the request acts on
+     * @return ListAutomationTemplatesResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun listAutomationTemplates(teamId: kotlin.String) : ListAutomationTemplatesResponse {
+        val localVarResponse = listAutomationTemplatesWithHttpInfo(teamId = teamId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListAutomationTemplatesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/teams/{teamId}/automation-templates
+     * List every automation template and whether the team&#39;s devices can use it
+     * 
+     * @param teamId The team the request acts on
+     * @return ApiResponse<ListAutomationTemplatesResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun listAutomationTemplatesWithHttpInfo(teamId: kotlin.String) : ApiResponse<ListAutomationTemplatesResponse?> {
+        val localVariableConfig = listAutomationTemplatesRequestConfig(teamId = teamId)
+
+        return request<Unit, ListAutomationTemplatesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation listAutomationTemplates
+     *
+     * @param teamId The team the request acts on
+     * @return RequestConfig
+     */
+    public fun listAutomationTemplatesRequestConfig(teamId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/teams/{teamId}/automation-templates".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/teams/{teamId}/automations
+     * List the team&#39;s automations
+     * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+     * @param teamId The team the request acts on
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
+     * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
+     * @return ListAutomationsResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun listAutomations(teamId: kotlin.String, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListAutomationsResponse {
+        val localVarResponse = listAutomationsWithHttpInfo(teamId = teamId, limit = limit, cursor = cursor)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListAutomationsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/teams/{teamId}/automations
+     * List the team&#39;s automations
+     * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+     * @param teamId The team the request acts on
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
+     * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
+     * @return ApiResponse<ListAutomationsResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun listAutomationsWithHttpInfo(teamId: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListAutomationsResponse?> {
+        val localVariableConfig = listAutomationsRequestConfig(teamId = teamId, limit = limit, cursor = cursor)
+
+        return request<Unit, ListAutomationsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation listAutomations
+     *
+     * @param teamId The team the request acts on
+     * @param limit Items per page, 1 to 100. Default 50. (optional)
+     * @param cursor A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)
+     * @return RequestConfig
+     */
+    public fun listAutomationsRequestConfig(teamId: kotlin.String, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/teams/{teamId}/automations".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/teams/{teamId}/devices/{deviceId}/automation-templates
+     * List the automation templates a device supports
+     * 
+     * @param teamId The team the request acts on
+     * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
+     * @return ListDeviceAutomationTemplatesResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun listDeviceAutomationTemplates(teamId: kotlin.String, deviceId: kotlin.String) : ListDeviceAutomationTemplatesResponse {
+        val localVarResponse = listDeviceAutomationTemplatesWithHttpInfo(teamId = teamId, deviceId = deviceId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListDeviceAutomationTemplatesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/teams/{teamId}/devices/{deviceId}/automation-templates
+     * List the automation templates a device supports
+     * 
+     * @param teamId The team the request acts on
+     * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
+     * @return ApiResponse<ListDeviceAutomationTemplatesResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun listDeviceAutomationTemplatesWithHttpInfo(teamId: kotlin.String, deviceId: kotlin.String) : ApiResponse<ListDeviceAutomationTemplatesResponse?> {
+        val localVariableConfig = listDeviceAutomationTemplatesRequestConfig(teamId = teamId, deviceId = deviceId)
+
+        return request<Unit, ListDeviceAutomationTemplatesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation listDeviceAutomationTemplates
+     *
+     * @param teamId The team the request acts on
+     * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
+     * @return RequestConfig
+     */
+    public fun listDeviceAutomationTemplatesRequestConfig(teamId: kotlin.String, deviceId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/teams/{teamId}/devices/{deviceId}/automation-templates".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"deviceId"+"}", encodeURIComponent(deviceId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/teams/{teamId}/automations/{automationId}/test
+     * Test an automation against a reading without running it
+     * Evaluates the saved trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param testAutomationRequest 
+     * @return TestAutomationResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun testAutomation(teamId: kotlin.String, automationId: kotlin.String, testAutomationRequest: TestAutomationRequest) : TestAutomationResponse {
+        val localVarResponse = testAutomationWithHttpInfo(teamId = teamId, automationId = automationId, testAutomationRequest = testAutomationRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as TestAutomationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/teams/{teamId}/automations/{automationId}/test
+     * Test an automation against a reading without running it
+     * Evaluates the saved trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param testAutomationRequest 
+     * @return ApiResponse<TestAutomationResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun testAutomationWithHttpInfo(teamId: kotlin.String, automationId: kotlin.String, testAutomationRequest: TestAutomationRequest) : ApiResponse<TestAutomationResponse?> {
+        val localVariableConfig = testAutomationRequestConfig(teamId = teamId, automationId = automationId, testAutomationRequest = testAutomationRequest)
+
+        return request<TestAutomationRequest, TestAutomationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation testAutomation
+     *
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param testAutomationRequest 
+     * @return RequestConfig
+     */
+    public fun testAutomationRequestConfig(teamId: kotlin.String, automationId: kotlin.String, testAutomationRequest: TestAutomationRequest) : RequestConfig<TestAutomationRequest> {
+        val localVariableBody = testAutomationRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"
-        
-        webhookId.apply { localVariableHeaders["webhook-id"] = this.toString() }
-        webhookTimestamp.apply { localVariableHeaders["webhook-timestamp"] = this.toString() }
-        webhookSignature.apply { localVariableHeaders["webhook-signature"] = this.toString() }
-        qualithmSignature.apply { localVariableHeaders["qualithm-signature"] = this.toString() }
-        qualithmIdempotencyKey.apply { localVariableHeaders["qualithm-idempotency-key"] = this.toString() }
-        userAgent.apply { localVariableHeaders["user-agent"] = this.toString() }
+        localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.POST,
-            path = "/automationWebhook",
+            path = "/v1/teams/{teamId}/automations/{automationId}/test".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"automationId"+"}", encodeURIComponent(automationId.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
-            requiresAuthentication = false,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/teams/{teamId}/automations/test
+     * Test an unsaved automation against a reading without running it
+     * Evaluates the trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+     * @param teamId The team the request acts on
+     * @param testDraftAutomationRequest 
+     * @return TestDraftAutomationResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun testDraftAutomation(teamId: kotlin.String, testDraftAutomationRequest: TestDraftAutomationRequest) : TestDraftAutomationResponse {
+        val localVarResponse = testDraftAutomationWithHttpInfo(teamId = teamId, testDraftAutomationRequest = testDraftAutomationRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as TestDraftAutomationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/teams/{teamId}/automations/test
+     * Test an unsaved automation against a reading without running it
+     * Evaluates the trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+     * @param teamId The team the request acts on
+     * @param testDraftAutomationRequest 
+     * @return ApiResponse<TestDraftAutomationResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun testDraftAutomationWithHttpInfo(teamId: kotlin.String, testDraftAutomationRequest: TestDraftAutomationRequest) : ApiResponse<TestDraftAutomationResponse?> {
+        val localVariableConfig = testDraftAutomationRequestConfig(teamId = teamId, testDraftAutomationRequest = testDraftAutomationRequest)
+
+        return request<TestDraftAutomationRequest, TestDraftAutomationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation testDraftAutomation
+     *
+     * @param teamId The team the request acts on
+     * @param testDraftAutomationRequest 
+     * @return RequestConfig
+     */
+    public fun testDraftAutomationRequestConfig(teamId: kotlin.String, testDraftAutomationRequest: TestDraftAutomationRequest) : RequestConfig<TestDraftAutomationRequest> {
+        val localVariableBody = testDraftAutomationRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/teams/{teamId}/automations/test".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/automations/trigger
+     * Trigger a webhook automation
+     * Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
+     * @param body  (optional)
+     * @return TriggerAutomationResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun triggerAutomation(idempotencyKey: kotlin.String? = null, body: kotlin.Any? = null) : TriggerAutomationResponse {
+        val localVarResponse = triggerAutomationWithHttpInfo(idempotencyKey = idempotencyKey, body = body)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as TriggerAutomationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/automations/trigger
+     * Trigger a webhook automation
+     * Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
+     * @param body  (optional)
+     * @return ApiResponse<TriggerAutomationResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun triggerAutomationWithHttpInfo(idempotencyKey: kotlin.String?, body: kotlin.Any?) : ApiResponse<TriggerAutomationResponse?> {
+        val localVariableConfig = triggerAutomationRequestConfig(idempotencyKey = idempotencyKey, body = body)
+
+        return request<kotlin.Any, TriggerAutomationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation triggerAutomation
+     *
+     * @param idempotencyKey A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)
+     * @param body  (optional)
+     * @return RequestConfig
+     */
+    public fun triggerAutomationRequestConfig(idempotencyKey: kotlin.String?, body: kotlin.Any?) : RequestConfig<kotlin.Any> {
+        val localVariableBody = body
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+        idempotencyKey?.apply { localVariableHeaders["Idempotency-Key"] = this.toString() }
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/automations/trigger",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PATCH /v1/teams/{teamId}/automations/{automationId}
+     * Update an automation
+     * 
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param updateAutomationRequest 
+     * @param ifMatch The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)
+     * @return UpdateAutomationResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun updateAutomation(teamId: kotlin.String, automationId: kotlin.String, updateAutomationRequest: UpdateAutomationRequest, ifMatch: kotlin.String? = null) : UpdateAutomationResponse {
+        val localVarResponse = updateAutomationWithHttpInfo(teamId = teamId, automationId = automationId, updateAutomationRequest = updateAutomationRequest, ifMatch = ifMatch)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateAutomationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PATCH /v1/teams/{teamId}/automations/{automationId}
+     * Update an automation
+     * 
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param updateAutomationRequest 
+     * @param ifMatch The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)
+     * @return ApiResponse<UpdateAutomationResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun updateAutomationWithHttpInfo(teamId: kotlin.String, automationId: kotlin.String, updateAutomationRequest: UpdateAutomationRequest, ifMatch: kotlin.String?) : ApiResponse<UpdateAutomationResponse?> {
+        val localVariableConfig = updateAutomationRequestConfig(teamId = teamId, automationId = automationId, updateAutomationRequest = updateAutomationRequest, ifMatch = ifMatch)
+
+        return request<UpdateAutomationRequest, UpdateAutomationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation updateAutomation
+     *
+     * @param teamId The team the request acts on
+     * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
+     * @param updateAutomationRequest 
+     * @param ifMatch The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)
+     * @return RequestConfig
+     */
+    public fun updateAutomationRequestConfig(teamId: kotlin.String, automationId: kotlin.String, updateAutomationRequest: UpdateAutomationRequest, ifMatch: kotlin.String?) : RequestConfig<UpdateAutomationRequest> {
+        val localVariableBody = updateAutomationRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+        ifMatch?.apply { localVariableHeaders["If-Match"] = this.toString() }
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/teams/{teamId}/automations/{automationId}".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"automationId"+"}", encodeURIComponent(automationId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
             body = localVariableBody
         )
     }

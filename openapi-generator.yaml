@@ -1,8 +1,8 @@
 # Generator options for scripts/generate. The generator version is the image
-# pinned in scripts/generate.
+# pinned in scripts/generate, which writes the input spec from openapi.json.
 generatorName: kotlin
 library: jvm-okhttp4
-inputSpec: /local/openapi.json
+inputSpec: /local/.openapi-generator-input.json
 outputDir: /local/.generated
 additionalProperties:
   packageName: com.qualithm.platform.generated
