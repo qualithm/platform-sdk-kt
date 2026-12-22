@@ -66,6 +66,9 @@ sourceSets.test {
 
 tasks.jar { from(generated.output) }
 
+// A test holds the error codes to the synced spec, so a new spec reruns the tests.
+tasks.test { inputs.file("openapi.json").withPathSensitivity(PathSensitivity.RELATIVE) }
+
 // Runnable examples under examples/<name>/Main.kt, compiled against the
 // library's public API and run with ./gradlew runExample -Pexample=<name>.
 val examples =
