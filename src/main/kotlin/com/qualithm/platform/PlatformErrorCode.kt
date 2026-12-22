@@ -184,6 +184,9 @@ public enum class PlatformErrorCode(public val value: String) {
     /** The first response to this idempotency key carried a secret, which isn't kept. */
     IDEMPOTENCY_REPLY_WITHHELD("idempotency_reply_withheld"),
 
+    /** The team's payment details also pay for another team. */
+    BILLING_SHARED("billing_shared"),
+
     /** A code this version doesn't know, or a failure with no response. */
     UNKNOWN("unknown");
 
