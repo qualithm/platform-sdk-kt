@@ -13,73 +13,44 @@ import com.qualithm.platform.generated.models.ZoneId
 import java.util.UUID
 import kotlin.system.exitProcess
 
-private const val MAX_PAGES = 5
-
-private class Scopes(private val platform: PlatformClient, private val teamId: String) {
-    private val created = linkedSetOf<String>()
-
-    fun create(request: CreateScopeRequest, key: String = newKey()): String {
-        val scope = platform.call { api(::ScopesApi).createScope(teamId, request, key) }
-        created.add(scope.`data`.id)
-        return scope.`data`.id
-    }
-
-    /** The IDs on each page of the scopes under [parentId], one scope to a page. */
-    fun pages(parentId: String): List<List<String>> {
-        val pages = mutableListOf<List<String>>()
-        var cursor: String? = null
-        do {
-            val page = platform.call {
-                api(::ScopesApi)
-                    .listScopes(teamId, parentId = parentId, limit = 1, cursor = cursor)
-            }
-            pages.add(page.`data`.items.map { it.id })
-            cursor = page.`data`.nextCursor
-        } while (cursor != null && pages.size < MAX_PAGES)
-        return pages
-    }
-
-    /** Newest first: a scope with scopes under it can't be deleted. */
-    fun deleteCreated() {
-        for (id in created.reversed()) {
-            platform.call { api(::ScopesApi).deleteScope(teamId, id) }
-        }
-    }
-}
-
 private fun newKey(): String = UUID.randomUUID().toString()
 
 private fun smoke(platform: PlatformClient) {
     // An API token belongs to one team, so its team list has exactly that team.
-    val team = platform.call { api(::TeamsApi).listTeams() }.`data`.items.firstOrNull()
-    checkNotNull(team) { "the token has no team" }
-
+    val team = platform.call { api(::TeamsApi).listTeams() }.`data`.items.first()
     val devices = platform.call { api(::DevicesApi).listDevices(team.id, limit = 20) }
     println("listed ${devices.`data`.items.size} devices")
 
-    val scopes = Scopes(platform, team.id)
+    val created = mutableListOf<String>()
+    fun create(request: CreateScopeRequest, key: String): String {
+        val scope = platform.call { api(::ScopesApi).createScope(team.id, request, key) }
+        created.add(scope.`data`.id)
+        return scope.`data`.id
+    }
+
     try {
-        // The same key and body return the first response, so a retry never creates a second scope.
-        val request = CreateScopeRequest("Smoke ${newKey().take(8)}", zone = ZoneId.SG_SIN_A)
+        // The same key and body return the first response, so a retry never creates another scope.
+        val request = CreateScopeRequest("Smoke ${newKey().take(8)}", ZoneId.SG_SIN_A)
         val key = newKey()
-        val parentId = scopes.create(request, key)
-        check(scopes.create(request, key) == parentId) {
-            "a retry with the same key created a second scope"
-        }
+        val parent = create(request, key)
+        check(create(request, key) == parent) { "a retry with the same key made a second scope" }
         println("created one scope from two requests with the same key")
 
-        val children =
-            setOf(
-                scopes.create(CreateScopeRequest("First", parentId = parentId)),
-                scopes.create(CreateScopeRequest("Second", parentId = parentId)),
-            )
-        val pages = scopes.pages(parentId)
-        check(pages.size == 2 && pages.flatten().toSet() == children) {
-            "expected 2 pages with 2 scopes, got ${pages.size} with ${pages.flatten().size}"
-        }
+        val first = create(CreateScopeRequest("First", parentId = parent), newKey())
+        val second = create(CreateScopeRequest("Second", parentId = parent), newKey())
+        val scopes = platform.api(::ScopesApi)
+        val one = platform.call { scopes.listScopes(team.id, null, parent, 1) }.`data`
+        val next = one.nextCursor
+        val two = platform.call { scopes.listScopes(team.id, null, parent, 1, next) }.`data`
+        val listed = (one.items + two.items).map { it.id }.toSet()
+        check(listed == setOf(first, second)) { "expected each scope on its own page" }
+        check(two.nextCursor == null) { "expected the second page to be the last" }
         println("listed 2 scopes over 2 pages")
     } finally {
-        scopes.deleteCreated()
+        // Newest first: a scope with scopes under it can't be deleted.
+        for (id in created.distinct().reversed()) {
+            platform.call { api(::ScopesApi).deleteScope(team.id, id) }
+        }
     }
 }
 
