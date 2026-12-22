@@ -39,3 +39,12 @@ release publishes to Maven Central with its sources and javadoc jars, signed.
 ## When code changes
 
 A behavior change carries tests covering its new lines, and a public API change updates its KDoc.
+
+## Generated files
+
+dx writes `AGENTS.md`, `CLAUDE.md`, `.claude/`, `.github/actions/refresh-pr/`,
+`.github/actions/report-scan-failure/`, `.github/images/`, and the workflows `audit.yaml`,
+`ci.yaml`, `pr-citations.yaml`, `refresh-pr.yaml`, `release.yaml`, `sync-branches.yaml` and
+`tag-on-release.yaml`: change the template in `qualithm/dx` and sync, never the copy here.
+`src/main/kotlin/com/qualithm/platform/generated/` is written by this repo's own generator: change
+its input and run it again.
