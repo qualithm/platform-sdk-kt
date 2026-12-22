@@ -91,6 +91,99 @@ public enum class PlatformErrorCode(public val value: String) {
     /** A request with this idempotency key is still in flight. */
     IDEMPOTENCY_IN_FLIGHT("idempotency_in_flight"),
 
+    /** The invite's link has expired. */
+    INVITE_EXPIRED("invite_expired"),
+
+    /** The invite names another email address. */
+    INVITE_EMAIL_MISMATCH("invite_email_mismatch"),
+
+    /** The email address is from a disposable email provider. */
+    EMAIL_DISPOSABLE("email_disposable"),
+
+    /** The team is sending too many writes; retry later. */
+    TEAM_WRITE_LIMITED("team_write_limited"),
+
+    /** The invoice needs a billing name and address. */
+    INVOICE_BILLING_DETAILS_MISSING("invoice_billing_details_missing"),
+
+    /** The invoice is available once its order is paid. */
+    INVOICE_UNPAID("invoice_unpaid"),
+
+    /** The path doesn't answer this HTTP method. */
+    METHOD_NOT_ALLOWED("method_not_allowed"),
+
+    /** The response can't be sent in a media type the request accepts. */
+    NOT_ACCEPTABLE("not_acceptable"),
+
+    /** The team already holds the most automations a zone allows. */
+    AUTOMATION_LIMIT("automation_limit"),
+
+    /** The team already holds the most dashboards it can. */
+    DASHBOARD_LIMIT("dashboard_limit"),
+
+    /** Only a signed-in person can do this, not a token. */
+    HUMAN_REQUIRED("human_required"),
+
+    /** The token's role doesn't allow this. */
+    TOKEN_ROLE_TOO_LOW("token_role_too_low"),
+
+    /** The scope would sit too many levels deep. */
+    SCOPE_TOO_DEEP("scope_too_deep"),
+
+    /** The team already holds the most scopes it can. */
+    SCOPE_LIMIT("scope_limit"),
+
+    /** The request body is too large. */
+    PAYLOAD_TOO_LARGE("payload_too_large"),
+
+    /** The role isn't on the team's plan. */
+    ROLE_NEEDS_PLAN("role_needs_plan"),
+
+    /** Sharing a dashboard needs a plan that includes it. */
+    SHARE_NEEDS_PLAN("share_needs_plan"),
+
+    /** The share link doesn't exist or was revoked. */
+    SHARE_NOT_FOUND("share_not_found"),
+
+    /** The share link has too many open streams; retry later. */
+    SHARE_STREAMS_LIMITED("share_streams_limited"),
+
+    /** The resource's zone didn't answer in time, and a write may have applied. */
+    ZONE_TIMEOUT("zone_timeout"),
+
+    /** New authorities of this kind can't be created. */
+    AUTHORITY_KIND_WITHDRAWN("authority_kind_withdrawn"),
+
+    /** The account already holds the most API tokens it can. */
+    API_TOKEN_LIMIT("api_token_limit"),
+
+    /** The team already holds the most pending claim codes a zone allows. */
+    ENROLLMENT_LIMIT("enrollment_limit"),
+
+    /** The account already holds the most free teams it can. */
+    TEAM_LIMIT("team_limit"),
+
+    /** The team already holds the most devices its plan allows. */
+    DEVICE_LIMIT("device_limit"),
+
+    /** The API has no such route. */
+    ROUTE_NOT_FOUND("route_not_found"),
+
+    /** The request may have taken effect; check before sending it again. */
+    OUTCOME_UNKNOWN("outcome_unknown"),
+
+    /** The resource is no longer available. */
+    GONE("gone"),
+
+    /** The team already holds the most active authorities it can. */
+    AUTHORITY_LIMIT("authority_limit"),
+
+    /** Too many event streams are open; close one or retry later. */
+    EVENT_STREAMS_LIMITED("event_streams_limited"),
+
+    /** The first response to this idempotency key carried a secret, which isn't kept. */
+    IDEMPOTENCY_REPLY_WITHHELD("idempotency_reply_withheld"),
+
     /** A code this version doesn't know, or a failure with no response. */
     UNKNOWN("unknown");
 

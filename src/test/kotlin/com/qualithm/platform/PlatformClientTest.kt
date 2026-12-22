@@ -2,6 +2,8 @@ package com.qualithm.platform
 
 import com.qualithm.platform.generated.apis.DevicesApi
 import com.qualithm.platform.generated.apis.HealthApi
+import com.squareup.moshi.Moshi
+import java.io.File
 import java.io.IOException
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
@@ -189,6 +191,26 @@ class PlatformClientTest {
         val error = failure(Stub(400, """{"message":"bad","code":42}"""))
 
         assertEquals(PlatformErrorCode.UNKNOWN, error.code)
+    }
+
+    @Test
+    fun `knows every code in the synced spec`() {
+        val spec =
+            Moshi.Builder()
+                .build()
+                .adapter(Any::class.java)
+                .fromJson(File("openapi.json").readText())
+        val schema =
+            listOf("components", "schemas", "ApiErrorCode").fold(spec) { node, key ->
+                (node as Map<*, *>)[key]
+            }
+        val codes = (schema as Map<*, *>)["x-extensible-enum"] as List<*>
+
+        assertTrue(codes.isNotEmpty())
+        assertEquals(
+            emptyList<Any?>(),
+            codes.filter { PlatformErrorCode.fromValue(it as String) == PlatformErrorCode.UNKNOWN },
+        )
     }
 
     @Test
