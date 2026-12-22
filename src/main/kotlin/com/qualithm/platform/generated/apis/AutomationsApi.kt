@@ -316,7 +316,7 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
     /**
      * POST /v1/teams/{teamId}/automations/{automationId}/runs/{runId}/webhook-deliveries
      * Send a failed webhook step again
-     * Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+     * Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days. A team can have 2,000 failed deliveries kept; while it does, another that fails is not kept. The answer for one that is no longer kept, or never was, is &#x60;gone&#x60;.
      * @param teamId The team the request acts on
      * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
      * @param runId An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;
@@ -352,7 +352,7 @@ public open class AutomationsApi(basePath: kotlin.String = defaultBasePath, clie
     /**
      * POST /v1/teams/{teamId}/automations/{automationId}/runs/{runId}/webhook-deliveries
      * Send a failed webhook step again
-     * Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+     * Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days. A team can have 2,000 failed deliveries kept; while it does, another that fails is not kept. The answer for one that is no longer kept, or never was, is &#x60;gone&#x60;.
      * @param teamId The team the request acts on
      * @param automationId An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;
      * @param runId An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;
