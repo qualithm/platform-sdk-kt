@@ -140,8 +140,9 @@ platform.streamEvents(teamId).use { events ->
 
 The stream doesn't reconnect. It ends after `sse:close`: open a new one, unless an `sse:error` came
 first. A stream that drops before `sse:close`, or goes silent for 45 seconds, fails with a
-`PlatformError.Transport`: reconnect then too. A stream ignores your client's call timeout. A shared dashboard's stream
-reads the same way, with its share link's token: `platform.streamSharedDashboardEvents(shareToken)`.
+`PlatformError.Transport`: reconnect then too. A stream ignores your client's call timeout. A shared
+dashboard's stream reads the same way, with its share link's token:
+`platform.streamSharedDashboardEvents(shareToken)`.
 
 ### Error Handling
 
@@ -166,7 +167,8 @@ try {
 ## API Reference
 
 The operations and types are generated from the platform's OpenAPI spec, committed as
-[`openapi.json`](openapi.json). Your editor shows their docs from the sources jar. Build the HTML reference with Dokka, into `build/dokka/html/`:
+[`openapi.json`](openapi.json). Your editor shows their docs from the sources jar. Build the HTML
+reference with Dokka, into `build/dokka/html/`:
 
 ```bash
 ./gradlew dokkaGenerate
@@ -197,8 +199,8 @@ Gradle comes from the wrapper (`./gradlew`).
 
 `src/main/kotlin/com/qualithm/platform/generated/` comes from `openapi.json` and the generator
 pinned in `scripts/generate`. Never edit it by hand: CI regenerates it and fails on any difference.
-Once a week, if its API has changed, the platform opens a pull request here with the new spec and
-the regenerated code. To regenerate by hand:
+Whenever its API changes, the platform opens a pull request here with the new spec and the
+regenerated code. To regenerate by hand:
 
 ```bash
 scripts/generate
@@ -238,17 +240,13 @@ KDoc on every declaration.
 ### Releasing
 
 A new `version` in `gradle.properties` that reaches `main` is tagged, tested and released on GitHub.
-The weekly regeneration raises it when the API has changed.
-
-- Put any other change in the next weekly release: merge it without changing `version`.
-- To ship an API change now, run the platform's `Regenerate clients` workflow by hand with `client`
-  set to `platform-sdk-kt`. To ship a fix to the hand-written layer now, raise `version` in its pull
-  request.
+The platform's pull request raises it when the API has changed. To ship a fix to the hand-written
+layer, raise it in the fix's own pull request.
 
 Releases aren't published to Maven Central for now. `PUBLISH_TO_MAVEN_CENTRAL` in
-[`release.yaml`](.github/workflows/release.yaml) turns that back on. The file is generated, so change
-it in dx. While it is on, Maven Central allows an organization 7 releases and 80 MB in a calendar
-month, across every package it publishes.
+[`release.yaml`](.github/workflows/release.yaml) turns that back on. The file is generated, so
+change it in dx. While it is on, Maven Central allows an organization 7 releases and 80 MB in a
+calendar month, across every package it publishes.
 
 ### Dependencies
 
