@@ -147,7 +147,10 @@ dependencies {
 mavenPublishing {
     configure(
         KotlinJvm(
-            javadocJar = JavadocJar.Dokka("dokkaGeneratePublicationHtml"),
+            // Maven Central requires the jar but allows an empty one. Dokka's site for the
+            // generated client is over 9 MB, and the monthly limit is 80 MB. Editors read the
+            // same docs from the sources jar.
+            javadocJar = JavadocJar.Empty(),
             sourcesJar = SourcesJar.Sources(),
         )
     )
