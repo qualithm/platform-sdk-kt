@@ -53,12 +53,30 @@ jobs:
           echo "$OSV_SCANNER_SHA256  $RUNNER_TEMP/osv-scanner" | sha256sum -c -
           chmod +x "$RUNNER_TEMP/osv-scanner"
       # Scans every gradle.lockfile: each module locks the classpath it ships,
-      # so this is exactly what a release contains.
+      # so this is exactly what a release contains. A failed scan reruns with --format json, and
+      # the issue takes the highest finding's severity; one that couldn't run is high
+      # (qualithm/pm#3962).
       - name: osv-scanner
         id: scan
         continue-on-error: true
         run: |
-          "$RUNNER_TEMP/osv-scanner" scan source --recursive .
+          # Writes the highest finding's severity from osv-scanner's --format json report, by the CVSS
+          # score of each advisory group: an unscored one is high.
+          write_severity() {
+            local level
+            level="$(jq -r '
+              def rank: (tonumber? // null) as $s
+                | if $s == null then 3 elif $s >= 9 then 4 elif $s >= 7 then 3 elif $s >= 4 then 2
+                  else 1 end;
+              [.results[]?.packages[]?.groups[]? | (.max_severity // "" | tostring | rank)] | max // 3
+              | ["high", "low", "medium", "high", "critical"][.]' "$1" 2>/dev/null)" || level=high
+            echo "severity=${level:-high}" >> "$GITHUB_OUTPUT"
+          }
+          "$RUNNER_TEMP/osv-scanner" scan source --recursive . && exit 0
+          "$RUNNER_TEMP/osv-scanner" scan source --recursive --format json . \
+            > "$RUNNER_TEMP/osv.json" 2>/dev/null || true
+          write_severity "$RUNNER_TEMP/osv.json"
+          exit 1
       - name: Create app token for pm issue filing
         if: github.event_name != 'pull_request'
         id: app-token
@@ -76,6 +94,7 @@ jobs:
         with:
           mode: report
           title: "${{ github.event.repository.name }}: osv-scanner found a vulnerability"
+          severity: ${{ steps.scan.outputs.severity }}
           github-token: ${{ steps.app-token.outputs.token }}
       - name: Resolve stale failure issue
         if:
