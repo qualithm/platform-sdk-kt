@@ -143,7 +143,7 @@ try {
 ## API Reference
 
 The operations and types are generated from the platform's OpenAPI spec, committed as
-[`openapi.json`](openapi.json). Build the HTML reference with Dokka, into `build/dokka/html/`:
+[`openapi.json`](openapi.json). Your editor shows their docs from the sources jar. Build the HTML reference with Dokka, into `build/dokka/html/`:
 
 ```bash
 ./gradlew dokkaGenerate
@@ -174,8 +174,8 @@ Gradle comes from the wrapper (`./gradlew`).
 
 `src/main/kotlin/com/qualithm/platform/generated/` comes from `openapi.json` and the generator
 pinned in `scripts/generate`. Never edit it by hand: CI regenerates it and fails on any difference.
-The platform opens a pull request here with the new spec and the regenerated code whenever its API
-changes. To regenerate by hand:
+Once a week, if its API has changed, the platform opens a pull request here with the new spec and
+the regenerated code. To regenerate by hand:
 
 ```bash
 scripts/generate
@@ -211,6 +211,21 @@ KDoc on every declaration.
 ### Checks
 
 `.claude/rules/checks.md` lists the commands CI runs; `.githooks/pre-commit` runs them.
+
+### Releasing
+
+A new `version` in `gradle.properties` that reaches `main` is tagged and published to Maven Central.
+Maven Central allows an organization 7 releases and 80 MB in a calendar month, across every package
+it publishes, and refuses more once a 30-day grace period ends. So:
+
+- The weekly regeneration makes at most 5 releases a month. Keep the other 2 for urgent fixes.
+- Put any other change in the next weekly release: merge it without changing `version`.
+- To ship an API change now, run the platform's `Regenerate clients` workflow by hand with `client`
+  set to `platform-sdk-kt`. To ship a fix to the hand-written layer now, raise `version` in its pull
+  request.
+- Before an urgent release, count this month's
+  [releases](https://github.com/qualithm/platform-sdk-kt/releases). At 7, wait for the next month or
+  ask Maven Central's support for a higher limit first.
 
 ### Dependencies
 
