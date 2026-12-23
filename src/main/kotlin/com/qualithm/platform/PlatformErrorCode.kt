@@ -103,6 +103,9 @@ public enum class PlatformErrorCode(public val value: String) {
     /** The team is sending too many writes; retry later. */
     TEAM_WRITE_LIMITED("team_write_limited"),
 
+    /** The team is sending too many reads; retry later. */
+    TEAM_READ_LIMITED("team_read_limited"),
+
     /** The invoice needs a billing name and address. */
     INVOICE_BILLING_DETAILS_MISSING("invoice_billing_details_missing"),
 
