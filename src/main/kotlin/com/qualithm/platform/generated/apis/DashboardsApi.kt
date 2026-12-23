@@ -37,10 +37,13 @@ import com.qualithm.platform.generated.models.GetSharedDashboardAutomationsRespo
 import com.qualithm.platform.generated.models.GetSharedDashboardResponse
 import com.qualithm.platform.generated.models.GetSharedDashboardTelemetryResponse
 import com.qualithm.platform.generated.models.GetSharedDashboardValuesResponse
+import com.qualithm.platform.generated.models.GetSharedEmbedResponse
 import com.qualithm.platform.generated.models.ListDashboardsResponse
 import com.qualithm.platform.generated.models.StreamSharedDashboardEvents200Response
 import com.qualithm.platform.generated.models.UpdateDashboardRequest
 import com.qualithm.platform.generated.models.UpdateDashboardResponse
+import com.qualithm.platform.generated.models.UpdateDashboardShareRequest
+import com.qualithm.platform.generated.models.UpdateDashboardShareResponse
 
 import com.squareup.moshi.Json
 
@@ -846,6 +849,79 @@ public open class DashboardsApi(basePath: kotlin.String = defaultBasePath, clien
     }
 
     /**
+     * GET /v1/shared/embeds/{shareId}
+     * Read which sites may embed a shared dashboard
+     * Answers &#x60;share_not_found&#x60; alike for an unknown or revoked link, one no site may embed and a team whose plan doesn&#39;t include embedding.
+     * @param shareId A dashboard share link ID: &#x60;shr_&lt;zone&gt;_…&#x60;
+     * @return GetSharedEmbedResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun getSharedEmbed(shareId: kotlin.String) : GetSharedEmbedResponse {
+        val localVarResponse = getSharedEmbedWithHttpInfo(shareId = shareId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetSharedEmbedResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/shared/embeds/{shareId}
+     * Read which sites may embed a shared dashboard
+     * Answers &#x60;share_not_found&#x60; alike for an unknown or revoked link, one no site may embed and a team whose plan doesn&#39;t include embedding.
+     * @param shareId A dashboard share link ID: &#x60;shr_&lt;zone&gt;_…&#x60;
+     * @return ApiResponse<GetSharedEmbedResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun getSharedEmbedWithHttpInfo(shareId: kotlin.String) : ApiResponse<GetSharedEmbedResponse?> {
+        val localVariableConfig = getSharedEmbedRequestConfig(shareId = shareId)
+
+        return request<Unit, GetSharedEmbedResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation getSharedEmbed
+     *
+     * @param shareId A dashboard share link ID: &#x60;shr_&lt;zone&gt;_…&#x60;
+     * @return RequestConfig
+     */
+    public fun getSharedEmbedRequestConfig(shareId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/shared/embeds/{shareId}".replace("{"+"shareId"+"}", encodeURIComponent(shareId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = false,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * GET /v1/teams/{teamId}/dashboards
      * List the team&#39;s dashboards
      * Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
@@ -1079,6 +1155,86 @@ public open class DashboardsApi(basePath: kotlin.String = defaultBasePath, clien
         return RequestConfig(
             method = RequestMethod.PATCH,
             path = "/v1/teams/{teamId}/dashboards/{dashboardId}".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"dashboardId"+"}", encodeURIComponent(dashboardId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PATCH /v1/teams/{teamId}/dashboards/{dashboardId}/share
+     * Set the sites that may embed a shared dashboard
+     * Replaces the list on the live share link. An empty list stops every site from embedding it; the link itself keeps working.
+     * @param teamId The team the request acts on
+     * @param dashboardId A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;
+     * @param updateDashboardShareRequest 
+     * @return UpdateDashboardShareResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun updateDashboardShare(teamId: kotlin.String, dashboardId: kotlin.String, updateDashboardShareRequest: UpdateDashboardShareRequest) : UpdateDashboardShareResponse {
+        val localVarResponse = updateDashboardShareWithHttpInfo(teamId = teamId, dashboardId = dashboardId, updateDashboardShareRequest = updateDashboardShareRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateDashboardShareResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PATCH /v1/teams/{teamId}/dashboards/{dashboardId}/share
+     * Set the sites that may embed a shared dashboard
+     * Replaces the list on the live share link. An empty list stops every site from embedding it; the link itself keeps working.
+     * @param teamId The team the request acts on
+     * @param dashboardId A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;
+     * @param updateDashboardShareRequest 
+     * @return ApiResponse<UpdateDashboardShareResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun updateDashboardShareWithHttpInfo(teamId: kotlin.String, dashboardId: kotlin.String, updateDashboardShareRequest: UpdateDashboardShareRequest) : ApiResponse<UpdateDashboardShareResponse?> {
+        val localVariableConfig = updateDashboardShareRequestConfig(teamId = teamId, dashboardId = dashboardId, updateDashboardShareRequest = updateDashboardShareRequest)
+
+        return request<UpdateDashboardShareRequest, UpdateDashboardShareResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation updateDashboardShare
+     *
+     * @param teamId The team the request acts on
+     * @param dashboardId A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;
+     * @param updateDashboardShareRequest 
+     * @return RequestConfig
+     */
+    public fun updateDashboardShareRequestConfig(teamId: kotlin.String, dashboardId: kotlin.String, updateDashboardShareRequest: UpdateDashboardShareRequest) : RequestConfig<UpdateDashboardShareRequest> {
+        val localVariableBody = updateDashboardShareRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/teams/{teamId}/dashboards/{dashboardId}/share".replace("{"+"teamId"+"}", encodeURIComponent(teamId.toString())).replace("{"+"dashboardId"+"}", encodeURIComponent(dashboardId.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

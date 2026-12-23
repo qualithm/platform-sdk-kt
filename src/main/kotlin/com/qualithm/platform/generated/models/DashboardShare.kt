@@ -32,6 +32,7 @@ import com.squareup.moshi.JsonClass
  * @param dashboardId A dashboard ID: `dsh_<zone>_…`; also accepts the legacy `dash_…`
  * @param createdBy An account ID: `acc_…`
  * @param createdAt UTC time, RFC 3339
+ * @param embedOrigins The sites allowed to embed the dashboard; empty for none
  */
 
 
@@ -51,7 +52,11 @@ public data class DashboardShare (
 
     /* UTC time, RFC 3339 */
     @Json(name = "createdAt")
-    val createdAt: java.time.OffsetDateTime
+    val createdAt: java.time.OffsetDateTime,
+
+    /* The sites allowed to embed the dashboard; empty for none */
+    @Json(name = "embedOrigins")
+    val embedOrigins: kotlin.collections.List<kotlin.String>
 
 ) {
 
