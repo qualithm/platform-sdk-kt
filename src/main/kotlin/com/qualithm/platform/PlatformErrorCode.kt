@@ -145,6 +145,9 @@ public enum class PlatformErrorCode(public val value: String) {
     /** Sharing a dashboard needs a plan that includes it. */
     SHARE_NEEDS_PLAN("share_needs_plan"),
 
+    /** Embedding a dashboard in another site needs a plan that includes it. */
+    EMBED_NEEDS_PLAN("embed_needs_plan"),
+
     /** The share link doesn't exist or was revoked. */
     SHARE_NOT_FOUND("share_not_found"),
 
