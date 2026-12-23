@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/qualithm/platform-sdk-kt/actions/workflows/ci.yaml/badge.svg)](https://github.com/qualithm/platform-sdk-kt/actions/workflows/ci.yaml)
 [![codecov](https://codecov.io/gh/qualithm/platform-sdk-kt/graph/badge.svg)](https://codecov.io/gh/qualithm/platform-sdk-kt)
-[![Maven Central](https://img.shields.io/maven-central/v/com.qualithm/platform)](https://central.sonatype.com/artifact/com.qualithm/platform)
+[![Release](https://img.shields.io/github/v/release/qualithm/platform-sdk-kt)](https://github.com/qualithm/platform-sdk-kt/releases)
 
 Kotlin client for the Qualithm Platform API, generated from its OpenAPI spec. Every operation and
 type comes from the spec the API serves, so the client changes when the API does.
@@ -17,13 +17,36 @@ type comes from the spec the API serves, so the client changes when the API does
 
 ## Installation
 
-Add the library from Maven Central:
+Build the library into your local Maven repository. You need Git and JDK 21:
+
+```bash
+git clone --branch 4.20.0 --depth 1 https://github.com/qualithm/platform-sdk-kt.git
+cd platform-sdk-kt
+./gradlew publishToMavenLocal
+```
+
+Let your project read it from there, in `settings.gradle.kts`:
+
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        mavenLocal { content { includeGroup("com.qualithm") } }
+        mavenCentral()
+    }
+}
+```
+
+Then add it in `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("com.qualithm:platform:4.10.0")
+    implementation("com.qualithm:platform:4.20.0")
 }
 ```
+
+For another version, use its tag from the
+[releases](https://github.com/qualithm/platform-sdk-kt/releases) in both places. New versions aren't
+published to Maven Central for now, but the ones already there still work.
 
 ## Quick Start
 
@@ -214,18 +237,18 @@ KDoc on every declaration.
 
 ### Releasing
 
-A new `version` in `gradle.properties` that reaches `main` is tagged and published to Maven Central.
-Maven Central allows an organization 7 releases and 80 MB in a calendar month, across every package
-it publishes, and refuses more once a 30-day grace period ends. So:
+A new `version` in `gradle.properties` that reaches `main` is tagged, tested and released on GitHub.
+The weekly regeneration raises it when the API has changed.
 
-- The weekly regeneration makes at most 5 releases a month. Keep the other 2 for urgent fixes.
 - Put any other change in the next weekly release: merge it without changing `version`.
 - To ship an API change now, run the platform's `Regenerate clients` workflow by hand with `client`
   set to `platform-sdk-kt`. To ship a fix to the hand-written layer now, raise `version` in its pull
   request.
-- Before an urgent release, count this month's
-  [releases](https://github.com/qualithm/platform-sdk-kt/releases). At 7, wait for the next month or
-  ask Maven Central's support for a higher limit first.
+
+Releases aren't published to Maven Central for now. `PUBLISH_TO_MAVEN_CENTRAL` in
+[`release.yaml`](.github/workflows/release.yaml) turns that back on. The file is generated, so change
+it in dx. While it is on, Maven Central allows an organization 7 releases and 80 MB in a calendar
+month, across every package it publishes.
 
 ### Dependencies
 
