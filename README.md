@@ -45,8 +45,25 @@ dependencies {
 ```
 
 For another version, use its tag from the
-[releases](https://github.com/qualithm/platform-sdk-kt/releases) in both places. New versions aren't
-published to Maven Central for now, but the ones already there still work.
+[releases](https://github.com/qualithm/platform-sdk-kt/releases) in both places.
+
+Releases after 4.20.0 also carry the built files, so you can skip the build. Download
+`platform-<version>.jar` into your project's `libs/` directory, and add it with the libraries it
+needs, since a downloaded jar doesn't bring them:
+
+```kotlin
+dependencies {
+    implementation(files("libs/platform-<version>.jar"))
+    implementation("com.squareup.okhttp3:okhttp:5.5.0")
+    implementation("com.squareup.moshi:moshi-kotlin:1.15.2")
+    implementation("com.squareup.moshi:moshi-adapters:1.15.2")
+    implementation("org.jetbrains.kotlin:kotlin-reflect:2.4.21")
+}
+```
+
+`platform-<version>.pom` lists that release's exact versions, and `SHA256SUMS` its checksums.
+
+New versions aren't published to Maven Central for now, but the ones already there still work.
 
 ## Quick Start
 
@@ -239,9 +256,9 @@ KDoc on every declaration.
 
 ### Releasing
 
-A new `version` in `gradle.properties` that reaches `main` is tagged, tested and released on GitHub.
-The platform's pull request raises it when the API has changed. To ship a fix to the hand-written
-layer, raise it in the fix's own pull request.
+A new `version` in `gradle.properties` that reaches `main` is tagged, tested and released on GitHub
+with its jar, sources, POM and checksums. The platform's pull request raises it when the API has
+changed. To ship a fix to the hand-written layer, raise it in the fix's own pull request.
 
 Releases aren't published to Maven Central for now. `PUBLISH_TO_MAVEN_CENTRAL` in
 [`release.yaml`](.github/workflows/release.yaml) turns that back on. The file is generated, so
