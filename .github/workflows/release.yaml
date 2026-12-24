@@ -2,11 +2,12 @@
 
 name: Release
 
-# Publishes the library to Maven Central through the Central Portal on a
-# version tag (cut by tag-on-release from the `version` line of the root
-# gradle.properties), then creates the GitHub Release with notes. The
-# com.vanniktech.maven.publish plugin in the repo's build writes the POM, the
-# sources and Dokka javadoc jars, and the signatures Central requires.
+# On a version tag (cut by tag-on-release from the `version` line of the root
+# gradle.properties), tests the library and creates the GitHub Release with
+# notes. PUBLISH_TO_MAVEN_CENTRAL below also publishes it to Maven Central
+# through the Central Portal first. The com.vanniktech.maven.publish plugin in
+# the repo's build writes the POM, the sources and Dokka javadoc jars, and the
+# signatures Central requires.
 #
 # The portal token and the signing key live in the repo's `release`
 # environment:
@@ -28,12 +29,40 @@ permissions:
   contents: read
 
 env:
+  # Off: Maven Central asks for a paid plan for packages that support a
+  # commercial product (qualithm/pm#7906). "true" turns publishing back on.
+  PUBLISH_TO_MAVEN_CENTRAL: "false"
   # The one JDK every Kotlin template runs; dx config check holds them together.
   JAVA_VERSION: "21.0.12"
 
 jobs:
-  publish:
+  test:
     if: ${{ !endsWith(github.repository, '-example') && startsWith(github.ref, 'refs/tags/') }}
+    name: Test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      # A job's `if` can't read `env`, so the setting reaches the next job here.
+      publish: ${{ env.PUBLISH_TO_MAVEN_CENTRAL }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
+        with:
+          validate-wrappers: true
+          # A tag ref can't share a cache with any branch: restore main's only.
+          cache-read-only: true
+      - name: Test and assemble
+        run: ./gradlew test assemble
+
+  publish:
+    needs: [test]
+    if:
+      ${{ !endsWith(github.repository, '-example') && startsWith(github.ref, 'refs/tags/') &&
+      needs.test.outputs.publish == 'true' }}
     name: Publish to Maven Central
     # Hosted: this job holds the signing key and the Central Portal token, so it
     # never shares a sandbox runner with pull-request jobs.
@@ -249,7 +278,9 @@ jobs:
             echo "::error::tag $GITHUB_REF_NAME does not match version $version in gradle.properties"
             exit 1
           fi
+      # A missing secret skips publishing and says so; the release goes ahead.
       - name: Check the publishing secrets
+        id: secrets
         run: |
           missing=()
           [[ -n "$ORG_GRADLE_PROJECT_mavenCentralUsername" ]] || missing+=(MAVEN_CENTRAL_USERNAME)
@@ -257,8 +288,9 @@ jobs:
           [[ -n "$ORG_GRADLE_PROJECT_signingInMemoryKey" ]] || missing+=(MAVEN_SIGNING_KEY)
           [[ -n "$ORG_GRADLE_PROJECT_signingInMemoryKeyPassword" ]] || missing+=(MAVEN_SIGNING_PASSWORD)
           if (( ${#missing[@]} > 0 )); then
-            echo "::error::the release environment is missing ${missing[*]}: Maven Central publishing is not set up yet (qualithm/pm#2396)"
-            exit 1
+            echo "::warning::$GITHUB_REF_NAME was not published to Maven Central: the release environment is missing ${missing[*]} (qualithm/pm#2396)"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
         with:
@@ -273,19 +305,21 @@ jobs:
       # the portal has validated it. No configuration cache, so the
       # credentials are never serialised into a cache entry.
       - name: Publish and release
+        if: steps.secrets.outputs.ready == 'true'
         run: ./gradlew publishAndReleaseToMavenCentral --no-configuration-cache
 
   github-release:
     name: Create GitHub Release
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    needs: [publish]
+    needs: [test, publish]
     permissions:
       contents: write
       pull-requests: read
     if:
-      ${{ !endsWith(github.repository, '-example') && (github.event_name == 'push' &&
-      startsWith(github.ref, 'refs/tags/')) }}
+      ${{ !cancelled() && !endsWith(github.repository, '-example') && github.event_name == 'push' &&
+      startsWith(github.ref, 'refs/tags/') && needs.test.result == 'success' &&
+      (needs.publish.result == 'success' || needs.publish.result == 'skipped') }}
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2

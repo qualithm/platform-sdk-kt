@@ -6,8 +6,7 @@ import dev.detekt.gradle.Detekt
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
-// The Qualithm Platform API client, published to Maven Central. The version
-// comes from gradle.properties.
+// The Qualithm Platform API client. The version comes from gradle.properties.
 plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.kover)
