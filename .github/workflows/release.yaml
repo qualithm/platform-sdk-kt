@@ -290,7 +290,12 @@ jobs:
           mkdir -p "$RUNNER_TEMP/dist"
           find "$repo" -path "*/$version/*" -type f \( -name '*.jar' -o -name '*.pom' -o -name '*.jar.asc' -o -name '*.pom.asc' \) ! -name '*-javadoc.jar*' -exec cp {} "$RUNNER_TEMP/dist/" \;
           cd "$RUNNER_TEMP/dist"
-          compgen -G '*.jar' > /dev/null
+          for kind in .jar -sources.jar .pom; do
+            compgen -G "*-$version$kind" > /dev/null || { echo "::error::the build made no $kind for $version"; exit 1; }
+            if [[ -n "${ORG_GRADLE_PROJECT_signingInMemoryKey:-}" ]]; then
+              compgen -G "*-$version$kind.asc" > /dev/null || { echo "::error::the build didn't sign the $kind for $version"; exit 1; }
+            fi
+          done
           sha256sum -- * > SHA256SUMS
           cat SHA256SUMS
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -773,8 +778,23 @@ jobs:
           set -euo pipefail
           TAG="${GITHUB_REF_NAME}"
 
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "::notice::Release for $TAG already exists, skipping"
+          # gh uploads to a draft and publishes it last, so an interrupted run
+          # leaves a draft. A rerun finishes that, or a release short of files.
+          # It replaces every file, since a rebuilt one has a new checksum.
+          if draft=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null); then
+            have=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+            missing=0
+            for file in /tmp/release-files/*; do
+              grep -Fxq "$(basename "$file")" <<< "$have" || missing=1
+            done
+            if [[ "$draft" == false && "$missing" == 0 ]]; then
+              echo "::notice::Release for $TAG already exists with its files, skipping"
+              exit 0
+            fi
+            gh release upload "$TAG" /tmp/release-files/* --clobber
+            if [[ "$draft" == true ]]; then
+              gh release edit "$TAG" --draft=false
+            fi
             exit 0
           fi
 
