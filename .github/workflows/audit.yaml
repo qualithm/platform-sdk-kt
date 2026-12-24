@@ -17,6 +17,7 @@ on:
       - ".github/workflows/audit.yaml"
   # A dependency change runs the advisory scan alone before it merges; it files no issue.
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [development, main]
     paths:
       - "**/*.gradle.kts"
@@ -36,6 +37,7 @@ permissions:
 jobs:
   audit:
     name: Dependency Advisory Check (osv-scanner)
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
