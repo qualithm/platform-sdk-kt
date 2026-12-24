@@ -4,7 +4,8 @@ name: Release
 
 # On a version tag (cut by tag-on-release from the `version` line of the root
 # gradle.properties), tests the library and creates the GitHub Release with
-# notes. PUBLISH_TO_MAVEN_CENTRAL below also publishes it to Maven Central
+# notes, carrying the jar, its sources, the POM, checksums and their PGP
+# signatures. PUBLISH_TO_MAVEN_CENTRAL below also publishes it to Maven Central
 # through the Central Portal first. The com.vanniktech.maven.publish plugin in
 # the repo's build writes the POM, the sources and Dokka javadoc jars, and the
 # signatures Central requires.
@@ -57,6 +58,252 @@ jobs:
           cache-read-only: true
       - name: Test and assemble
         run: ./gradlew test assemble
+
+  package:
+    needs: [test]
+    if: ${{ !endsWith(github.repository, '-example') && startsWith(github.ref, 'refs/tags/') }}
+    name: Package
+    # Hosted: this job holds the signing key.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: release
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      # Generated from dx ci-templates/_release-guard.sh: publish nothing unless main has
+      # merged this commit and the run is for the release's own ref.
+      - name: Resolve the tag the version source names
+        id: release-guard-version
+        run: |
+          set -euo pipefail
+
+          # Detect ecosystem by manifest. Order matters where a repo carries
+          # more than one manifest.
+          #
+          # Tag prefix policy: Go MUST be v-prefixed (Go module semantics), and
+          # SwiftUI apps stay v-prefixed (their release.yaml triggers on
+          # v*.*.*). JS, mip, Python, Rust, .NET, Arduino, Android, Kotlin, ESP-IDF and Swift packages are BARE
+          # (X.Y.Z, no leading v), as SwiftPM expects. A SwiftUI app's version
+          # is MARKETING_VERSION in its XcodeGen project.yml; a Swift package has
+          # no version in Package.swift, so it keeps one in VERSION. An Arduino
+          # library is matched before package.json, which a C++ repo may carry
+          # for tooling; its idf_component.yml must mirror library.properties.
+          if [[ -f project.yml ]]; then
+            kind="swiftui"
+            version=$(grep -E '^[[:space:]]*MARKETING_VERSION:' project.yml | head -1 \
+              | sed -E 's/^[^:]*:[[:space:]]*["'"'"']?([^"'"'"'[:space:]#]+).*/\1/')
+            prefix="v"
+          elif [[ -f gradle.properties ]] && grep -qE '^versionName[[:space:]]*=' gradle.properties; then
+            kind="android"
+            version=$(sed -nE 's/^versionName[[:space:]]*=[[:space:]]*//p' gradle.properties | head -1 | tr -d '[:space:]')
+            prefix=""
+          elif [[ -f gradle.properties ]] && grep -qE '^version[[:space:]]*=' gradle.properties; then
+            # A Kotlin library: Gradle sets the project's version from this line.
+            kind="kotlin"
+            version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*//p' gradle.properties | head -1 | tr -d '[:space:]')
+            prefix=""
+          elif [[ -f Cargo.toml ]]; then
+            kind="rust"
+            version=$(grep -E '^version[[:space:]]*=' Cargo.toml | head -1 | sed -E 's/.*"([^"]+)".*/\1/')
+            prefix=""
+          elif [[ -f Directory.Build.props ]] && grep -q '<Version>' Directory.Build.props; then
+            kind="dotnet"
+            version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props | head -1)
+            prefix=""
+          elif [[ -f library.properties ]]; then
+            kind="arduino"
+            version=$(sed -n 's/^version=//p' library.properties | head -1 | tr -d '[:space:]')
+            prefix=""
+            if [[ -f idf_component.yml ]]; then
+              idf=$(sed -nE 's/^version:[[:space:]]*"?([^"[:space:]#]+)"?.*/\1/p' idf_component.yml | head -1)
+              if [[ "$idf" != "$version" ]]; then
+                echo "::error file=idf_component.yml::refusing to tag: version '${idf}' must equal library.properties version '${version}'"
+                exit 1
+              fi
+            fi
+          elif [[ -f package.json ]] && jq -e 'has("urls")' package.json >/dev/null; then
+            # mip's manifest shares npm's filename. It is the one with `urls`
+            # (npm's has no such key); a Bun lockfile or an npm dependency
+            # block beside `urls` is ambiguous, so refuse it rather than guess.
+            if [[ -f bun.lock || -f bun.lockb ]] \
+              || jq -e 'has("dependencies") or has("devDependencies") or has("peerDependencies")' package.json >/dev/null; then
+              echo "::error file=package.json::package.json has mip's urls and an npm or Bun marker (bun.lock, dependencies): keep one manifest"
+              exit 1
+            fi
+            kind="micropython"
+            version=$(jq -r '.version' package.json)
+            prefix=""
+            # A dual-runtime package releases its wheel and its mip package
+            # from one tag, so the two versions must agree.
+            if [[ -f pyproject.toml ]]; then
+              # [project]'s version line; a pyproject.toml holding only dev
+              # tools has none.
+              wheel=$(awk '/^\[/ { p = ($0 == "[project]") } p && /^version[[:space:]]*=/ { sub(/^[^"]*"/, ""); sub(/".*$/, ""); print; exit }' pyproject.toml)
+              if [[ -n "$wheel" && "$wheel" != "$version" ]]; then
+                echo "::error file=pyproject.toml::pyproject.toml's version ${wheel} differs from package.json's ${version}: bump both together"
+                exit 1
+              fi
+            fi
+          elif [[ -f pyproject.toml ]] && awk '/^\[/ { p = ($0 == "[project]") } p && /^version[[:space:]]*=/ { found = 1 } END { exit !found }' pyproject.toml; then
+            # A CPython package: [project]'s version line. Matched after mip,
+            # so a dual-runtime package keeps its two-file check above.
+            kind="python"
+            version=$(awk '/^\[/ { p = ($0 == "[project]") } p && /^version[[:space:]]*=/ { sub(/^[^"]*"/, ""); sub(/".*$/, ""); print; exit }' pyproject.toml)
+            prefix=""
+          elif [[ -f package.json ]]; then
+            kind="js"
+            version=$(jq -r '.version' package.json)
+            prefix=""
+          elif [[ -f Package.swift && -f VERSION ]]; then
+            kind="swift"
+            version=$(tr -d '[:space:]' < VERSION)
+            prefix=""
+          elif [[ -f version.txt ]] && { [[ -f boards/firmware.cmake ]] || { [[ -f CMakeLists.txt ]] && grep -q 'tools/cmake/project.cmake' CMakeLists.txt; }; }; then
+            # An ESP-IDF firmware image: IDF reads version.txt into PROJECT_VER.
+            # A MicroPython firmware has no root CMakeLists.txt (MicroPython's
+            # ports/esp32 is the IDF project); its boards/firmware.cmake reads it.
+            kind="esp-idf"
+            version=$(tr -d '[:space:]' < version.txt)
+            prefix=""
+          elif [[ -f VERSION ]]; then
+            kind="go"
+            version=$(tr -d '[:space:]' < VERSION)
+            prefix="v"
+          else
+            echo "::error::no version source found (package.json / pyproject.toml / Cargo.toml / project.yml / library.properties / version.txt / VERSION / Directory.Build.props / gradle.properties)"
+            exit 1
+          fi
+
+          if [[ -z "$version" || "$version" == "null" ]]; then
+            echo "::error::could not read a version from the ${kind} manifest"
+            exit 1
+          fi
+
+          # 0.0.0 is the unreleased sentinel for freshly scaffolded template
+          # repos — never cut a release for it.
+          if [[ "$version" == "0.0.0" ]]; then
+            echo "::notice::version is the 0.0.0 unreleased sentinel — skipping"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          tag="${prefix}${version}"
+          {
+            echo "kind=$kind"
+            echo "version=$version"
+            echo "tag=$tag"
+            echo "prefix=$prefix"
+          } >> "$GITHUB_OUTPUT"
+          echo "::notice::detected ${kind} version ${version} -> tag ${tag}"
+
+      - name: Refuse a release off main or unlike its version source
+        env:
+          GUARD_MODE: tag
+          INTENDED_TAG: ${{ steps.release-guard-version.outputs.tag }}
+        run: |
+          # release-guard: refuse to release a commit main never merged, or a tag the
+          # version source doesn't name. Every publishing job of every release template
+          # runs it first, and tag-on-release runs it before it cuts a tag, so a tag
+          # pushed by hand or a dispatch from another ref publishes nothing.
+          #
+          # GUARD_MODE=tag   the run is for refs/tags/<INTENDED_TAG>, where INTENDED_TAG
+          #                  is the tag tag-on-release's version step resolves from the
+          #                  version source (empty for the 0.0.0 sentinel).
+          # GUARD_MODE=main  the run is for refs/heads/main.
+          # Either way the checked-out commit (in GUARD_DIR, default .) must be an
+          # ancestor of origin/main.
+          set -euo pipefail
+
+          dir="${GUARD_DIR:-.}"
+          ref="${GITHUB_REF:-}"
+          main="refs/remotes/origin/main"
+
+          case "${GUARD_MODE:-}" in
+            tag)
+              if [[ "$ref" != refs/tags/* ]]; then
+                echo "::error::refusing to release from '${ref}': only a release tag releases, and a run on a branch publishes nothing"
+                exit 1
+              fi
+              tag="${ref#refs/tags/}"
+              if [[ -z "${INTENDED_TAG:-}" ]]; then
+                echo "::error::refusing to release '${tag}': the version source names no version to release"
+                exit 1
+              fi
+              if [[ "$tag" != "$INTENDED_TAG" ]]; then
+                echo "::error::refusing to release '${tag}': the version source names ${INTENDED_TAG}. Only tag-on-release cuts release tags."
+                exit 1
+              fi
+              ;;
+            main)
+              if [[ "$ref" != "refs/heads/main" ]]; then
+                echo "::error::refusing to release from '${ref}': only main releases"
+                exit 1
+              fi
+              ;;
+            *)
+              echo "::error::GUARD_MODE must be tag or main, not '${GUARD_MODE:-}'"
+              exit 1
+              ;;
+          esac
+
+          # Ancestry needs main's whole history: a shallow checkout, or one that never
+          # fetched main, fetches it first.
+          if [[ "$(git -C "$dir" rev-parse --is-shallow-repository)" == "true" ]]; then
+            git -C "$dir" fetch --quiet --no-tags --unshallow origin "+refs/heads/main:${main}"
+          elif ! git -C "$dir" rev-parse -q --verify "${main}^{commit}" >/dev/null; then
+            git -C "$dir" fetch --quiet --no-tags origin "+refs/heads/main:${main}"
+          fi
+
+          head=$(git -C "$dir" rev-parse HEAD)
+          if ! git -C "$dir" merge-base --is-ancestor "$head" "$main"; then
+            echo "::error::refusing to release ${head}: it is not on main. A release ships only a commit main has merged."
+            exit 1
+          fi
+          echo "::notice::${head} is on main"
+
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
+        with:
+          validate-wrappers: true
+          # A tag ref can't share a cache with any branch: restore main's only.
+          cache-read-only: true
+      # The plugin signs a local publish too when it has the key. Without the
+      # key the files go out unsigned, with a warning. The empty docs jar is
+      # left out: only Maven Central asks for it.
+      - name: Build and sign the release files
+        env:
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.MAVEN_SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.MAVEN_SIGNING_PASSWORD }}
+        run: |
+          set -euo pipefail
+          version="$GITHUB_REF_NAME"
+          if [[ -z "${ORG_GRADLE_PROJECT_signingInMemoryKey:-}" || -z "${ORG_GRADLE_PROJECT_signingInMemoryKeyPassword:-}" ]]; then
+            echo "::warning::$version's files are not signed: the release environment is missing MAVEN_SIGNING_KEY or MAVEN_SIGNING_PASSWORD"
+            unset ORG_GRADLE_PROJECT_signingInMemoryKey ORG_GRADLE_PROJECT_signingInMemoryKeyPassword
+          fi
+          repo="$RUNNER_TEMP/maven"
+          ./gradlew publishToMavenLocal "-Dmaven.repo.local=$repo" --no-configuration-cache
+          mkdir -p "$RUNNER_TEMP/dist"
+          find "$repo" -path "*/$version/*" -type f \( -name '*.jar' -o -name '*.pom' -o -name '*.jar.asc' -o -name '*.pom.asc' \) ! -name '*-javadoc.jar*' -exec cp {} "$RUNNER_TEMP/dist/" \;
+          cd "$RUNNER_TEMP/dist"
+          for kind in .jar -sources.jar .pom; do
+            compgen -G "*-$version$kind" > /dev/null || { echo "::error::the build made no $kind for $version"; exit 1; }
+            if [[ -n "${ORG_GRADLE_PROJECT_signingInMemoryKey:-}" ]]; then
+              compgen -G "*-$version$kind.asc" > /dev/null || { echo "::error::the build didn't sign the $kind for $version"; exit 1; }
+            fi
+          done
+          sha256sum -- * > SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: release-files
+          path: ${{ runner.temp }}/dist
+          if-no-files-found: error
+          retention-days: 7
 
   publish:
     needs: [test]
@@ -312,13 +559,13 @@ jobs:
     name: Create GitHub Release
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    needs: [test, publish]
+    needs: [test, package, publish]
     permissions:
       contents: write
       pull-requests: read
     if:
       ${{ !cancelled() && !endsWith(github.repository, '-example') && github.event_name == 'push' &&
-      startsWith(github.ref, 'refs/tags/') && needs.test.result == 'success' &&
+      startsWith(github.ref, 'refs/tags/') && needs.package.result == 'success' &&
       (needs.publish.result == 'success' || needs.publish.result == 'skipped') }}
     steps:
       - name: Checkout
@@ -518,6 +765,11 @@ jobs:
           echo "::notice::${head} is on main"
 
 
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: release-files
+          path: /tmp/release-files
+
       - name: Create release if missing
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -526,8 +778,23 @@ jobs:
           set -euo pipefail
           TAG="${GITHUB_REF_NAME}"
 
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "::notice::Release for $TAG already exists, skipping"
+          # gh uploads to a draft and publishes it last, so an interrupted run
+          # leaves a draft. A rerun finishes that, or a release short of files.
+          # It replaces every file, since a rebuilt one has a new checksum.
+          if draft=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null); then
+            have=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+            missing=0
+            for file in /tmp/release-files/*; do
+              grep -Fxq "$(basename "$file")" <<< "$have" || missing=1
+            done
+            if [[ "$draft" == false && "$missing" == 0 ]]; then
+              echo "::notice::Release for $TAG already exists with its files, skipping"
+              exit 0
+            fi
+            gh release upload "$TAG" /tmp/release-files/* --clobber
+            if [[ "$draft" == true ]]; then
+              gh release edit "$TAG" --draft=false
+            fi
             exit 0
           fi
 
@@ -760,4 +1027,5 @@ jobs:
           gh release create "$TAG" \
             --verify-tag \
             --title "$TAG" \
-            --notes-file /tmp/notes.md
+            --notes-file /tmp/notes.md \
+            /tmp/release-files/*
