@@ -193,6 +193,9 @@ public enum class PlatformErrorCode(public val value: String) {
     /** The team's payment details also pay for another team. */
     BILLING_SHARED("billing_shared"),
 
+    /** The team has as many commands waiting as it can; retry once some are sent or expire. */
+    DEVICE_COMMANDS_LIMITED("device_commands_limited"),
+
     /** A code this version doesn't know, or a failure with no response. */
     UNKNOWN("unknown");
 
