@@ -60,7 +60,7 @@ public open class CommandsApi(basePath: kotlin.String = defaultBasePath, client:
     /**
      * POST /v1/teams/{teamId}/devices/{deviceId}/commands
      * Send a command to a device
-     * 
+     * Queues the command; it is sent at once, or when an offline device reconnects within its window. A device gets its commands one at a time, in the order they were queued: each goes once every earlier one was sent, failed or expired. When the service restarts, is overloaded or has a fault, a later one can still go first, so don&#39;t rely on the order alone for safety. A team can have 90 commands waiting on a plan that limits connected devices, and 2,000 on any other; past that a new one gets &#x60;429&#x60; with &#x60;device_commands_limited&#x60; and &#x60;Retry-After&#x60;. A repeat of a &#x60;dedupKey&#x60; already queued is never refused for it.
      * @param teamId The team the request acts on
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
      * @param createDeviceCommandRequest 
@@ -95,7 +95,7 @@ public open class CommandsApi(basePath: kotlin.String = defaultBasePath, client:
     /**
      * POST /v1/teams/{teamId}/devices/{deviceId}/commands
      * Send a command to a device
-     * 
+     * Queues the command; it is sent at once, or when an offline device reconnects within its window. A device gets its commands one at a time, in the order they were queued: each goes once every earlier one was sent, failed or expired. When the service restarts, is overloaded or has a fault, a later one can still go first, so don&#39;t rely on the order alone for safety. A team can have 90 commands waiting on a plan that limits connected devices, and 2,000 on any other; past that a new one gets &#x60;429&#x60; with &#x60;device_commands_limited&#x60; and &#x60;Retry-After&#x60;. A repeat of a &#x60;dedupKey&#x60; already queued is never refused for it.
      * @param teamId The team the request acts on
      * @param deviceId A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;
      * @param createDeviceCommandRequest 
