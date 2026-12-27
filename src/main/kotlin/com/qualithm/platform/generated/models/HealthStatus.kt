@@ -32,7 +32,7 @@ import com.squareup.moshi.JsonClass
  * The composite health verdict. Sent with 200 when `ok` and 503 when `down`.
  *
  * @param status
- * @param subsystem The first subsystem that failed its probe; set only when `down`
+ * @param subsystem The first subsystem that is down; set only when `down`
  */
 
 
@@ -41,7 +41,7 @@ public data class HealthStatus (
     @Json(name = "status")
     val status: HealthStatus.Status,
 
-    /* The first subsystem that failed its probe; set only when `down` */
+    /* The first subsystem that is down; set only when `down` */
     @Json(name = "subsystem")
     val subsystem: HealthSubsystem? = null
 
