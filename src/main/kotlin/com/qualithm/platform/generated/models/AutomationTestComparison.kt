@@ -36,6 +36,7 @@ import com.squareup.moshi.JsonClass
  * @param expected The automation's number
  * @param `actual` The reading's value; null when the reading lacks the metric
  * @param passed
+ * @param breachOpen Set when the reading passes but the automation would not fire: it runs once per breach, and this device's breach is still open. It fires again after a reading that doesn't pass.
  */
 
 
@@ -60,7 +61,11 @@ public data class AutomationTestComparison (
     val `actual`: java.math.BigDecimal?,
 
     @Json(name = "passed")
-    val passed: kotlin.Boolean
+    val passed: kotlin.Boolean,
+
+    /* Set when the reading passes but the automation would not fire: it runs once per breach, and this device's breach is still open. It fires again after a reading that doesn't pass. */
+    @Json(name = "breachOpen")
+    val breachOpen: kotlin.Boolean? = null
 
 ) {
 

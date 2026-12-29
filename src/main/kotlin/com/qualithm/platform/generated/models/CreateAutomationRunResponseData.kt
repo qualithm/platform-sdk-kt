@@ -29,7 +29,7 @@ import com.squareup.moshi.JsonClass
 
 /**
  * @param id The queued run's id
- * @param status `pending` when queued: the run's own URL has its current status
+ * @param status `pending` when queued: the run's own URL has its current status. `limited` when a webhook started it after the team used its month's runs, so it won't run
  */
 
 
@@ -39,14 +39,14 @@ public data class CreateAutomationRunResponseData (
     @Json(name = "id")
     val id: kotlin.String,
 
-    /* `pending` when queued: the run's own URL has its current status */
+    /* `pending` when queued: the run's own URL has its current status. `limited` when a webhook started it after the team used its month's runs, so it won't run */
     @Json(name = "status")
     val status: CreateAutomationRunResponseData.Status
 
 ) {
 
     /**
-     * `pending` when queued: the run's own URL has its current status
+     * `pending` when queued: the run's own URL has its current status. `limited` when a webhook started it after the team used its month's runs, so it won't run
      *
      * Values: PENDING,SUCCEEDED,FAILED,SKIPPED,LIMITED,UNKNOWN_DEFAULT_OPEN_API
      */
