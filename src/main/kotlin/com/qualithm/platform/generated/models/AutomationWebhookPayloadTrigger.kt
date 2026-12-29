@@ -32,7 +32,7 @@ import com.squareup.moshi.JsonClass
  *
  * @param deviceId The device that set off the run
  * @param scopeId That device's scope
- * @param topic An event trigger's telemetry topic
+ * @param topic The topic the device published on, for an event trigger: `telemetry`, or `command/<capability>` for its response to a command
  * @param metrics An event trigger's reading; empty for a connectivity trigger
  * @param state A connectivity trigger's new state
  * @param tick The ISO 8601 time a schedule trigger fired for
@@ -51,7 +51,7 @@ public data class AutomationWebhookPayloadTrigger (
     @Json(name = "scopeId")
     val scopeId: kotlin.String? = null,
 
-    /* An event trigger's telemetry topic */
+    /* The topic the device published on, for an event trigger: `telemetry`, or `command/<capability>` for its response to a command */
     @Json(name = "topic")
     val topic: kotlin.String? = null,
 
