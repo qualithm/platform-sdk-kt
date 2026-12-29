@@ -32,7 +32,7 @@ import com.squareup.moshi.JsonClass
  * The environment's public endpoints.
  *
  * @param api The global API host
- * @param zones Every zone, open zones first
+ * @param zones Every zone: open zones first, nearest to the caller first. A scope created without a zone gets the first open one
  */
 
 
@@ -42,7 +42,7 @@ public data class ZoneList (
     @Json(name = "api")
     val api: kotlin.String,
 
-    /* Every zone, open zones first */
+    /* Every zone: open zones first, nearest to the caller first. A scope created without a zone gets the first open one */
     @Json(name = "zones")
     val zones: kotlin.collections.List<Zone>
 
