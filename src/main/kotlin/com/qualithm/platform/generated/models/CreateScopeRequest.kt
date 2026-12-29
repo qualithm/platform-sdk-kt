@@ -29,10 +29,10 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * A name, and either a zone or a parent
+ * A name, with a zone for a top-level scope or a parent for a child
  *
  * @param name 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single `.`, `'` or `-` inside a word
- * @param zone Required for a top-level scope; a child takes its parent's zone
+ * @param zone Where a top-level scope's devices connect and their data is kept. Without one, it gets the open zone nearest the caller, the first `GET /v1/zones` lists. A child takes its parent's zone
  * @param parentId The parent scope; absent for a top-level scope
  */
 
@@ -43,7 +43,7 @@ public data class CreateScopeRequest (
     @Json(name = "name")
     val name: kotlin.String,
 
-    /* Required for a top-level scope; a child takes its parent's zone */
+    /* Where a top-level scope's devices connect and their data is kept. Without one, it gets the open zone nearest the caller, the first `GET /v1/zones` lists. A child takes its parent's zone */
     @Json(name = "zone")
     val zone: ZoneId? = null,
 
