@@ -23,6 +23,7 @@
 
 package com.qualithm.platform.generated.models
 
+import com.qualithm.platform.generated.models.DeviceStateOlderMetricsValue
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -32,6 +33,7 @@ import com.squareup.moshi.JsonClass
  * @param online Whether the device was seen within the offline window
  * @param lastSeenAt UTC time, RFC 3339
  * @param metrics The latest value of each metric the dashboard's widgets read
+ * @param olderMetrics Values reported shortly before the latest reading, which left them out, by metric. `metrics` never holds them. Each is kept until it is as old as the silence that marks a device offline; a stream sends nothing when that happens, so drop it by its `reportedAt`
  */
 
 
@@ -51,7 +53,11 @@ public data class GetSharedDashboardValuesResponseDataDevicesInner (
 
     /* The latest value of each metric the dashboard's widgets read */
     @Json(name = "metrics")
-    val metrics: kotlin.collections.Map<kotlin.String, java.math.BigDecimal>
+    val metrics: kotlin.collections.Map<kotlin.String, java.math.BigDecimal>,
+
+    /* Values reported shortly before the latest reading, which left them out, by metric. `metrics` never holds them. Each is kept until it is as old as the silence that marks a device offline; a stream sends nothing when that happens, so drop it by its `reportedAt` */
+    @Json(name = "olderMetrics")
+    val olderMetrics: kotlin.collections.Map<kotlin.String, DeviceStateOlderMetricsValue>? = null
 
 ) {
 
