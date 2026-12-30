@@ -37,6 +37,7 @@ import com.squareup.moshi.JsonClass
  * @param payload
  * @param createdAt UTC time, RFC 3339
  * @param updatedAt UTC time, RFC 3339
+ * @param shared Whether it has a share link; on a plan without sharing the link is kept but doesn't open
  */
 
 
@@ -69,7 +70,11 @@ public data class Dashboard (
 
     /* UTC time, RFC 3339 */
     @Json(name = "updatedAt")
-    val updatedAt: java.time.OffsetDateTime
+    val updatedAt: java.time.OffsetDateTime,
+
+    /* Whether it has a share link; on a plan without sharing the link is kept but doesn't open */
+    @Json(name = "shared")
+    val shared: kotlin.Boolean
 
 ) {
 
