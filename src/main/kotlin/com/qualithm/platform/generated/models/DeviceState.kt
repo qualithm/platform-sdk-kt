@@ -23,6 +23,7 @@
 
 package com.qualithm.platform.generated.models
 
+import com.qualithm.platform.generated.models.DeviceStateOlderMetricsValue
 import com.qualithm.platform.generated.models.DeviceStatePrimary
 
 import com.squareup.moshi.Json
@@ -33,8 +34,9 @@ import com.squareup.moshi.JsonClass
  * @param scopeId A scope ID: `scp_<zone>_…`; also accepts the legacy `spc_…`
  * @param online Whether the device was seen within the offline window
  * @param lastSeenAt When the device was last seen
- * @param metrics The device's current metrics
+ * @param metrics The metrics of the device's latest reading
  * @param primary
+ * @param olderMetrics Values reported shortly before the latest reading, which left them out, by metric. `metrics` never holds them. Each is kept until it is as old as the silence that marks a device offline; a stream sends nothing when that happens, so drop it by its `reportedAt`
  */
 
 
@@ -56,12 +58,16 @@ public data class DeviceState (
     @Json(name = "lastSeenAt")
     val lastSeenAt: java.time.OffsetDateTime,
 
-    /* The device's current metrics */
+    /* The metrics of the device's latest reading */
     @Json(name = "metrics")
     val metrics: kotlin.collections.Map<kotlin.String, java.math.BigDecimal>,
 
     @Json(name = "primary")
-    val primary: DeviceStatePrimary?
+    val primary: DeviceStatePrimary?,
+
+    /* Values reported shortly before the latest reading, which left them out, by metric. `metrics` never holds them. Each is kept until it is as old as the silence that marks a device offline; a stream sends nothing when that happens, so drop it by its `reportedAt` */
+    @Json(name = "olderMetrics")
+    val olderMetrics: kotlin.collections.Map<kotlin.String, DeviceStateOlderMetricsValue>? = null
 
 ) {
 
