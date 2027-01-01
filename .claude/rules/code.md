@@ -29,16 +29,20 @@ file covers what they can't. CI is generated from `dx/ci-templates/kotlin-lib.ya
   the script after a spec change, never edit the output by hand, and leave it outside the lint,
   coverage and error rules here.
 - `.github/workflows/` is generated from `dx/ci-templates/`; change the template and run the dx
-  sync, never edit it here. Required checks: `CI Required`, `PR Title`, `Decision Citations`.
+  sync, never edit it here.
+
+Required checks: `CI Required`, `PR Title`, `Decision Citations`.
 
 ## Releases
 
 `version` in `gradle.properties` is the version source, bumped with `dx tool version-bump`. A
-release publishes to Maven Central with its sources and javadoc jars, signed.
+release runs the tests and creates the GitHub Release. It publishes to Maven Central only while
+`PUBLISH_TO_MAVEN_CENTRAL` in dx's `ci-templates/release-kotlin-lib.yaml` is `"true"`.
 
 ## When code changes
 
 A behavior change carries tests covering its new lines, and a public API change updates its KDoc.
+Update the README and docs text the change makes wrong.
 
 ## Generated files
 
